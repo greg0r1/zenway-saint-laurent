@@ -51,7 +51,22 @@ export default [
         AdminTheme: 'writable',
         CONFIG_ADMIN: 'writable',
         CONFIG_HELLOASSO: 'writable',
-        CONFIG_VIDEOS: 'writable'
+        CONFIG_VIDEOS: 'writable',
+        // Scène d'accueil : un fichier par élément (paysage-*.js), qui se
+        // partagent ces symboles dans l'ordre de chargement d'index.html.
+        opening: 'readonly',
+        sun: 'readonly',
+        calm: 'readonly',
+        ridges: 'readonly',
+        speeds: 'readonly',
+        disk: 'readonly',
+        portrait: 'readonly',
+        sunlit: 'writable',
+        exposure: 'readonly',
+        alignSun: 'readonly',
+        oiseaux: 'readonly',
+        moteurLac: 'readonly',
+        eau: 'readonly'
       }
     },
     rules: {
@@ -62,7 +77,11 @@ export default [
       'no-redeclare': 'off',
       'no-unused-vars': [
         'error',
-        { argsIgnorePattern: '^_', varsIgnorePattern: '^(CONFIG_|Admin)' }
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern:
+            '^(CONFIG_|Admin|opening$|sun$|calm$|ridges$|speeds$|disk$|sunlit$|alignSun$|oiseaux$|moteurLac$|eau$)'
+        }
       ],
       eqeqeq: ['error', 'smart'],
       'prefer-const': 'error',

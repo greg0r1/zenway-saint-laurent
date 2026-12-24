@@ -1,0 +1,507 @@
+/* ============================================================
+   MOBILE — ajustements des petits écrans tactiles
+   ============================================================ */
+.commandes-films {
+  display: none;
+}
+@media (max-width: 980px) {
+  .commandes-films {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #eddaae;
+    font-variant-numeric: tabular-nums;
+  }
+  .commandes-films button {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #e6c88591;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 23px;
+  }
+  .commandes-films button:disabled {
+    opacity: 0.42;
+  }
+  .extraits {
+    gap: 18px;
+    scroll-padding-inline: 6px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 18px;
+  }
+  .extrait {
+    flex-basis: clamp(196px, 58vw, 256px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .extrait:last-child {
+    scroll-snap-align: end;
+  }
+  .extrait .nom-film {
+    font-size: 25px;
+  }
+  .extrait .demarrer {
+    top: 52%;
+  }
+  #nav .join,
+  #nav .r-burger {
+    min-height: 44px;
+  }
+  #nav .r-burger {
+    min-width: 44px;
+  }
+  #nav .r-links {
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  #grand-cours img {
+    touch-action: pan-y pinch-zoom;
+  }
+  .fiche .r-modal-close {
+    width: 44px;
+    height: 44px;
+  }
+  #cinema,
+  #grand-cours,
+  .fiche {
+    overscroll-behavior: contain;
+  }
+  #cinema {
+    max-height: 96svh;
+  }
+  #cinema video {
+    max-height: calc(95svh - 126px);
+  }
+  #cinema.large {
+    width: 96vw;
+  }
+  #grand-cours .parcourir {
+    min-height: 44px;
+  }
+  .r-footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --course: clamp(80px, 13svh, 122px);
+  }
+  .opening {
+    height: max(600px, 100svh);
+  }
+  .opening .intro {
+    padding-top: calc(var(--r-nav-h) + clamp(6px, 2svh, 22px));
+    width: 92%;
+  }
+  .intro h1 {
+    font-size: min(17vw, 8.6svh, 80px);
+    margin: 8px 0 16px;
+  }
+  .intro p {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.52;
+    max-width: 23em;
+    text-wrap: pretty;
+  }
+  .opening .pose {
+    width: min(77vw, 43svh, 365px);
+    bottom: 2.7%;
+    left: 51%;
+  }
+  .opening .sun {
+    width: min(62vw, 31svh);
+    left: 59%;
+    bottom: 14%;
+  }
+  .opening .lotus-aube {
+    left: 0;
+    bottom: 5.7%;
+    width: min(24vw, 110px);
+  }
+  .intro :is(.action, .discover) {
+    min-height: 46px;
+  }
+  #club {
+    padding-top: 52px;
+  }
+  #club .collectif {
+    gap: 26px;
+    padding-bottom: 48px;
+  }
+  #club .cours-txt p {
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  #club .cours-txt a,
+  .coordonnee a,
+  .adresse,
+  #pratiques .r-med-plus,
+  .question a,
+  .trajet {
+    min-height: 44px;
+    align-content: center;
+  }
+  #club .cours-image {
+    gap: 10px;
+  }
+  #club .loupe {
+    width: 30px;
+    height: 30px;
+  }
+  #club figcaption {
+    font-size: 18px;
+  }
+  #club figcaption span {
+    font-size: 11px;
+  }
+  #pratiques .r-lede,
+  .films-entete p,
+  .agenda-info p {
+    font-size: 16px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  #pratiques .r-lede strong {
+    text-wrap: balance;
+  }
+  #pratiques .r-lede-note {
+    font-size: 14px;
+  }
+  #pratiques .r-med-ring {
+    margin-bottom: 20px;
+  }
+  #pratiques .r-med-resume {
+    margin: 12px auto;
+    font-size: 16px;
+  }
+  #pratiques .r-med-plus {
+    font-size: 13px;
+    padding: 10px 20px;
+    border: 1px solid #e8c27988;
+    border-radius: 28px;
+  }
+  .r-med h3 {
+    margin-bottom: 12px;
+  }
+  .r-medaillons {
+    gap: 32px;
+  }
+  .r-med + .r-med {
+    padding-top: 32px;
+  }
+  .fiche .sommaire button {
+    font-size: 11px;
+    min-height: 46px;
+    letter-spacing: 0.06em;
+  }
+  .fiche .feuillet {
+    height: 92svh;
+    grid-template-rows: min(22svh, 172px) minmax(0, 1fr);
+  }
+  .fiche .r-modal-copy {
+    padding: 18px 20px max(34px, env(safe-area-inset-bottom));
+  }
+  .fiche .r-modal-copy p {
+    line-height: 1.6;
+  }
+  .fiche .legende {
+    max-width: 53%;
+  }
+  .fiche .legende h3 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+  #tarifs .info,
+  #tarifs .choix {
+    min-width: 0;
+  }
+  #tarifs .info p,
+  .question,
+  #tarifs .r-ha-doc-note {
+    line-height: 1.55;
+  }
+  #tarifs .action {
+    max-width: 100%;
+    white-space: normal;
+    min-height: 48px;
+  }
+  .vers-films,
+  .vers-infos,
+  .vers-planning,
+  .passage-agenda {
+    height: clamp(68px, 10svh, 108px);
+  }
+  .films-entete {
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+  #videos .au-club {
+    margin: 38px 0 22px;
+  }
+  #videos .chaine .playlist {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #publications {
+    margin-bottom: 6px;
+  }
+  .agenda-tete {
+    gap: 28px;
+  }
+  .calendrier-club {
+    width: min(95%, 360px);
+    touch-action: manipulation;
+  }
+  #planning .rythme {
+    gap: 24px;
+  }
+  #planning .pendule {
+    width: min(76%, 300px);
+  }
+  #planning .horaire button {
+    min-height: 60px;
+  }
+  #planning .adresse {
+    line-height: 1.5;
+  }
+  .infos-titre {
+    margin-bottom: 32px;
+  }
+  .infos-contenu {
+    gap: 30px;
+  }
+  .vue .voir-plan {
+    min-height: 44px;
+  }
+  .contacts a {
+    overflow-wrap: anywhere;
+  }
+  .r-footer ul {
+    gap: 0 12px;
+  }
+  .r-footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .r-footer .pied-colonnes {
+    gap: 30px;
+  }
+  .pied-fin {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body #haut-page:not([hidden]) {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: 8px;
+    transition: opacity 0.22s;
+  }
+  body #haut-page.en-mouvement {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 760px) and (max-height: 735px) {
+  .opening .intro {
+    padding-top: calc(var(--r-nav-h) + 2px);
+  }
+  .opening .intro h1 {
+    margin: 5px 0 10px;
+    font-size: min(16vw, 8.2svh);
+  }
+  .opening .intro p {
+    font-size: 14px;
+    line-height: 1.42;
+    margin-bottom: 11px;
+    max-width: 24em;
+  }
+  .opening .intro .action {
+    padding: 10px 16px;
+  }
+  .opening .pose {
+    width: min(72vw, 38svh);
+  }
+  .opening .sun {
+    width: 29svh;
+    bottom: 12%;
+  }
+  .opening {
+    height: max(568px, 100svh);
+  }
+}
+@media (max-width: 360px) {
+  #nav .r-nav-in {
+    gap: 3px;
+  }
+  #nav .join {
+    font-size: 12px;
+    padding: 8px;
+  }
+  #nav .r-brand-txt {
+    max-width: 9em;
+  }
+  #club figcaption {
+    font-size: 15px;
+  }
+  #club figcaption span {
+    font-size: 10px;
+  }
+  .fiche .sommaire {
+    gap: 6px;
+    margin-inline: 14px;
+  }
+  .fiche .sommaire button {
+    font-size: 10px;
+  }
+  .r-footer .pied-colonnes,
+  .r-footer .signature {
+    min-width: 0;
+  }
+  .r-footer .marque {
+    max-width: 100%;
+  }
+  .r-footer .pied-contact a {
+    overflow-wrap: anywhere;
+  }
+  #titre-planning,
+  #titre-agenda,
+  #titre-infos {
+    font-size: 42px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 980px) {
+  #nav {
+    --barre: 58px;
+  }
+  #nav .r-brand img {
+    width: 56px;
+  }
+  .opening {
+    height: max(385px, 100svh);
+    align-items: center;
+  }
+  .opening .intro {
+    margin: 0 0 0 5%;
+    width: 48%;
+    text-align: left;
+    translate: none;
+    padding-top: 54px;
+  }
+  .opening .intro h1 {
+    font-size: clamp(42px, 6.6vw, 58px);
+    margin: 0 0 12px;
+  }
+  .opening .intro p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 24em;
+  }
+  .opening .intro .action {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .opening .pose {
+    width: min(33vw, 60svh);
+    left: 75%;
+    bottom: 3%;
+  }
+  .opening .sun {
+    width: min(30vw, 50svh);
+    left: 74%;
+    top: 43%;
+    bottom: auto;
+    transform: translate(-50%, calc(-50% + var(--shift, 0px)));
+  }
+  .opening .mountains {
+    top: 40%;
+  }
+  .opening .lotus-aube {
+    width: 88px;
+    left: 45%;
+    bottom: 4%;
+  }
+  .fiche .feuillet {
+    height: 90svh;
+    grid-template-columns: 34% 66%;
+    grid-template-rows: 100%;
+  }
+  .fiche .legende {
+    top: 9%;
+    left: 0;
+    text-align: center;
+    max-width: none;
+    width: 100%;
+  }
+  .fiche .legende h3 {
+    font-size: 24px;
+  }
+  .fiche .dessin {
+    width: 54%;
+    left: 50%;
+    top: 60%;
+  }
+  .fiche .sommaire {
+    min-height: 48px;
+    margin: 0 48px 0 16px;
+    gap: 10px;
+  }
+  .fiche .sommaire button {
+    font-size: 10px;
+  }
+  #grand-cours img {
+    height: calc(94svh - 46px);
+  }
+  #cinema {
+    width: min(92vw, 86svh);
+  }
+}
+@media (pointer: coarse) {
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: #ceae7138;
+  }
+  .r-socials a:after,
+  .r-socials a:before {
+    display: none;
+  }
+  #pratiques .r-med:hover img,
+  .agrandir-cours:hover img,
+  .extrait:hover img {
+    scale: 1;
+  }
+  :is(.action, .voir-plan, .r-med-plus, .commandes-films button, .cadran, .agrandir-cours):active {
+    filter: brightness(0.91);
+  }
+}
+@media (max-width: 760px) and (max-height: 635px) and (orientation: portrait) {
+  #nav {
+    --barre: 64px;
+  }
+  .opening .intro {
+    padding-top: 68px;
+  }
+  .opening .pose {
+    width: 34svh;
+  }
+  .opening .sun {
+    width: 28svh;
+    bottom: 11%;
+  }
+}
+@media (max-width: 360px) {
+  #nav .join span {
+    display: none;
+  }
+  #nav .r-brand-txt {
+    max-width: 10.6em;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 980px) {
+  .opening .lotus-aube {
+    bottom: 1.9%;
+  }
+}

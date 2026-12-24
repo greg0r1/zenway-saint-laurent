@@ -1,0 +1,331 @@
+/* ============================================================
+   PRATIQUES — médaillons des quatre disciplines
+   ============================================================ */
+#pratiques .r-head {
+  max-width: 57rem;
+}
+#pratiques .r-title {
+  text-transform: none;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  line-height: 1.04;
+}
+#pratiques .r-title em {
+  color: #ebd4a3;
+  white-space: nowrap;
+}
+#pratiques .r-title:before {
+  width: 96px;
+  margin-bottom: 16px;
+}
+#pratiques .r-lede {
+  max-width: 63ch;
+  color: #f5f0e5;
+  line-height: 1.65;
+}
+#pratiques .r-lede-note {
+  max-width: 72ch;
+  color: #cbd5c9;
+}
+.r-medaillons {
+  --diameter: clamp(170px, 15vw, 218px);
+  gap: clamp(28px, 3vw, 54px);
+  margin-top: clamp(46px, 5vw, 78px);
+}
+.fil {
+  position: absolute;
+  width: 100%;
+  height: 74px;
+  top: calc(var(--diameter) / 2 - 37px);
+  fill: none;
+  stroke: #d7b574;
+  stroke-width: 1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.r-med {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.r-med .r-med-ring {
+  width: min(100%, var(--diameter));
+  margin-bottom: 28px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.embleme {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.r-med .r-med-ring:after {
+  inset: -6px;
+  transform: none;
+  box-shadow: none;
+  border: 1px solid #d5b66d99;
+}
+.r-med-ring:before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0 30%,
+    #eac880 40% 52%,
+    transparent 65% 82%,
+    #eac880 90%,
+    transparent
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), black calc(100% - 1px));
+}
+.r-med h3 {
+  font-size: clamp(32px, 2.7vw, 44px);
+  color: var(--r-cream);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.r-med li:before,
+.r-med li:after {
+  display: none;
+}
+.r-med ul {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ecd5a6;
+}
+.r-med-resume {
+  font-size: 15px;
+  color: #d4ded4;
+  line-height: 1.65;
+  max-width: 32ch;
+  margin: 16px auto 18px;
+}
+.r-med-plus {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #f0d195;
+}
+.r-med-plus .plus {
+  font: 19px var(--r-sans);
+  line-height: 1;
+}
+.r-med button:focus-visible {
+  outline: 2px solid #fff4d7;
+  outline-offset: 12px;
+}
+.r-med:is(:hover, :focus-within) .r-med-ring:after {
+  border-color: #f8da95;
+}
+@media (max-width: 1040px) {
+  .fil {
+    display: none;
+  }
+  .r-medaillons {
+    gap: 54px 32px;
+  }
+  .r-med:nth-of-type(odd) {
+    --rank: 0 !important;
+  }
+  .r-med:nth-of-type(even) {
+    --rank: 1 !important;
+  }
+}
+@media (max-width: 620px) {
+  .r-medaillons {
+    --diameter: 166px;
+    gap: 46px;
+  }
+  #pratiques .r-title em {
+    display: block;
+  }
+  #pratiques .r-med {
+    --rank: 0 !important;
+  }
+  .r-med + .r-med {
+    padding-top: 48px;
+    border-top: 1px solid #e8c27940;
+  }
+  .r-med-resume {
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progressive .r-med {
+    transition:
+      opacity 0.72s ease,
+      transform 0.97s cubic-bezier(0.16, 0.76, 0.26, 1);
+    transition-delay: calc(var(--rank) * 145ms);
+  }
+  .progressive .r-med:not(.visible) {
+    opacity: 0;
+    transform: translateY(38px);
+  }
+  .progressive .r-med:focus-within {
+    transition: none;
+  }
+  .progressive .fil {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    transition: stroke-dashoffset 1.65s ease;
+  }
+  .progressive.started .fil {
+    stroke-dashoffset: 0;
+  }
+  .r-med-ring:before,
+  .embleme g,
+  .embleme .astre,
+  .r-med-plus .plus,
+  .embleme .leaf path {
+    transition:
+      transform 0.85s cubic-bezier(0.18, 0.72, 0.24, 1),
+      fill 0.65s;
+  }
+  .r-med:is(:hover, :focus-within) .r-med-ring:before {
+    transform: rotate(95deg);
+  }
+  .r-med:is(:hover, :focus-within) .plus {
+    transform: translate(3px, -3px);
+  }
+  .r-med:is(:hover, :focus-within) .astre {
+    transform: translate(-5px, -17px);
+  }
+  .r-med:is(:hover, :focus-within) .paysage {
+    transform: translateX(10px);
+  }
+  .tai-chi .leaf path {
+    transform: rotate(calc(var(--angle) * -0.23));
+    transition-delay: var(--delay);
+  }
+  .r-med:is(:hover, :focus-within) .tai-chi .leaf path {
+    transform: rotate(calc(var(--angle) * 0.1));
+    fill: #ceab6026;
+  }
+  .yoga .leaf path {
+    transform: rotate(calc(var(--angle) * -0.18)) scale(0.95);
+    transition-delay: var(--delay);
+  }
+  .r-med:is(:hover, :focus-within) .yoga .leaf path {
+    transform: rotate(calc(var(--angle) * 0.12)) scale(1.05);
+    fill: #faf6ee60;
+  }
+  .pilates .motif {
+    transform-origin: 78px 202px;
+  }
+  .r-med:is(:hover, :focus-within) .pilates .motif {
+    transform: rotate(6deg);
+  }
+  .r-med:is(:hover, :focus-within) .pilates .leaf path {
+    animation: feuille 2.8s ease-in-out var(--delay) infinite alternate;
+    fill: #74947444;
+  }
+  @keyframes feuille {
+    0% {
+      transform: rotate(0);
+    }
+    40% {
+      transform: rotate(-9deg);
+    }
+    100% {
+      transform: rotate(6deg);
+    }
+  }
+  .r-med:is(:hover, :focus-within) .qi-gong .flock {
+    transform: translate(15px, -15px);
+  }
+  .r-med:is(:hover, :focus-within) .souffle {
+    animation: vague 2.6s ease-in-out infinite;
+  }
+  .r-med .souffle:nth-child(2n) {
+    animation-delay: -0.35s;
+  }
+  .r-med .souffle:nth-child(3n) {
+    animation-delay: -0.65s;
+  }
+  @keyframes vague {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(6px, -6px);
+    }
+  }
+}
+#pratiques .r-title:before {
+  background: url("../img/paysage/aube.svg") center/contain no-repeat;
+}
+#pratiques .r-enso {
+  opacity: 0.13;
+  bottom: -180px;
+}
+
+#pratiques .r-lede strong {
+  display: block;
+  color: #ecd299;
+  font-weight: 500;
+  margin-bottom: 0.4em;
+}
+#pratiques .fil,
+#pratiques .r-med-ring:before {
+  display: none;
+}
+#pratiques .r-med-ring {
+  width: min(100%, 360px);
+  aspect-ratio: 1.48;
+  padding: 0;
+  border-radius: 48% 48% 9px 9px / 23% 23% 9px 9px;
+  background: none;
+}
+#pratiques .r-med-ring:after {
+  border-radius: inherit;
+  inset: -5px;
+}
+#pratiques .geste {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+#pratiques .geste img {
+  display: block;
+  border-radius: 0;
+  transform: scale(1.035);
+}
+#pratiques [data-modal="d-taichi"] img {
+  object-position: 18% center;
+}
+#pratiques [data-modal="d-qigong"] img {
+  object-position: 85% center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pratiques .geste img {
+    transition:
+      transform 1s cubic-bezier(0.2, 0.7, 0.25, 1),
+      filter 0.7s;
+  }
+  #pratiques .r-med:is(:hover, :focus-within) img {
+    transform: scale(1.075);
+    filter: saturate(1.05);
+  }
+}
+@media (min-width: 1041px) and (max-width: 1450px) {
+  body #haut-page:not([hidden]) {
+    right: 12px;
+    width: 46px;
+  }
+  #pratiques .r-medaillons {
+    max-width: calc(100vw - 136px);
+    margin-inline: auto;
+  }
+}

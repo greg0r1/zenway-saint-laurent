@@ -1,0 +1,416 @@
+/* ============================================================
+   INFOS PRATIQUES — accès, plan à la demande, contacts
+   ============================================================ */
+#planning {
+  padding-bottom: clamp(35px, 5vw, 68px);
+}
+.vers-infos {
+  position: relative;
+  overflow: hidden;
+  height: clamp(90px, 11vw, 168px);
+  background: #1b4332;
+  margin: -1px 0;
+}
+.vers-infos:before {
+  content: "";
+  position: absolute;
+  inset: -1px -12% 0;
+  transform: rotate(180deg);
+  background: url("../img/paysage/rivage.svg") center/100% 100%;
+}
+.vers-infos:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#f1ebdf, transparent 30%);
+}
+#infos {
+  padding: clamp(28px, 3vw, 54px) 0 clamp(70px, 8vw, 118px);
+  background:
+    radial-gradient(ellipse at 32% 53%, #28583f, transparent 61%),
+    linear-gradient(#1b4332 60%, #17392b);
+}
+#infos .r-wrap {
+  max-width: 1100px;
+}
+.infos-titre {
+  text-align: center;
+  margin: 0 0 clamp(42px, 5vw, 70px);
+}
+.infos-titre img {
+  margin: 0 auto 15px;
+}
+#titre-infos {
+  font: 500 clamp(48px, 5.6vw, 86px)/1 var(--r-serif);
+  margin: 0;
+  color: #f8f4ec;
+  letter-spacing: -0.04em;
+}
+#titre-infos em {
+  color: #ebd4a3;
+}
+.infos-contenu {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.vue {
+  position: relative;
+  aspect-ratio: 1.32;
+  isolation: isolate;
+  border-radius: 48% 48% 12px 12px / 48% 48% 12px 12px;
+  outline: 1px solid #c9a86aa6;
+  outline-offset: 7px;
+  overflow: hidden;
+  background: #ece5d5;
+}
+.paysage-acces,
+.paysage-acces img,
+#plan-kmcs,
+#plan-kmcs iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+.repere {
+  position: absolute;
+  top: 44%;
+  left: 51%;
+  transform: translate(-50%, -50%);
+  width: 15%;
+}
+.repere svg {
+  width: 100%;
+  height: auto;
+  color: #1b4332;
+  fill: #1b4332;
+  filter: drop-shadow(0 3px 4px #1b433230);
+}
+.repere:before {
+  content: "";
+  position: absolute;
+  background: var(--r-cream);
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 34%;
+  top: 19%;
+  z-index: 1;
+}
+.voir-plan {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 0;
+  border-radius: 40px;
+  line-height: 1;
+  background: var(--r-cream);
+  color: #17392b;
+  font: 600 15px var(--r-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 12px 22px;
+  box-shadow: 0 5px 20px #122e2230;
+}
+.voir-plan span {
+  font-size: 19px;
+}
+.vue:has([aria-expanded="true"]) {
+  border-radius: 14px;
+}
+.voir-plan[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+#plan-kmcs {
+  background: #e8e4da;
+}
+.trajet {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  margin: 26px auto 0;
+  color: #f2d189;
+  text-decoration: none;
+  font-size: 15px;
+}
+.trajet span {
+  font-size: 21px;
+}
+.contacts {
+  min-width: 0;
+}
+.coordonnee:not([hidden]) {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 22px;
+  padding: 26px 0;
+  border-top: 1px solid #f1e4c33d;
+  position: relative;
+}
+.coordonnee > svg {
+  width: 30px;
+  height: 30px;
+  margin-top: 3px;
+  color: #e5c27c;
+}
+.coordonnee > div {
+  min-width: 0;
+}
+.coordonnee h3 {
+  margin: 0 0 11px;
+  color: #faf6ee;
+  font: 500 clamp(29px, 2.7vw, 39px)/1.1 var(--r-serif);
+  letter-spacing: -0.02em;
+}
+.coordonnee a,
+.coordonnee span {
+  display: block;
+  color: #e1e8df;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  text-decoration: none;
+}
+.coordonnee a[data-info-link="venue"],
+.coordonnee a[data-info-link="phone"] {
+  color: #efd297;
+  margin-bottom: 4px;
+}
+.coordonnee a:hover,
+.trajet:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: white;
+}
+.voir-plan:hover {
+  background: #f4d795;
+}
+#infos :focus-visible {
+  outline: 2px solid #ffe3a2;
+  outline-offset: 4px;
+}
+.coordonnee:after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #dabc7b;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.coordonnee:is(:hover, :focus-within):after {
+  transform: scaleX(1);
+}
+@media (max-width: 900px) {
+  .infos-contenu {
+    grid-template-columns: 47% 1fr;
+    gap: 5%;
+  }
+  .coordonnee:not([hidden]) {
+    gap: 12px;
+    grid-template-columns: 25px 1fr;
+  }
+  .coordonnee > svg {
+    width: 24px;
+  }
+  .coordonnee a,
+  .coordonnee span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .infos-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .acces,
+  .contacts {
+    width: min(100%, 480px);
+  }
+  .vue {
+    width: 95%;
+    margin: auto;
+  }
+  .voir-plan {
+    font-size: 14px;
+    padding: 9px 16px;
+  }
+  .coordonnee:not([hidden]) {
+    padding: 21px 0;
+  }
+  .coordonnee a[data-info-link="email"] {
+    font-size: clamp(13px, 3.8vw, 15px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coordonnee:after,
+  .coordonnee > svg,
+  .paysage-acces img,
+  .repere,
+  .voir-plan,
+  .voir-plan span,
+  .trajet span,
+  .vue {
+    transition:
+      transform 0.65s cubic-bezier(0.16, 0.76, 0.25, 1),
+      color 0.35s,
+      background-color 0.35s,
+      border-radius 0.55s;
+  }
+  .coordonnee:is(:hover, :focus-within) > svg {
+    transform: translateY(-3px) rotate(-8deg);
+    color: #ffdc91;
+  }
+  .acces:is(:hover, :focus-within) .paysage-acces img {
+    transform: scale(1.05);
+  }
+  .acces:is(:hover, :focus-within) .repere {
+    transform: translate(-50%, -63%);
+  }
+  .trajet:is(:hover, :focus-visible) span {
+    transform: translate(3px, -3px);
+  }
+  @supports (animation-timeline: view()) {
+    .vers-infos {
+      view-timeline-name: --passinfo;
+    }
+    .vers-infos:before {
+      animation: infos-rive linear both;
+      animation-timeline: --passinfo;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes infos-rive {
+      from {
+        translate: -8% 0;
+      }
+      to {
+        translate: 8% 0;
+      }
+    }
+    .infos-titre,
+    .coordonnee,
+    .acces {
+      animation: infos-entree linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .acces:focus-within,
+    .coordonnee:focus-within {
+      animation: none;
+    }
+    @keyframes infos-entree {
+      from {
+        opacity: 0;
+        translate: 0 25px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+.plan-illustre {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#vue-lieu .voir-plan[aria-expanded="false"] {
+  background: #194938;
+  color: #fff8e9;
+}
+#vue-lieu .voir-plan[aria-expanded="false"] span {
+  color: #f7d795;
+}
+#vue-lieu .voir-plan:focus-visible {
+  outline: 3px solid #e8ad4c;
+  outline-offset: 3px;
+}
+.onde-plan {
+  transform-origin: 333px 229px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epingle-plan,
+  .plan-illustre {
+    transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .plan-illustre {
+    transform-origin: 56% 51%;
+  }
+  .vue:is(:hover, :focus-within) .plan-illustre {
+    transform: scale(1.035);
+  }
+  .vue:is(:hover, :focus-within) .epingle-plan {
+    transform: translateY(-8px);
+  }
+  .vue:is(:hover, :focus-within) .onde-plan {
+    animation: echo-plan 2.4s ease-out infinite;
+  }
+  @keyframes echo-plan {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .trace-plan,
+    .epingle-plan {
+      animation: route-plan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .trace-plan {
+      stroke-dasharray: 1;
+    }
+    .epingle-plan {
+      animation-name: arrivee-plan;
+      animation-range: entry 30% entry 90%;
+    }
+    @keyframes route-plan {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes arrivee-plan {
+      from {
+        opacity: 0;
+        translate: 0 -16px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+@media (max-width: 540px) {
+  .plan-illustre rect[x="131"],
+  .plan-illustre text[x="292"] {
+    transform: translateY(-13px);
+  }
+  .voir-plan {
+    bottom: 4%;
+    padding: 8px 14px;
+  }
+}

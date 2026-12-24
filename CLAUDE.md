@@ -10,7 +10,7 @@ Site vitrine statique pour **Zenway Saint-Laurent-du-Var**, section locale du r�
 
 - **Animatrice** : Béatrice Viallon (Béa)
 - **Lieu** : KMCS, 357 chemin des Iscles, Saint-Laurent-du-Var (06700)
-- **Séance** : mardi 17 h 45 – 18 h 45
+- **Séances** : mardi 17 h 45 – 18 h 45, et samedi 10 h – 11 h à partir du 9 janvier 2027
 - **Contact** : 06 66 05 66 49 · contact@zenwaysaintlaurentduvar.fr
 - **Repo GitHub** : github.com/greg0r1/zenway-saint-laurent
 - **Hébergement** : Vercel (connecté au repo GitHub, déploiement automatique)
@@ -66,7 +66,8 @@ api/
 │   ├── google.js        ← vérification du token Google (audience = GOOGLE_CLIENT_ID)
 │   ├── events.js        ← limites de longueur des champs, partagées par events/index.js et [id].js
 │   ├── planning.js      ← limites de longueur des champs, partagées par planning/index.js et [id].js
-│   └── infos.js          ← limites de longueur des champs, utilisées par infos/index.js
+│   ├── infos.js          ← limites de longueur des champs, utilisées par infos/index.js
+│   └── youtube.js        ← lecture du flux RSS YouTube, servie par infos/index.js (/api/youtube)
 ├── auth/
 │   ├── google.js        ← POST : vérifie le token Google, whitelist, pose le cookie
 │   ├── me.js             ← GET : session admin active ?
@@ -148,6 +149,18 @@ Chaque page dit en toutes lettres ce qu'elle commande sur le site public, et ce 
 
 Voir `README.md` pour la procédure complète (SQL Supabase, config Google Cloud Console).
 
+### Dernières vidéos YouTube : une route sans fonction de plus
+
+`GET /api/youtube` n'a pas de fichier à elle : `vercel.json` la réécrit vers `/api/infos?flux=videos`, et `api/_lib/youtube.js` lit le flux RSS public de la chaîne (aucune clé d'API). Une 13e fonction dépasserait la limite de 12 du plan Hobby. Le résultat est gardé 30 minutes par le cache de Vercel (`Vercel-CDN-Cache-Control`). Si le flux échoue, la page garde les deux vidéos écrites dans `index.html`.
+
+### Politique de sécurité (CSP)
+
+`vercel.json` n'autorise que les scripts servis par le site : pas de `<script>` en ligne, pas de worker `blob:`. Un worker est un vrai fichier de `assets/js/` (voir `paysage-soleil.js` et `paysage-lac-moteur.js`). Toute nouvelle origine externe s'ajoute à la directive concernée.
+
+### Médias
+
+Les extraits vidéo sont servis en statique depuis `assets/video/`, pas depuis Vercel Blob : dépasser l'allocation gratuite de Blob (10 Go de transfert par mois) coupe l'accès au store pendant 30 jours, ce qui emporterait aussi les images d'événements et le bulletin d'adhésion. Ils ne se chargent qu'au clic. Compresser tout nouvel extrait avant de l'ajouter (cible : moins de 5 Mo).
+
 ### Règles propres à cette exception
 
 - Ne jamais élargir ce backend à autre chose que les événements, le planning et les infos pratiques (pas d'espace membre, pas de gestion des adhésions — HelloAsso reste seul responsable de ça).
@@ -173,31 +186,45 @@ espace de noms du site après la mise en production, et se distingue des jetons
 `--ad-*` de l'administration.
 
 ```css
---r-dark: #343b3d /* Bandes sombres */ --r-dark-deep: #2b3133 /* Creux des bandes sombres */
-  --r-dark-raise: #3e4649 /* Relief sur bande sombre */ --r-cream: #f8f4ec /* Bandes claires */
-  --r-cream-2: #f1ebdf /* Crème chaud, fiches */ --r-cream-3: #faf6ee
-  /* Repères de la grille Planning */ --r-ink: #2b332f /* Texte sur clair */ --r-ink-soft: #5f6a62
-  /* Texte secondaire sur clair */ --r-bone: #e9e2d3 /* Texte sur sombre */ --r-bone-soft: #bcb6a8
-  /* Texte secondaire sur sombre */ --r-sage: #5d7358 /* Action de second rang */
-  --r-sage-deep: #4b5e47 /* Survol sauge, texte sauge */ --r-sage-light: #9fb298
-  /* Sauge sur sombre */ --r-sage-veil: #dfe7db /* Pastilles de sauge */ --r-gold: #c9a86a
-  /* Action principale, ornements */ --r-gold-warm: #d8bb85 /* Survol de l'or */
-  --r-gold-veil: #f0e4c9 /* Aplats d'or très clairs */ --r-line: #ddd4c1 /* Filet sur clair */
-  --r-line-strong: #cabfa7 /* Filet marqué sur clair */ --r-line-soft: #e8e0cf
-  /* Filet clair, grille et liste du Planning */ --r-line-dark: rgb(233 226 211 / 16%)
-  /* Filet sur sombre */ --r-line-dark-strong: rgb(233 226 211 / 28%) /* Filet marqué sur sombre */;
+--r-dark: #1b4332; /* Forêt : bandes sombres, titres, boutons pleins */
+--r-dark-deep: #17392b; /* Creux des bandes sombres */
+--r-dark-raise: #22543e; /* Relief sur bande sombre */
+--r-cream: #f8f4ec; /* Bandes claires */
+--r-cream-2: #f1ebdf; /* Crème chaud : bande Planning, fiches */
+--r-cream-3: #faf6ee; /* Crème le plus clair */
+--r-ink: #2b332f; /* Texte sur clair */
+--r-ink-soft: #5f6a62; /* Texte secondaire sur clair */
+--r-bone: #e9e2d3; /* Texte sur sombre */
+--r-bone-soft: #bcb6a8; /* Texte secondaire sur sombre */
+--r-sage: #2d6a4f; /* Interactions, italiques de titre sur clair */
+--r-sage-deep: var(--r-dark); /* Survol sauge, texte sauge */
+--r-sage-light: #6fa382; /* Sauge sur sombre */
+--r-sage-veil: #d8f3dc; /* Pastilles de sauge */
+--r-gold: #c9a86a; /* Soleil, filets, détails */
+--r-gold-warm: #d8bb85; /* Or sur sombre */
+--r-gold-veil: #f0e4c9; /* Aplats d'or très clairs */
+--r-gold-deep: #7d6229; /* Or lisible en texte sur clair */
+--r-gold-deep-hover: #8a6f36; /* Survol de l'or profond */
+--r-line: #ddd4c1; /* Filet sur clair */
+--r-line-strong: #cabfa7; /* Filet marqué sur clair */
+--r-line-soft: #e8e0cf; /* Filet clair */
+--r-line-dark: rgb(233 226 211 / 16%); /* Filet sur sombre */
+--r-line-dark-strong: rgb(233 226 211 / 28%); /* Filet marqué sur sombre */
 ```
 
-Quatre jetons de plus (`--r-anneau-haut`, `--r-anneau-corps`, `--r-anneau-bas`,
-`--r-anneau-ombre`) composent le dégradé de pierre qui cercle les médaillons de
-« Nos pratiques ». Ils n'existent que pour cet usage.
+Les fichiers de la scène d'accueil et des illustrations (`paysage.css`,
+`fiches.css`, `club.css`…) portent en plus des nuances d'illustration en dur
+(ciel, brume, reliefs, ors sur sombre). Elles viennent de la maquette de la
+refonte « paysage » : ne pas les reprendre pour de l'interface, où seuls les
+jetons ci-dessus servent.
 
 Ne jamais introduire de nouvelle couleur sans l'ajouter en variable CSS et justifier son usage.
-Le vert forêt (`#1b4332`) et le teal (`#2f8f7f`) de l'ancienne charte ne servent
-plus nulle part : le site public ne les emploie plus depuis la refonte, et
-l'administration a désormais sa propre palette (`--ad-*`, `assets/css/admin.css`),
-bâtie autour du Sarcelle Ardoise `#427482`. Les deux jeux de jetons ne se
-mélangent pas — voir « la règle de la porte » dans DESIGN.md.
+Le vert forêt (`#1b4332`) porte les bandes sombres et l'action du site public.
+Le turquoise n'y existe que dans le logo et les trois feuilles qui en reprennent
+le motif (`assets/img/paysage/feuilles.svg`). L'administration a sa propre
+palette (`--ad-*`, `assets/css/admin.css`), bâtie autour du Sarcelle Ardoise
+`#427482`. Les deux jeux de jetons ne se mélangent pas — voir « la règle de la
+porte » dans DESIGN.md.
 
 ### Typographies (auto-hébergées, woff2 dans `assets/fonts/`)
 
@@ -235,21 +262,29 @@ zenway-saint-laurent/
 │   │   ├── fonts.css        ← @font-face des polices auto-hébergées
 │   │   ├── base.css        ← jetons --r-*, reset, typo, boutons, révélation
 │   │   ├── nav.css          ← en-tête fixe, liens, burger, bandeau d'événement
-│   │   ├── hero.css         ← section d'accueil et ses ornements
-│   │   ├── sections.css     ← pratiques & bienfaits, adhésion (+ widget
-│   │   │                      HelloAsso), événements, planning, infos
-│   │   ├── video.css        ← galerie vidéo YouTube
+│   │   ├── sections.css     ← socle commun des sections
+│   │   ├── video.css        ← section « Nos dernières vidéos »
 │   │   ├── discipline-modal.css ← fiches des quatre disciplines + agrandissement
 │   │   │                      d'image d'événement (même châssis <dialog>)
 │   │   ├── admin.css        ← page /admin (console : coquille + tous les modules)
 │   │   ├── footer.css       ← pied de page
-│   │   └── responsive.css   ← media queries (chargé en dernier)
+│   │   ├── responsive.css   ← media queries du socle
+│   │   │     — puis l'habillage de la refonte « paysage », dans cet ordre :
+│   │   ├── paysage.css      ← scène d'accueil (ciel, soleil, reliefs, lac, portrait)
+│   │   ├── pratiques.css · fiches.css · adhesion.css · agenda.css
+│   │   ├── planning.css · infos.css · club.css   ← une feuille par section
+│   │   ├── navigation.css   ← en-tête et repère doré de la section active
+│   │   ├── signature.css    ← feuilles turquoise des titres, galerie vidéo
+│   │   ├── mouvement.css    ← entrées des sections au défilement
+│   │   ├── mobile.css       ← petits écrans tactiles
+│   │   └── tablette.css     ← formats intermédiaires (chargé en dernier)
 │   ├── fonts/               ← woff2 Cormorant Garamond / DM Sans
 │   │                          (sous-ensembles latin + latin-ext, auto-hébergés
 │   │                          pour éviter l'appel à fonts.googleapis.com)
 │   ├── js/
 │   │   ├── config-helloasso.js  ← slugs HelloAsso, injection des liens/widget
-│   │   ├── config-videos.js     ← clé YouTube + rendu de la galerie
+│   │   ├── config-videos.js     ← extraits du cours, lecteur YouTube à la demande,
+│   │   │                          dernières publications (fetch /api/youtube)
 │   │   ├── planning-schedule.js ← fetch /api/planning/public, alimente la grille « Planning »
 │   │   │                          et sa liste mobile (mêmes données, deux formes)
 │   │   ├── events-banner.js     ← fetch /api/events/public : liste, bandeau d'annonce,
@@ -258,6 +293,12 @@ zenway-saint-laurent/
 │   │   ├── infos-pratiques.js   ← fetch /api/infos, alimente « Infos pratiques » et le footer
 │   │   ├── practice-modals.js   ← ouverture des fiches disciplines
 │   │   ├── nav-reveal.js        ← état de la nav au défilement, tiroir mobile, révélation
+│   │   ├── paysage-base.js      ← références partagées par la scène d'accueil
+│   │   ├── paysage-soleil.js    ← texture du soleil (page + worker)
+│   │   ├── paysage-lumiere.js · paysage-oiseaux.js · paysage-scene.js
+│   │   ├── paysage-lac-moteur.js ← rendu du lac (page + worker)
+│   │   ├── paysage-lac.js       ← pilotage du lac
+│   │   ├── club.js · pratiques.js · agenda-motion.js · pied.js · mobile.js
 │   │   ├── config-admin.js      ← identifiant client Google (page /admin uniquement)
 │   │   ├── admin-auth.js        ← connexion Google + session, partagé par les modules admin
 │   │   ├── admin-store.js       ← magasins des événements, du planning et des infos pratiques + mise en forme des dates
@@ -267,18 +308,17 @@ zenway-saint-laurent/
 │   │   ├── admin-planning.js    ← module admin « Planning » (CRUD)
 │   │   ├── admin-infos.js       ← module admin « Infos pratiques » (CRUD, fiche unique)
 │   │   └── admin.js             ← coquille admin : menu, montage des pages, thème
-│   └── img/                 ← chaque photo existe en .jpg (ou .png) + .webp,
-│       │                      servies via <picture> ; les favicons et l'og-image
-│       │                      n'ont pas de variante webp
+│   ├── video/               ← extraits du cours en mp4 (H.264, 30 i/s, ~750 kbit/s)
+│   └── img/                 ← photos du site public en .webp ; les favicons, le logo
+│       │                      et l'og-image restent en png/jpg
 │       ├── logo/            ← logo-zenway (nav, footer)
 │       ├── bea/             ← photos de Béatrice
 │       ├── activites/       ← les quatre pratiques (médaillons de la page d'accueil)
 │       ├── disciplines/     ← fiches disciplines : *-origines et *-aujourdhui
-│       ├── ornements/       ← ornements SVG au trait, dessinés pour ce site
-│       │                      (bambou, feuillage, courbes, vague, sol, vigne,
-│       │                      volutes, ensō, spirales) + la petite pile de galets
-│       ├── adhesion/        ← photo de la grande pile de galets (section Adhésion),
-│       │                      seule photo purement décorative du site — voir DESIGN.md
+│       ├── paysage/         ← illustrations SVG de la refonte (reliefs, lac, feuilles…)
+│       ├── club/            ← photos de cours (`-800` : vignette, sans suffixe : agrandi)
+│       ├── video/           ← affiches des extraits de `assets/video/`
+│       ├── ornements/, adhesion/ ← ancienne version, plus chargés par la page
 │       ├── admin/           ← illustration du tableau de bord de /admin (hors site public)
 │       ├── favicons/        ← déclinaisons d'icône (16 → 512 px)
 │       └── meta/            ← og-image du partage social
@@ -311,21 +351,22 @@ Les sections dans l'ordre, chacune avec son commentaire `<!-- === NOM === -->` :
 2. Jeu d'icônes SVG (`<defs>` de symboles, tracé 1,5 px — repris par `<use href="#i-…">`)
 3. BANDEAU ÉVÉNEMENT (`#eventBanner`, masqué par défaut)
 4. NAV
-5. HERO (`#accueil`) — bande claire
-6. PRATIQUES & BIENFAITS (`#pratiques`) — bande **sombre** : les 4 médaillons, les 4 fiches disciplines en `<dialog>`
-7. TARIFS & ADHÉSION (`#tarifs`) — bande claire : points clés, CTA et widget HelloAsso, téléchargement du bulletin d'adhésion (PDF hébergé sur le store Vercel Blob, hors dépôt)
-8. VIDÉOS (`#videos`) — bande **sombre**
-9. ÉVÉNEMENTS (`#evenements`) — bande claire
-10. PLANNING (`#planning`) — bande claire
-11. INFOS PRATIQUES (`#infos`) — bande **sombre**
-12. Modale d'agrandissement d'image d'événement (`#eventImageModal`)
-13. FOOTER
-14. `<script src="...">` vers `assets/js/`, dans cet ordre : HelloAsso, Vidéos, Planning, Événements, Infos, Fiches disciplines, Nav/Révélation
+5. HERO (`#accueil`) — scène animée claire (lever de soleil, lac, portrait)
+6. LE CLUB (`#club`) — bande **sombre** : l'association, photos du cours et visionneuse
+7. PRATIQUES & BIENFAITS (`#pratiques`) — bande **sombre** : les 4 médaillons, les 4 fiches disciplines en `<dialog>` (onglets « En cours », « Origines », « Bienfaits »)
+8. TARIFS & ADHÉSION (`#tarifs`) — bande claire : points clés, CTA et widget HelloAsso, téléchargement du bulletin d'adhésion (PDF hébergé sur le store Vercel Blob, hors dépôt)
+9. VIDÉOS (`#videos`) — bande **sombre** : présentation Facebook, chaîne YouTube, extraits du cours
+10. ÉVÉNEMENTS (`#evenements`) — bande claire
+11. PLANNING (`#planning`) — bande claire : horloge et liste des séances
+12. INFOS PRATIQUES (`#infos`) — bande **sombre**
+13. Modale d'agrandissement d'image d'événement (`#eventImageModal`)
+14. FOOTER — paysage au crépuscule
+15. `<script src="...">` vers `assets/js/`. L'ordre des `paysage-*.js` est impératif : base, soleil, lumiere, oiseaux, lac-moteur, lac, scene (ils se partagent des constantes globales, déclarées dans `eslint.config.mjs`)
 
-La page avance par **bandes pleine largeur qui alternent le crème et l'ardoise**
-(classe `r-dark` sur les bandes sombres). Cette alternance est structurante : une
-nouvelle section s'insère en respectant le battement, jamais deux bandes de même
-valeur à la suite.
+La page avance par **bandes pleine largeur crème et vert forêt**, reliées par des
+reliefs illustrés (classe `r-dark` sur les bandes sombres). « Le club » et « Nos
+pratiques » forment un seul bloc sombre, « Événements » et « Planning » un seul
+bloc clair.
 
 Les sections « Pour qui », « Concept » et la levée finale de l'ancien site n'ont
 pas été reprises à la refonte : leur message est porté par le chapeau du hero et
@@ -333,7 +374,7 @@ le lede de « Nos pratiques ».
 
 ### Fichiers CSS (`assets/css/`)
 
-Le CSS est découpé en fichiers statiques par domaine fonctionnel, chargés via `<link rel="stylesheet">` dans le `<head>`, dans l'ordre où ils apparaissent dans l'arborescence ci-dessus (`responsive.css` toujours chargé en dernier pour surcharger les autres). Pas de préprocesseur, pas de build : du CSS brut, modifiable directement.
+Le CSS est découpé en fichiers statiques par domaine fonctionnel, chargés via `<link rel="stylesheet">` dans le `<head>`, dans l'ordre où ils apparaissent dans l'arborescence ci-dessus (l'habillage de la refonte surcharge le socle : l'ordre des `<link>` fait partie du style, `tablette.css` reste en dernier). Pas de préprocesseur, pas de build : du CSS brut, modifiable directement.
 
 Chaque fichier commence par un en-tête commenté :
 

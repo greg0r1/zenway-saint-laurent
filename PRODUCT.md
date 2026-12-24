@@ -23,7 +23,7 @@ Zenway est **une seule discipline** qui fusionne Tai-chi chuan, Yoga, Pilates et
 
 ## Operating Context
 
-- Séance : mardi 17 h 45 – 18 h 45, au KMCS, 357 chemin des Iscles, Saint-Laurent-du-Var (06700).
+- Séances : mardi 17 h 45 – 18 h 45, et samedi 10 h – 11 h à partir du 9 janvier 2027, au KMCS, 357 chemin des Iscles, Saint-Laurent-du-Var (06700).
 - Inscriptions et adhésions : HelloAsso, seul responsable de la gestion des membres et des paiements. Aucun espace membre côté site.
 - Contact : 06 66 05 66 49 · contact@zenwaysaintlaurentduvar.fr
 - Hébergement : Vercel, déploiement automatique depuis GitHub (`greg0r1/zenway-saint-laurent`). `main` = production, `develop` = préproduction, une branche par tâche, PR vers `develop`.
@@ -42,7 +42,7 @@ Zenway est **une seule discipline** qui fusionne Tai-chi chuan, Yoga, Pilates et
 ## Brand Commitments
 
 - Nom : Zenway Saint-Laurent-du-Var. Animatrice : Béatrice Viallon (Béa).
-- Palette figée, déjà en variables CSS. Site public (`--r-*`, `assets/css/base.css`) : crème (`--r-cream` `#f8f4ec`), ardoise chaude (`--r-dark` `#343b3d`), or (`--r-gold` `#c9a86a`), sauge (`--r-sage` `#5d7358`), os et encres (`--r-bone`, `--r-ink`), filets (`--r-line`). Administration (`--ad-*`, `assets/css/admin.css`) : identité propre, d'après une maquette fournie et validée par l'utilisateur — gris-bleu (`#f5f8f9`), blanc, et **Sarcelle Ardoise** (`#427482`) pour tout ce qui agit ou situe. L'or et le Cormorant du site public n'y entrent pas ; les titres de l'admin sont en DM Sans gras capitales. Un seul thème, pas de bascule sombre. Aucune couleur hors palette sans variable déclarée.
+- Palette figée, déjà en variables CSS. Site public (`--r-*`, `assets/css/base.css`) : crème (`--r-cream` `#f8f4ec`), vert forêt (`--r-dark` `#1b4332`), or (`--r-gold` `#c9a86a`), sauge (`--r-sage` `#2d6a4f`), os et encres (`--r-bone`, `--r-ink`), filets (`--r-line`). Administration (`--ad-*`, `assets/css/admin.css`) : identité propre, d'après une maquette fournie et validée par l'utilisateur — gris-bleu (`#f5f8f9`), blanc, et **Sarcelle Ardoise** (`#427482`) pour tout ce qui agit ou situe. L'or et le Cormorant du site public n'y entrent pas ; les titres de l'admin sont en DM Sans gras capitales. Un seul thème, pas de bascule sombre. Aucune couleur hors palette sans variable déclarée.
 - Deux polices, auto-hébergées, aucune autre : Cormorant Garamond (titres **du site public**), DM Sans (texte courant, interface, et **toute** l'administration, titres compris). Une troisième, Caveat, a été retirée : déclarée de longue date, elle n'habillait aucun texte.
 - Logo : trois feuilles SVG en dégradé vert/teal, « zen » en DM Sans gras, « way » en lettrage manuscrit teal. C'est une image, son lettrage est dessiné et ne dépend d'aucune police du site. Jamais déformé ni recoloré.
 - Ton : français standard, masculin générique, jamais d'écriture inclusive. Vouvoiement, chaleureux et apaisant, jamais directif ni médical. Champ lexical : zénitude, harmonie, équilibre, douceur, souffle, sérénité. Zéro emoji dans le contenu.
@@ -51,7 +51,7 @@ Zenway est **une seule discipline** qui fusionne Tai-chi chuan, Yoga, Pilates et
 ## Evidence on Hand
 
 - Photographies réelles disponibles dans `assets/img/` : Béatrice en posture (`bea-posture-005.png`), les quatre pratiques (`activite-taichi.jpg`, `activite-yoga.jpg`, `activite-pilates.jpg`, `activite-qigong.jpg`), les deux variantes du logo.
-- Vidéos YouTube réelles référencées dans `assets/js/config-videos.js`.
+- Vidéos YouTube réelles (chaîne lue par `/api/youtube`), extraits et photos de cours réels (`assets/video/`, `assets/img/club/`). **Accord des personnes visibles à obtenir avant toute mise en production.**
 - Système de design déjà relevé dans `.impeccable/design.json` (couleurs nommées, rampes tonales, ombres, motion, points de rupture).
 - Aucun témoignage, aucun chiffre de fréquentation, aucun tarif validé n'est disponible : ne jamais en inventer.
 

@@ -7,6 +7,9 @@
          public affiche, donc pas de route /public séparée.
          (Aussi une contrainte pratique : le plan Hobby de Vercel
          limite à 12 fonctions serverless par déploiement.)
+   GET ?flux=videos : dernières vidéos de la chaîne YouTube — public,
+         sans base de données. Appelé par le site sous /api/youtube
+         (réécriture dans vercel.json), logé ici pour la même limite.
    PUT : modifie les champs de la fiche existante — admin uniquement.
    Aucun POST/DELETE : la seule ligne possible vient de la migration
    (voir db/migrations/008_infos_pratiques.sql et le seed associé
@@ -16,8 +19,23 @@ const { getSupabase } = require('../_lib/supabase');
 const { exigerAdmin } = require('../_lib/session');
 const { champTropLong, champObligatoireInvalide, urlInvalide } = require('../_lib/infos');
 const { logAudit, logErreur } = require('../_lib/log');
+const { dernieresVideos } = require('../_lib/youtube');
 
 module.exports = async (req, res) => {
+  if (req.method === 'GET' && req.query?.flux === 'videos') {
+    try {
+      const videos = await dernieresVideos();
+      // vercel.json impose `no-store` à toute l'API : cet en-tête ne vise
+      // que le cache de Vercel, pour ne pas relire le flux à chaque visite.
+      res.setHeader('Vercel-CDN-Cache-Control', 'max-age=1800, stale-while-revalidate=86400');
+      res.status(200).json(videos);
+    } catch (erreur) {
+      logErreur('infos.videos', erreur);
+      res.status(502).json([]);
+    }
+    return;
+  }
+
   if (req.method === 'GET') {
     const supabase = getSupabase();
     const { data, error } = await supabase
