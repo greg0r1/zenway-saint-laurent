@@ -51,6 +51,12 @@
     return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   }
 
+  // Adresse affichée dans « Infos pratiques » au moment du rendu. Si la fiche
+  // arrive après, infos-pratiques.js met à jour les liens `data-info-mail`.
+  function adresseContact() {
+    return document.querySelector('#infos [data-info-link="email"]').href;
+  }
+
   // L'ancre porte l'identifiant de l'événement : c'est elle que vise le
   // bandeau d'annonce, qui n'a pas d'autre moyen de désigner la fiche.
   function ligneEvenement(ev) {
@@ -68,7 +74,7 @@
         ${ev.featured ? '<span class="vedette">À la une</span>' : ''}
         <h3>${echapper(ev.title)}</h3>
         ${ev.description ? `<p>${echapper(ev.description)}</p>` : ''}
-        <a href="mailto:contact@zenwaysaintlaurentduvar.fr?subject=${encodeURIComponent(ev.title)}">Demander un renseignement <span aria-hidden="true">↗</span></a>
+        <a data-info-mail href="${echapper(adresseContact())}?subject=${encodeURIComponent(ev.title)}">Demander un renseignement <span aria-hidden="true">↗</span></a>
       </div>
       ${image || '<div class="agenda-art" aria-hidden="true"></div>'}
     </article>`;
@@ -117,9 +123,11 @@
           .catch(() => local);
   source
     .then((data) => {
-      const events = (data?.events || [])
-        .filter((ev) => !ev.starts_at || ev.starts_at.slice(0, 10) >= dateDuJourLocale())
-        .sort((a, b) => (a.starts_at || '9999').localeCompare(b.starts_at || '9999'));
+      // Pas de filtre sur la date de début : un événement commencé reste en ligne
+      // jusqu'à sa fin de parution, que l'API applique déjà.
+      const events = (data?.events || []).sort((a, b) =>
+        (a.starts_at || '9999').localeCompare(b.starts_at || '9999')
+      );
 
       if (events.length) {
         const liste = document.getElementById('eventsGrid');

@@ -81,7 +81,18 @@
         a.href = `mailto:${infos.email}`;
         a.textContent = infos.email;
       });
-      if (urlSure(infos.map_url)) document.querySelector('#infos .trajet').href = infos.map_url;
+      // Liens des événements : l'adresse change, le sujet reste.
+      document.querySelectorAll('[data-info-mail]').forEach((a) => {
+        const sujet = a.href.indexOf('?');
+        a.href = `mailto:${infos.email}${sujet < 0 ? '' : a.href.slice(sujet)}`;
+      });
+      if (urlSure(infos.map_url))
+        document.querySelectorAll('[data-info-map]').forEach((a) => {
+          a.href = infos.map_url.trim();
+        });
+      document.querySelector('[data-info="address-line"]').textContent = infos.address
+        .trim()
+        .replace(/\s*\n\s*/g, ', ');
       const parking = document.querySelector('[data-info="parking"]');
       if (parking) parking.textContent = infos.parking;
     })

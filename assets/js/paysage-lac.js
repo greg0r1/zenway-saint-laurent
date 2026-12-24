@@ -9,6 +9,8 @@ const eau = (() => {
     local,
     busy = false,
     pending;
+  // Déclarées avant la création du worker : son repli appelle reflect() aussitôt.
+  let scaleX, scaleY, positions, previous;
   function fallback() {
     worker?.terminate();
     worker = null;
@@ -41,7 +43,6 @@ const eau = (() => {
       fallback();
     }
   } else local = renderer(lake);
-  let scaleX, scaleY, positions, previous;
   function reflect() {
     const rect = document.querySelector('#lac').getBoundingClientRect();
     const d = Math.min(devicePixelRatio, 1.5, 1500 / rect.width, 320 / rect.height);

@@ -22,16 +22,25 @@
     link.textContent = 'Itinéraire vers le cours ↗';
     link.target = '_blank';
     link.rel = 'noopener';
-    link.href = address.includes('357 chemin des Iscles')
-      ? section.querySelector('.adresse').href
-      : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
-    inner.append(text, document.createTextNode(address), document.createElement('br'), link);
+    const place = document.createTextNode('');
+    // Refait à chaque ouverture : l'adresse du club peut arriver après les créneaux.
+    function locate() {
+      const club = section.querySelector('.adresse');
+      const line = club.querySelector('[data-info="address-line"]').textContent.trim();
+      place.data = address.trim() || line;
+      link.href = place.data.includes(line.split(',')[0])
+        ? club.href
+        : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.data);
+    }
+    locate();
+    inner.append(text, place, document.createElement('br'), link);
     panel.append(inner);
     panel.className = 'precisions';
     panel.hidden = false;
     panel.inert = true;
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
+      if (open) locate();
       button.setAttribute('aria-expanded', String(open));
       panel.inert = !open;
       item.classList.toggle('ouvert', open);
@@ -79,7 +88,7 @@
         panel.replaceChildren(
           document.createTextNode(slot.label || 'Zenway'),
           document.createElement('br'),
-          document.createTextNode(slot.place || 'KMCS, 357 chemin des Iscles')
+          document.createTextNode(slot.place || '')
         );
         prepare(row);
         return row;
