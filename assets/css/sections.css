@@ -18,7 +18,7 @@
   bottom: -104px;
   width: clamp(260px, 32vw, 440px);
   aspect-ratio: 1;
-  background: url("../img/ornements/orn-enso.svg") no-repeat center/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat center/contain;
   opacity: 0.5;
   pointer-events: none;
 }
@@ -32,7 +32,7 @@
   top: -18px;
   width: clamp(180px, 22vw, 300px);
   height: clamp(150px, 18vw, 250px);
-  background: url("../img/ornements/orn-feuillage.svg") no-repeat left top/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat left top/contain;
   transform: scaleY(-1);
   opacity: 0.5;
   pointer-events: none;
@@ -46,7 +46,7 @@
   bottom: 12px;
   width: min(58vw, 760px);
   height: clamp(90px, 12vw, 170px);
-  background: url("../img/ornements/orn-volutes.svg") no-repeat left bottom/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat left bottom/contain;
   opacity: 0.6;
   pointer-events: none;
 }
@@ -71,7 +71,7 @@
   right: 0;
   top: clamp(-46px, -4.4vw, -34px);
   height: clamp(92px, 10vw, 150px);
-  background: url("../img/ornements/orn-vigne.svg") no-repeat center / 100% 100%;
+  background: url("../img/paysage/rosette.svg") no-repeat center / 100% 100%;
   pointer-events: none;
 }
 
@@ -215,7 +215,7 @@
 .r-galets-mini {
   width: 118px;
   height: 75px;
-  background: url("../img/ornements/orn-galets.svg") no-repeat center bottom/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat center bottom/contain;
   opacity: 0.9;
 }
 
@@ -243,7 +243,7 @@
   bottom: -16px;
   width: clamp(160px, 18vw, 260px);
   height: clamp(130px, 15vw, 210px);
-  background: url("../img/ornements/orn-feuillage.svg") no-repeat left bottom/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat left bottom/contain;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -259,7 +259,7 @@
   bottom: -10px;
   width: clamp(200px, 24vw, 380px);
   height: clamp(130px, 15vw, 240px);
-  background: url("../img/ornements/orn-spirales.svg") no-repeat right bottom/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat right bottom/contain;
   opacity: 0.55;
   filter: brightness(0.6);
   pointer-events: none;
@@ -469,7 +469,7 @@
   flex: 0 0 auto;
   width: 96px;
   aspect-ratio: 480 / 524;
-  background: url("../img/adhesion/galets-ombre.webp") no-repeat center/contain;
+  background: url("../img/paysage/rosette.svg") no-repeat center/contain;
 }
 
 /* ============================================================
@@ -591,7 +591,7 @@
   top: -30px;
   width: 300px;
   height: 118%;
-  background: url("../img/ornements/orn-bambou.svg") no-repeat right top/auto 100%;
+  background: url("../img/paysage/rosette.svg") no-repeat right top/auto 100%;
   opacity: 0.24;
   pointer-events: none;
 }

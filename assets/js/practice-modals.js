@@ -1,45 +1,85 @@
 /* ============================================================
-   FICHES DISCIPLINES — ouverture des quatre fenêtres de détail
-   Un <dialog> par discipline, deux déclencheurs chacune (le médaillon
-   photo et le lien « En détail ») : fermeture par la croix, par un clic
-   hors carte, ou par Échap (géré nativement par le navigateur, qui
-   fournit aussi le piège à focus).
+   FICHES DISCIPLINES — ouverture, onglets et fermeture des <dialog>
    ============================================================ */
-(function fichesDisciplines() {
-  const declencheurs = [...document.querySelectorAll('[data-modal]')];
-  if (!declencheurs.length) return;
-
-  // Deux déclencheurs peuvent partager la même fiche : les écouteurs
-  // propres à la <dialog> (croix, clic hors carte, fermeture) ne
-  // doivent donc être posés qu'une fois par fiche, pas une fois par
-  // déclencheur, sous peine de les déclencher deux fois à chaque clic.
-  const dernierDeclencheur = new Map();
-
-  declencheurs.forEach((btn) => {
-    const modale = document.getElementById(btn.dataset.modal);
-    if (!modale) return;
-
-    if (!dernierDeclencheur.has(modale)) {
-      dernierDeclencheur.set(modale, null);
-
-      modale.querySelector('.r-modal-close')?.addEventListener('click', () => modale.close());
-
-      modale.addEventListener('click', (e) => {
-        if (e.target === modale) modale.close();
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const dialog of document.querySelectorAll('dialog.fiche')) {
+    const root = document.documentElement;
+    const text = dialog.querySelector('.r-modal-copy');
+    const controls = [...dialog.querySelectorAll('.sommaire button')];
+    const panels = [...text.querySelectorAll('.volet')];
+    let trigger, anim;
+    function select(index) {
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+        controls[i].setAttribute('aria-pressed', String(i === index));
       });
-
-      modale.addEventListener('close', () => {
-        document.documentElement.classList.remove('r-noscroll');
-        dernierDeclencheur.get(modale)?.focus();
+      text.scrollTop = 0;
+    }
+    controls.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    const close = () => {
+      if (!dialog.open || dialog.classList.contains('fermeture')) return;
+      if (reduced.matches || !dialog.animate) {
+        finish();
+        return;
+      }
+      const { opacity, transform } = getComputedStyle(dialog);
+      anim?.cancel();
+      dialog.classList.add('fermeture');
+      anim = dialog.animate(
+        [
+          { opacity, transform },
+          { opacity: 0, transform: 'translateY(14px) scale(.978)' }
+        ],
+        { duration: 290, easing: 'cubic-bezier(.45,0,.7,1)', fill: 'forwards' }
+      );
+      const closing = anim;
+      closing.finished.then(
+        () => {
+          if (anim === closing && dialog.open) finish();
+        },
+        () => {}
+      );
+    };
+    dialog.querySelector('.r-modal-close').addEventListener('click', close);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+    });
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    function finish() {
+      dialog.close();
+      cleanup();
+    }
+    function cleanup() {
+      if (dialog.open || !trigger) return;
+      anim?.cancel();
+      dialog.classList.remove('fermeture');
+      root.classList.remove('r-noscroll');
+      trigger.focus({ preventScroll: true });
+      trigger = null;
+    }
+    dialog.addEventListener('close', cleanup);
+    for (const button of document.querySelectorAll('[data-modal="' + dialog.id + '"]')) {
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', dialog.id);
+      button.addEventListener('click', () => {
+        trigger = button;
+        root.classList.add('r-noscroll');
+        dialog.showModal();
+        select(0);
+        if (!reduced.matches && dialog.animate) {
+          anim = dialog.animate(
+            [
+              { opacity: 0, transform: 'translateY(22px) scale(.966)' },
+              { opacity: 1, transform: 'none' }
+            ],
+            { duration: 490, easing: 'cubic-bezier(.16,.76,.22,1)' }
+          );
+        }
       });
     }
-
-    btn.addEventListener('click', () => {
-      // Même verrou que le tiroir de navigation : sans lui la page reste
-      // défilable derrière la fiche, invisible mais toujours là.
-      document.documentElement.classList.add('r-noscroll');
-      dernierDeclencheur.set(modale, btn);
-      modale.showModal();
-    });
-  });
+  }
 })();

@@ -1,0 +1,295 @@
+/* ============================================================
+   SIGNATURE — feuilles turquoise des titres, galerie vidéo
+   ============================================================ */
+#club .club-label:before,
+#pratiques .r-title:before,
+.saison > span:before,
+.semaine header > span:before,
+#titre-films:before,
+.pied-fin .remonter:before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 36px;
+  background: url("../img/paysage/feuilles.svg") center/contain no-repeat;
+  flex: none;
+  vertical-align: middle;
+}
+#pratiques .r-title:before,
+#titre-films:before {
+  display: block;
+  width: 45px;
+  height: 47px;
+}
+#pratiques .r-title:before {
+  margin: 0 auto 15px;
+}
+.saison > span:after {
+  display: none;
+}
+.agenda-signe,
+.infos-titre img {
+  width: 44px;
+  height: 46px;
+}
+.pied-fin .remonter:before {
+  width: 24px;
+  height: 26px;
+}
+.decouvrir-films {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.presentation {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px / 18% 18% 8px 8px;
+  outline: 1px solid #d5b77c99;
+  outline-offset: 5px;
+  aspect-ratio: 1.55;
+  isolation: isolate;
+}
+.presentation img,
+.presentation:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.presentation:after {
+  background: linear-gradient(transparent 35%, #07231ff2);
+  z-index: -1;
+}
+.presentation .demarrer {
+  top: 42%;
+}
+.presentation div {
+  align-self: end;
+  padding: 5%;
+}
+#videos .decouvrir-films a,
+#projection a {
+  color: #faf6ee;
+  text-decoration: none;
+}
+#videos .decouvrir-films h3,
+#videos .au-club {
+  color: #faf6ee;
+  font: 500 clamp(28px, 2.7vw, 42px)/1.08 var(--r-serif);
+  margin: 0;
+}
+#videos .au-club {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 58px 0 32px;
+}
+.au-club:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #dec59466;
+}
+.decouvrir-films small {
+  display: block;
+  color: #ecd299;
+  font: 600 11px var(--r-sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+#publications {
+  margin: 12px 0 20px;
+}
+#publications a {
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1d59950;
+  font-size: clamp(15px, 1.22vw, 19px);
+}
+#publications img {
+  width: 32%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+#videos .chaine .playlist,
+#projection a {
+  color: #ebd4a3;
+  font-size: 15px;
+  border-bottom: 1px solid #ebd4a3;
+  padding-bottom: 4px;
+}
+#projection {
+  padding: 0;
+  margin: auto;
+  background: #10382e;
+  width: min(92vw, 120dvh);
+  border: 0;
+  border-radius: 16px;
+}
+#projection::backdrop {
+  background: #031c18dc;
+  backdrop-filter: blur(8px);
+}
+#projection div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+#projection button {
+  background: none;
+  color: #ebd4a3;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+}
+#projection iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+@media (max-width: 800px) {
+  .decouvrir-films {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .presentation {
+    aspect-ratio: 1.32;
+  }
+  .presentation .demarrer {
+    top: 38%;
+  }
+  .pied-fin .remonter:before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .presentation img,
+  #publications img,
+  .marque img,
+  .demarrer:before,
+  .motif-visible:before,
+  .agenda-signe,
+  .infos-titre img {
+    transition:
+      rotate 0.7s ease,
+      scale 0.7s ease;
+  }
+  .presentation:is(:hover, :focus-visible) img,
+  #publications a:is(:hover, :focus-visible) img {
+    scale: 1.045;
+  }
+  .presentation:hover .demarrer:before,
+  .motif-visible:hover:before,
+  .agenda-signe:hover,
+  .infos-titre:hover img,
+  .marque:hover img {
+    rotate: -6deg;
+    scale: 1.08;
+  }
+  .motif-visible:before,
+  .infos-titre img.motif-visible {
+    animation: ouvrir-feuilles 1s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+  }
+  @keyframes ouvrir-feuilles {
+    from {
+      opacity: 0;
+      transform: translateY(7px) rotate(-13deg) scale(0.88);
+    }
+  }
+}
+
+.opening .lotus-aube {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  left: 14%;
+  bottom: 3.7%;
+  width: clamp(128px, 13vw, 215px);
+  aspect-ratio: 160 / 108;
+  opacity: 0.92;
+  will-change: translate;
+}
+@media (max-width: 760px) {
+  .opening .lotus-aube {
+    left: 1%;
+    width: 24vw;
+    bottom: 5%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening.ready .lotus-aube {
+    animation: flotter 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes flotter {
+    to {
+      translate: 4px 0;
+    }
+  }
+}
+
+/* Le centre des ellipses coïncide avec la pointe commune des feuilles. */
+.cercles-lac > g {
+  transform-origin: 80px 68px;
+  opacity: 0.38;
+  transform: scale(0.31);
+}
+.cercles-lac > g:nth-child(2) {
+  transform: scale(0.58);
+  opacity: 0.2;
+}
+.cercles-lac > g:nth-child(3) {
+  transform: scale(0.84);
+  opacity: 0.08;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cercles-lac > g {
+    animation: onde-rive 7.8s linear infinite;
+  }
+  .cercles-lac > g:nth-child(2) {
+    animation-delay: -2.6s;
+  }
+  .cercles-lac > g:nth-child(3) {
+    animation-delay: -5.2s;
+  }
+  .rest .cercles-lac > g,
+  .hors-champ .cercles-lac > g {
+    animation-play-state: paused;
+  }
+  @keyframes onde-rive {
+    0% {
+      transform: scale(0.035);
+      opacity: 0;
+    }
+    12% {
+      transform: scale(0.19);
+      opacity: 0.85;
+    }
+    38% {
+      transform: scale(0.48);
+      opacity: 0.54;
+    }
+    70% {
+      transform: scale(0.77);
+      opacity: 0.19;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+}

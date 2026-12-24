@@ -100,19 +100,23 @@ zenway-saint-laurent/
 │   │   ├── fonts.css           ← @font-face des polices auto-hébergées
 │   │   ├── base.css            ← variables, reset, typographie, logo, reveal
 │   │   ├── nav.css             ← en-tête fixe, liens, burger
-│   │   ├── hero.css            ← section d'accueil
-│   │   ├── sections.css        ← concept, planning, pour qui, vidéos, événements…
-│   │   ├── video.css           ← composant vidéo (teaser + galerie)
+│   │   ├── sections.css        ← socle commun des sections
+│   │   ├── video.css           ← section vidéos
 │   │   ├── discipline-modal.css← fiches des quatre disciplines (modale)
 │   │   ├── admin.css           ← back-office (coquille + tous les modules)
 │   │   ├── footer.css          ← pied de page
-│   │   └── responsive.css      ← media queries, chargé en dernier
+│   │   ├── responsive.css      ← media queries du socle
+│   │   └── paysage.css … tablette.css ← habillage de la refonte, une feuille par
+│   │                              section (ordre et rôles dans CLAUDE.md)
 │   ├── fonts/                  ← woff2 Cormorant Garamond et DM Sans
-│   ├── img/                    ← chaque visuel en .jpg/.png + .webp, servis en <picture>
-│   │   ├── logo/  bea/  activites/  disciplines/  hero/  video/  favicons/  meta/
+│   ├── video/                  ← extraits du cours (mp4 compressés)
+│   ├── img/                    ← photos en .webp, illustrations en .svg
+│   │   ├── logo/  bea/  activites/  disciplines/  club/  paysage/  video/  favicons/  meta/
 │   └── js/
 │       ├── config-helloasso.js ← slugs HelloAsso, injection des liens et du widget
-│       ├── config-videos.js    ← vidéo teaser du hero + galerie YouTube
+│       ├── config-videos.js    ← extraits du cours + chaîne YouTube (/api/youtube)
+│       ├── paysage-*.js        ← scène animée de l'accueil
+│       ├── club.js  pratiques.js  agenda-motion.js  pied.js  mobile.js
 │       ├── planning-schedule.js← alimente la section « Planning » depuis l'API
 │       ├── events-banner.js    ← alimente la section « Événements », le bandeau et le
 │       │                          « Prochain rendez-vous » calculé des infos pratiques
@@ -291,15 +295,9 @@ elle-même depuis le back-office.
 
 **Vidéos** — `assets/js/config-videos.js` :
 
-```js
-const CONFIG_VIDEOS = {
-  teaser: {
-    youtubeId: "XXXXXXXXXXX", // identifiant de la vidéo teaser du hero
-    duration: "1:30"
-  },
-  gallery: [{ youtubeId: "XXXXXXXXXXX", title: "Titre de la vidéo" }]
-};
-```
+- les publications de la chaîne YouTube arrivent seules, par `/api/youtube` ;
+- les extraits du cours se modifient dans la section `#videos` d'`index.html` : un fichier `.mp4`
+  compressé dans `assets/video/`, son affiche `.webp` dans `assets/img/video/`.
 
 **HelloAsso** — `assets/js/config-helloasso.js` :
 
@@ -609,14 +607,14 @@ Puis, à l'œil :
 
 ## 📞 Contacts
 
-|                |                                                         |
-| -------------- | ------------------------------------------------------- |
-| **Animatrice** | Béatrice Viallon (Béa)                                  |
-| **Téléphone**  | 06 66 05 66 49                                          |
-| **E-mail**     | contact@zenwaysaintlaurentduvar.fr                      |
-| **Lieu**       | KMCS, 357 chemin des Iscles, 06700 Saint-Laurent-du-Var |
-| **Séance**     | Mardi, 17 h 45 – 18 h 45                                |
-| **Réseau**     | [Zenway — Raymond Holle](https://zenway-rh.fr)          |
+|                |                                                                      |
+| -------------- | -------------------------------------------------------------------- |
+| **Animatrice** | Béatrice Viallon (Béa)                                               |
+| **Téléphone**  | 06 66 05 66 49                                                       |
+| **E-mail**     | contact@zenwaysaintlaurentduvar.fr                                   |
+| **Lieu**       | KMCS, 357 chemin des Iscles, 06700 Saint-Laurent-du-Var              |
+| **Séances**    | Mardi 17 h 45 – 18 h 45 ; samedi 10 h – 11 h (dès le 9 janvier 2027) |
+| **Réseau**     | [Zenway — Raymond Holle](https://zenway-rh.fr)                       |
 
 ---
 

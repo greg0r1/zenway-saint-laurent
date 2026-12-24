@@ -1,17 +1,17 @@
 ---
 name: Zenway Saint-Laurent-du-Var
-description: Un site vitrine en bandes alternées de crème et d'ardoise chaude, ponctué d'or et de sauge, et une console d'administration classique qui en partage les caractères.
+description: Un site vitrine en paysage illustré, crème et vert forêt, éclairé d'or, et une console d'administration classique à la palette distincte.
 colors:
   gold: "#c9a86a"
   gold-warm: "#d8bb85"
   gold-veil: "#f0e4c9"
-  sage: "#5d7358"
-  sage-deep: "#4b5e47"
-  sage-light: "#9fb298"
-  sage-veil: "#dfe7db"
-  dark: "#343b3d"
-  dark-deep: "#2b3133"
-  dark-raise: "#3e4649"
+  sage: "#2d6a4f"
+  sage-deep: "#1b4332"
+  sage-light: "#6fa382"
+  sage-veil: "#d8f3dc"
+  dark: "#1b4332"
+  dark-deep: "#17392b"
+  dark-raise: "#22543e"
   cream: "#f8f4ec"
   cream-2: "#f1ebdf"
   bone: "#e9e2d3"
@@ -234,7 +234,7 @@ components:
 
 Le projet porte **deux surfaces au registre volontairement différent**, tenues ensemble par une seule palette, trois caractères et une même discipline de tracé.
 
-**Le site public — « les bandes qui alternent ».** La page ne pose pas de cartes sur un fond : elle avance par bandes pleine largeur qui alternent le crème (`#f8f4ec`) et l'ardoise chaude (`#343b3d`), sans jamais rien encadrer. Le contenu est posé à même la bande, tenu par des filets de 1 px et par l'espace ; l'ombre ne sert qu'aux médaillons et aux médias, jamais à découper un bloc de texte. Chaque bande porte un ou deux ornements au trait, dessinés pour ce site — bambou, feuillage, courbes de niveau, vigne dorée, ensō, volutes — et une illustration en matière, la petite pile de galets du pied de « Nos pratiques ». La grande pile, dans « Adhésion & inscription », est une exception délibérée : une vraie photo plutôt qu'un dessin, seule photo purement décorative du site (les autres photos — Béatrice, les quatre pratiques, les fiches disciplines — montrent toutes un fait, jamais un décor). La discipline que le site présente fusionne quatre pratiques en un seul enchaînement continu ; la page fait de même, une bande coulant dans la suivante par une coupure courbe plutôt qu'une ligne droite.
+**Le site public — « le paysage qui s'éveille ».** L'accueil est une scène : un soleil d'or mat se lève derrière six reliefs, le lac en reprend les reflets, trois oiseaux décollent et Béatrice tient la posture sur la berge. La suite prolonge ce paysage par bandes pleine largeur, crème (`#f8f4ec`) et vert forêt (`#1b4332`), reliées par des crêtes et des courbes plutôt que par des coupures droites, jusqu'au crépuscule du pied de page. Les photos de cours montrent le vrai groupe, au KMCS. Le mouvement reste lent, se suspend hors écran et disparaît quand le visiteur demande moins d'animations.
 
 **L'administration — la console, d'après une maquette épinglée.** `/admin` ne cherche pas à prolonger les bandes du site : c'est un outil, et sa forme vient d'une maquette que l'utilisateur a fournie et validée. Barre latérale blanche à gauche, pleine hauteur, qui ne bouge jamais ; zone de travail gris-bleu très clair à droite ; une page par section, montée dans une grille de douze colonnes. Les cartes sont blanches, arrondies (14 px) et tenues par l'ombre plutôt que par le filet — à l'inverse du site public, qui n'arrondit que ses médias et n'ombre jamais un bloc de texte.
 
@@ -246,45 +246,45 @@ Le public du site est majoritairement senior : la densité reste basse, les cibl
 
 **Key Characteristics :**
 
-- Côté site : des bandes pleine largeur qui alternent crème et ardoise, des coupures courbes entre elles, des ornements au trait dessinés pour ce site
+- Côté site : une scène d'accueil animée, des bandes crème et vert forêt reliées par des reliefs illustrés, trois feuilles turquoise en signature des titres
 - Côté admin : une grille de cartes blanches arrondies sur fond gris-bleu, une barre latérale blanche, un seul thème
-- L'or rare et décisif **côté site seulement** ; la sauge pour l'action de second rang côté site, le sarcelle ardoise pour tout ce qui agit côté admin
+- L'or pour la lumière et les détails, le vert forêt pour l'action **côté site** ; le sarcelle ardoise pour tout ce qui agit côté admin
 - Cormorant pour les titres **du site public**, DM Sans pour tout le reste et pour la totalité de l'admin — deux polices, pas une de plus
 - Des icônes tracées, jamais un glyphe unicode ni un emoji
 - L'état écrit avant d'être coloré
 
 ## Colors
 
-Deux mondes de couleur qui ne se partagent plus rien. Le site public vit en crème et ardoise chaude, ponctué d'or et de sauge ; l'administration vit en gris-bleu, blanc et sarcelle ardoise. Les jetons du site sont préfixés `--r-*` et définis en tête de `assets/css/base.css`, ceux de l'admin `--ad-*` en tête de `assets/css/admin.css`.
+Deux mondes de couleur qui ne se partagent plus rien. Le site public vit en crème et vert forêt, éclairé d'or ; l'administration vit en gris-bleu, blanc et sarcelle ardoise. Les jetons du site sont préfixés `--r-*` et définis en tête de `assets/css/base.css`, ceux de l'admin `--ad-*` en tête de `assets/css/admin.css`.
 
 ### Primary
 
-- **Or Sanctuaire** (`#c9a86a`) : la seule couleur de décision **du site public** — le bouton d'appel, le cerclage des médaillons, la vigne et les volutes, les puces de liste. Jamais décoratif au point de perdre son sens. **N'entre pas dans l'administration**, qui a sa propre couleur d'action (voir Sarcelle Ardoise).
+- **Forêt** (`#1b4332`), **Forêt Profonde** (`#17392b`), **Forêt Levée** (`#22543e`) : les bandes sombres, leur creux et leur relief ; les titres sur clair ; tous les boutons pleins du site public.
+- **Or Sanctuaire** (`#c9a86a`) : la lumière du site — soleil, filets, anneaux, repère de la section active. En texte sur clair, il n'est pas lisible : employer **Or Profond** (`#7d6229`). **N'entre pas dans l'administration**, qui a sa propre couleur d'action (voir Sarcelle Ardoise).
 - **Or Chaud** (`#d8bb85`) : le survol de l'or, et le second point des dégradés dorés.
 - **Or Voile** (`#f0e4c9`) : les aplats d'or très clairs sur fond crème — fond d'icône d'événement, points de lumière des ornements.
 
 ### Secondary
 
-- **Sauge** (`#5d7358`) : la seule couleur végétale du site public, réservée à l'action de second rang — le bouton d'inscription du hero, le bandeau d'événement, les icônes de libellé.
-- **Sauge Profonde** (`#4b5e47`) : le survol de la sauge, et le texte de sauge sur fond clair.
-- **Sauge Claire** (`#9fb298`) et **Voile de Sauge** (`#dfe7db`) : la sauge sur fond sombre, et les pastilles de sauge sur fond clair.
+- **Sauge** (`#2d6a4f`) : le survol des boutons et l'italique des titres sur fond clair.
+- **Sauge Profonde** (`#1b4332`) : même valeur que la Forêt, par renvoi de jeton.
+- **Sauge Claire** (`#6fa382`) et **Voile de Sauge** (`#d8f3dc`) : la sauge sur fond sombre, et les pastilles de sauge sur fond clair.
 - **Sarcelle Ardoise** (`#427482`, `--ad-accent`) : **la couleur de l'administration, et d'elle seule**. Elle porte tout ce qui agit ou situe — bouton d'action plein (texte blanc, 5,2:1), icônes, liseré et champ de l'entrée de menu active, soulignement de l'onglet courant, anneau de focus, puces de liste. Deux satellites : `#3a6674` au survol, et **`#2c6373`** (`--ad-accent-text`) pour tout usage en texte ou en lien, où `#427482` seul n'atteint pas AA sur blanc. Son champ très pâle est `#dcebee` (`--ad-accent-field`).
-- **Teal Sanctuaire** (`#2f8f7f`) : ne sert plus nulle part. Conservé ici comme mémoire de l'ancienne charte, à ne pas réintroduire.
+- **Turquoise des feuilles** : la couleur du logo, reprise par le seul motif des trois feuilles (`assets/img/paysage/feuilles.svg`). Jamais une couleur d'interface.
 
 ### Neutral
 
 - **Crème** (`#f8f4ec`) et **Crème Chaud** (`#f1ebdf`) : les bandes claires du site, et la matière des fiches disciplines.
-- **Ardoise Chaude** (`#343b3d`), **Ardoise Profonde** (`#2b3133`), **Ardoise Levée** (`#3e4649`) : les bandes sombres, leur creux et leur relief. Ce ne sont pas des gris : ils tirent tous vers le vert.
+- L'ardoise chaude (`#343b3d`) de la version précédente ne sert plus.
 - **Os** (`#e9e2d3`) et **Os Doux** (`#bcb6a8`) : texte principal et secondaire sur bande sombre.
 - **Encre** (`#2b332f`) et **Encre Douce** (`#5f6a62`) : texte principal et secondaire sur bande claire.
 - **Filet** (`#ddd4c1`) et **Filet Marqué** (`#cabfa7`) : les deux poids de trait sur clair. Sur sombre, ce sont `--r-line-dark` et `--r-line-dark-strong`, l'os à 16 % et 28 %.
-- **Vert Forêt Profonde** (`#1b4332`) : ne sert plus nulle part depuis que l'admin a sa propre palette. Conservé ici comme mémoire de l'ancienne charte, à ne pas réintroduire.
 - **Les neutres de l'admin**, tous tirés vers le bleu-vert et non vers le gris : fond de page `#f5f8f9`, surface `#ffffff`, relief `#f2f7f8` (en-tête de tableau, rangée d'action au repos), encre `#22333a`, encre douce `#4e6169`, encre muette `#64777d` (4,7:1 sur blanc — le plancher, pas une marge), titre `#1c2b31`.
 - **La teinte de la carte statistique** : `#cfe2e7` (`--ad-tint`) en dégradé vers `#dcebee`, et `#b7d3da` (`--ad-tint-deep`) pour le filigrane de feuilles qui l'habite. Ces deux jetons n'existent que pour cette carte.
 
-### La pierre des médaillons
+### Les couleurs d'illustration
 
-Quatre jetons (`--r-anneau-haut` `#c1b8a6`, `--r-anneau-corps` `#8e887c`, `--r-anneau-bas` `#7b7060`, `--r-anneau-ombre` `#635b50`) composent le dégradé de pierre qui cercle les quatre médaillons de « Nos pratiques ». Ils n'existent que pour cet usage : c'est le seul endroit du site où une couleur imite une matière plutôt que de désigner un rôle.
+Le ciel, la brume, les reliefs et les ors posés sur sombre portent des nuances propres, écrites dans les feuilles de la refonte et dans les SVG de `assets/img/paysage/`. Elles servent l'image, jamais l'interface. Les quatre jetons `--r-anneau-*` de l'ancien cerclage de pierre subsistent dans `base.css` mais les médaillons portent désormais un double filet d'or.
 
 ### Tertiary
 
@@ -321,9 +321,9 @@ Les deux sont auto-hébergées en woff2 dans `assets/fonts/` (sous-ensembles lat
 
 ### Hierarchy
 
-- **Display** (DM Sans 300, `clamp(2rem, 4.6vw, 3.65rem)`, capitales, `0.01em`) : le H1 du hero, une seule fois par page. C'est la seule exception à la règle du serif en titre — le hero parle en capitales larges, pas en serif.
-- **Signature** (Cormorant 400 italique, `clamp(1.8rem, 3vw, 2.5rem)`) : « Le Zenway », sous le H1. Une ligne par page, jamais deux.
-- **Headline** (Cormorant 400, `clamp(1.9rem, 3.4vw, 2.9rem)`, capitales, `0.02em`) : les H2 de section du site public.
+- **Display** (Cormorant 500, casse normale) : le H1 du hero, une seule fois par page. Ses mots « en une seule pratique » passent en italique : ils portent le message clé.
+- **Signature** (Cormorant italique) : « Le Zenway », sous le H1. Une ligne par page, jamais deux.
+- **Headline** (Cormorant 500, approche serrée d'environ `-0.04em`, casse normale) : les H2 de section du site public, avec un second membre en italique.
 - **Page title** (DM Sans 700, `1.7rem`, 1.1, `0.01em`, capitales) : le titre de page dans l'en-tête de l'admin. Taille fixe, jamais fluide ; ramenée à `1.4rem` sous 900 px et `1.25rem` sous 700 px.
 - **Panel title** (DM Sans 700, `1.2rem`, 1.2) : le titre du panneau latéral. En casse normale, pas en capitales : c'est souvent un titre d'événement saisi par l'utilisatrice.
 - **Gate title** (DM Sans 700, `1.55rem`, `0.02em`, capitales) : le mot « Administration » sur l'écran de connexion.
@@ -340,7 +340,7 @@ Les deux sont auto-hébergées en woff2 dans `assets/fonts/` (sous-ensembles lat
 - **Section label** (700, `0.8rem`, `0.09em`, capitales) : le titre d'un bloc de page.
 - **Overline** (700, `0.74rem`, `0.09em`, capitales) : en-têtes de colonne, compteurs, chapeau du panneau. **Réservé à ces emplois**, jamais au-dessus d'un titre de page.
 - **Top overline** (600, `0.78rem`, `0.06em`, capitales) : la ligne « Zenway Saint-Laurent-du-Var · Backoffice » au-dessus du titre de page. **Exception épinglée, voir la règle du chapeau ci-dessous** — cet emploi, et lui seul, est autorisé au-dessus d'un titre.
-- **Eyebrow** (DM Sans 400, `0.82rem`, `0.18em`, capitales) : le chapeau au-dessus du H1 du hero, et lui seul sur le site public.
+- **Eyebrow** (DM Sans 600, `12px`, `0.16em`, capitales) : le court repère au-dessus de certains titres du site public (« L'association Zenway », « Saison 2026 – 2027 », « Zenway · Tous niveaux »), toujours accompagné des feuilles.
 
 ### Named Rules
 
@@ -348,17 +348,23 @@ Les deux sont auto-hébergées en woff2 dans `assets/fonts/` (sous-ensembles lat
 
 **La règle du serif absent en mode tâche.** Dans l'admin, Cormorant ne touche plus rien du tout. Titres compris : ils passent au DM Sans gras capitales. Une console n'a pas de voix éditoriale.
 
-**La règle du chapeau interdit, et sa seule exception.** Aucun sur-titre en petites capitales espacées au-dessus d'un titre. L'overline existe comme en-tête de colonne, titre de bloc ou étiquette de contexte dans le panneau. **L'unique exception est l'en-tête de l'admin** (« Zenway Saint-Laurent-du-Var · Backoffice » au-dessus du titre de page) : elle vient d'une maquette épinglée par l'utilisateur, elle situe l'outil pour quelqu'un qui y arrive par URL directe, et elle n'est reconductible nulle part ailleurs — surtout pas sur le site public.
+**La règle du chapeau.** Dans l'admin, aucun sur-titre en petites capitales espacées au-dessus d'un titre. L'overline existe comme en-tête de colonne, titre de bloc ou étiquette de contexte dans le panneau. **L'unique exception est l'en-tête de l'admin** (« Zenway Saint-Laurent-du-Var · Backoffice » au-dessus du titre de page) : elle vient d'une maquette épinglée par l'utilisateur, elle situe l'outil pour quelqu'un qui y arrive par URL directe, et elle n'est reconductible sur aucune autre page de l'admin. Le site public, lui, emploie l'Eyebrow décrit plus haut quand il apporte une information (association, saison, niveau).
 
 ## Layout
 
 ### Le site public
 
-Un conteneur de 1180 px (`--r-maxw`) avec une gouttière de 28 px (`--r-gut`). La page n'a pas de fond propre : chaque section porte le sien, en bande pleine largeur, et le conteneur ne fait que borner le texte. Trois ruptures :
+Un conteneur de 1070 à 1230 px selon la section, sur des bandes pleine largeur. Trois paliers structurent l'adaptation :
 
-- **1040 px** — les médaillons passent de quatre à deux colonnes, les grilles à deux colonnes se resserrent.
-- **880 px** — menu burger, tiroir plein écran, colonne unique pour les grilles de section. Les nappes d'ornement s'effacent en opacité plutôt que de disparaître.
-- **620 px** — les médaillons passent à une colonne ; les ornements qui sont des compositions en largeur (la vigne des médaillons, les volutes du bas de section, la vague de coupure du hero) sont retirés : à cette largeur ils se resserrent en nœuds au lieu de se lire.
+- **1080 px** — la navigation passe au menu compact.
+- **980 px** — les extraits vidéo deviennent un carrousel à commandes, les cibles tactiles passent à 44 px minimum.
+- **760 px** — colonne unique ; le portrait passe sous le texte, mains et pieds toujours visibles ; la parallaxe s'atténue.
+
+`tablette.css` règle les formats intermédiaires, portrait et paysage.
+
+### Le mouvement
+
+Le lever du soleil dure 5,4 secondes et commande toute la lumière : ciel, halo, reflets, contre-jour du portrait. Les entrées de section suivent le défilement. Tout s'arrête hors écran. `prefers-reduced-motion` affiche directement le paysage éclairé, sans animation : toute nouvelle animation doit respecter cette préférence.
 
 ### L'administration
 
@@ -436,7 +442,7 @@ Un liseré coloré de plus de 1 px sur le flanc d'un bloc n'existe pas dans ce s
 - **Déconnexion :** à part des actions de page, tout à droite de l'en-tête — filet et texte sarcelle sur fond de surface. Sous 700 px elle perd son libellé et ne garde que son icône, son `aria-label` portant le mot.
 - **Working :** le bouton garde sa place et sa largeur, son icône est remplacée par une roue de 16 px et son libellé dit ce qui se passe (« Enregistrement… »). Il retrouve son icône exacte au retour, et tout le pied du panneau se verrouille pendant l'opération.
 
-**Les boutons du site public** forment une famille à part, en gélule : **Gold** (fond or, texte ardoise) pour l'appel d'une bande sombre, **Sage** (fond sauge, texte crème) pour l'appel d'une bande claire, **Line** (filet seul) pour l'action de second rang. Un seul bouton plein par bande — s'il en faut deux, le second passe en Line.
+**Les boutons du site public** forment une famille à part, en gélule : **plein** (fond forêt, texte blanc) pour l'appel principal, **filet** pour l'action de second rang, **or** sur bande sombre. Un seul bouton plein par bande.
 
 ### Inputs / Fields
 
@@ -507,7 +513,7 @@ Chaque page de l'admin dit en toutes lettres ce que le site publie à cause d'el
 
 - **Do** passer par les jetons `--ad-*` pour toute couleur de l'admin.
 - **Do** écrire tout état en toutes lettres, avec son icône, avant de lui donner une couleur.
-- **Do** garder une seule couleur d'accent dans l'admin, le Sarcelle Ardoise, et une seule dans le site public, l'or.
+- **Do** garder une seule couleur d'accent dans l'admin, le Sarcelle Ardoise, et une seule couleur d'action dans le site public, le vert forêt.
 - **Do** employer `--ad-accent-text` (`#2c6373`) dès que le sarcelle devient du texte ou un lien : `--ad-accent` n'atteint pas AA sur blanc.
 - **Do** garder les cibles cliquables au-dessus de 44 px et la densité basse.
 - **Do** dessiner les icônes en SVG, tracé 1,5 px et bouts arrondis, et poser le tracé sur le `<svg>` porteur du `<use>` — un sélecteur ne franchit pas le clone, une propriété héritée si.
@@ -520,7 +526,7 @@ Chaque page de l'admin dit en toutes lettres ce que le site publie à cause d'el
 ### Don't:
 
 - **Don't** imbriquer une surface dans une surface de même nature : une liste séparée par des filets répond au même besoin.
-- **Don't** poser un sur-titre en petites capitales espacées au-dessus d'un titre — hors l'unique en-tête de l'admin, épinglé par la maquette.
+- **Don't** poser un sur-titre en petites capitales espacées au-dessus d'un titre de l'admin — hors l'unique en-tête de l'admin, épinglé par la maquette.
 - **Don't** utiliser un liseré coloré de plus de 1 px sur le flanc d'un bloc pour marquer un état — hors l'unique entrée de menu active de l'admin, qui marque une position et non un état.
 - **Don't** faire entrer l'or ou le Cormorant dans `/admin`, ni sortir le sarcelle vers le site public.
 - **Don't** introduire une couleur hors palette sans la déclarer en variable.
@@ -529,5 +535,5 @@ Chaque page de l'admin dit en toutes lettres ce que le site publie à cause d'el
 - **Don't** poser du flou ou du verre en décoration ; le relief de ce système est une ombre et un filet, pas une texture.
 - **Don't** laisser une surface de contenu de l'admin sans le rayon de son jeton (12/18/24 px) ; à l'inverse, ne pas donner à un bloc de texte du site public un rayon hors de sa liste assumée (médias, encarts, gélules).
 - **Don't** poser une ombre sous un bloc de texte du site public : ce relief est réservé aux médaillons, aux médias et au formulaire d'adhésion.
-- **Don't** laisser un ornament de composition en largeur (vigne, volutes, vague de coupure) sous 620 px : il s'y resserre en nœud.
+- **Don't** couper les mains ou les pieds de Béatrice dans la scène d'accueil, à aucune largeur.
 - **Don't** animer un bouton d'admin en déplacement au survol : la couleur suffit.

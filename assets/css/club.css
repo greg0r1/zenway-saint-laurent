@@ -1,0 +1,549 @@
+/* ============================================================
+   CLUB — présentation de l'association, photos et visionneuse
+   ============================================================ */
+#club {
+  margin-top: -3px;
+  padding: clamp(72px, 8vw, 130px) 0 0;
+  background: #1b4332;
+}
+.collectif {
+  max-width: 1230px;
+  display: grid;
+  grid-template-columns: 37% 56%;
+  align-items: center;
+  gap: 7%;
+  padding-bottom: clamp(56px, 7vw, 100px);
+  border-bottom: 1px solid #e8d6a839;
+}
+.club-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #ecd5a6;
+  letter-spacing: 0.16em;
+  font: 600 12px var(--r-sans);
+  text-transform: uppercase;
+}
+.club-label:before {
+  content: "";
+  width: 37px;
+  height: 1px;
+  background: #d8b576;
+}
+#titre-club {
+  font: 500 clamp(54px, 5vw, 81px)/0.95 var(--r-serif);
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+  color: #faf6ee;
+}
+#titre-club em {
+  display: block;
+  color: #ebd4a3;
+}
+.cours-txt p {
+  font-size: clamp(16px, 1.17vw, 19px);
+  line-height: 1.67;
+  color: #e3e9de;
+  margin: 0 0 13px;
+}
+.cours-txt .essai {
+  color: #fff8e6;
+  font-weight: 600;
+  margin-top: 22px;
+}
+.cours-txt a {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  color: #ecd5a6;
+  font-weight: 500;
+  border-bottom: 1px solid #d5b576;
+  text-decoration: none;
+  padding: 3px 0;
+}
+.cours-txt a span {
+  transition: transform 0.35s;
+}
+.cours-txt a:is(:hover, :focus-visible) span {
+  transform: translateY(4px);
+}
+.cours-image {
+  position: relative;
+  margin: 0;
+  outline: 1px solid #d7b57488;
+  outline-offset: 8px;
+  overflow: hidden;
+  border-radius: 48% 48% 6px 6px / 22% 22% 6px 6px;
+}
+.cours-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#videos .equilibre .affiche {
+  background: url("../img/club/baton.webp") 60% center/cover no-repeat;
+  transition: transform 1.1s cubic-bezier(0.16, 0.76, 0.25, 1);
+}
+.equilibre .affiche > *,
+.equilibre .affiche:before {
+  display: none;
+}
+#videos .equilibre .source-film {
+  background: #f8f4ecf2;
+  padding: 7px 12px;
+  border-radius: 18px;
+}
+#videos .equilibre .lire {
+  left: 18%;
+}
+#videos .equilibre:after {
+  background: linear-gradient(0deg, #09261ef5, #0b291f88 19%, transparent 42%);
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .collectif {
+    grid-template-columns: 43% 51%;
+    gap: 6%;
+  }
+  .intro p {
+    max-width: 20em;
+  }
+}
+@media (max-width: 760px) {
+  .collectif {
+    grid-template-columns: 100%;
+    gap: 36px;
+    max-width: 530px;
+  }
+  .cours-image {
+    margin: 0 7px;
+    outline-offset: 5px;
+  }
+  .cours-txt {
+    display: contents;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .club-label {
+    justify-content: center;
+    order: 0;
+  }
+  .club-label:before {
+    display: none;
+  }
+  #titre-club {
+    order: 1;
+    text-align: center;
+    margin: -20px 0 0;
+  }
+  .cours-image {
+    order: 2;
+  }
+  .cours-txt p,
+  .cours-txt a {
+    order: 3;
+    justify-self: start;
+    margin: 0;
+  }
+  .cours-txt p + p,
+  .cours-txt .essai,
+  .cours-txt a {
+    margin-top: -20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #videos .equilibre:is(:hover, :focus-visible) .affiche {
+    transform: scale(1.045);
+  }
+  @supports (animation-timeline: view()) {
+    .cours-image img {
+      animation: classe linear both;
+      animation-timeline: view();
+    }
+    @keyframes classe {
+      from {
+        transform: scale(1.05) translateY(-2%);
+      }
+      to {
+        transform: scale(1.05) translateY(2%);
+      }
+    }
+  }
+}
+
+/* Le versant se prolonge jusqu’au cours. */
+#club {
+  background:
+    radial-gradient(ellipse at 73% 52%, #315f4866, transparent 58%),
+    linear-gradient(#1b4332, #183e30 48%, #1b4332);
+  isolation: isolate;
+}
+#club:before {
+  content: "";
+  position: absolute;
+  inset: -1px -12% auto;
+  height: clamp(74px, 10vw, 148px);
+  background: url("../img/paysage/courants.svg") center/100% 100% no-repeat;
+  opacity: 0.19;
+  pointer-events: none;
+  z-index: -1;
+}
+.collectif {
+  position: relative;
+}
+.collectif:after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 26px;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  background: #1b4332 url("../img/paysage/aube.svg") center/72px auto no-repeat;
+}
+.cours-txt .essai {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cours-txt .essai:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #d7b574;
+  rotate: 45deg;
+  flex-shrink: 0;
+}
+.cours-txt a {
+  position: relative;
+  min-height: 44px;
+}
+.cours-image {
+  border-radius: 48% 48% 10px 10px / 22% 22% 10px 10px;
+  box-shadow: 0 24px 48px -22px #071e16aa;
+}
+.agrandir-cours {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+.loupe,
+#grand-cours button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #faf6eeed;
+  color: #17392b;
+  border: 0;
+  box-shadow: 0 3px 14px #132f2544;
+  z-index: 2;
+}
+.loupe svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+}
+#club .cours-image:focus-within {
+  outline: 3px solid #ffdc8a;
+}
+.agrandir-cours:focus-visible {
+  outline: none;
+}
+.agrandir-cours:is(:hover, :focus-visible) .loupe {
+  background: #ffdf96;
+}
+#grand-cours {
+  width: min(92vw, 124dvh, 1400px);
+  padding: 0;
+  border: 0;
+  margin: auto;
+  background: #17392b;
+  overflow: hidden;
+  border-radius: 12px;
+}
+#grand-cours img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#grand-cours button {
+  top: 12px;
+  right: 12px;
+  font-size: 26px;
+  cursor: pointer;
+}
+#grand-cours::backdrop {
+  background: #061f18d9;
+  backdrop-filter: blur(7px);
+}
+#haut-page:not([hidden]) {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 48px);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #17392b;
+  color: #fff4d8;
+  z-index: 85;
+  box-shadow:
+    0 4px 22px #0f241d47,
+    inset 0 0 0 1px #e6d09c88;
+  display: grid;
+  place-items: center;
+}
+#haut-page svg {
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#haut-page circle {
+  stroke: #f2ca78;
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--reste, 100);
+}
+#haut-page path {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+#haut-page:is(:hover, :focus-visible) {
+  background: #26563e;
+  outline: 2px solid #e8c273;
+  outline-offset: 3px;
+}
+#accueil:focus {
+  outline: none;
+}
+html.r-noscroll #haut-page {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  #haut-page:not([hidden]) {
+    width: 44px;
+    right: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .loupe {
+    bottom: 9px;
+    right: 9px;
+    width: 38px;
+    height: 38px;
+  }
+  .cours-txt p {
+    padding-right: 26px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lumiere-cours {
+    position: absolute;
+    inset: -28%;
+    background: radial-gradient(ellipse at center, #ffe7a4aa, transparent 53%);
+    mix-blend-mode: screen;
+    z-index: 1;
+    opacity: 0;
+    translate: var(--x, 0%) var(--y, 0%);
+    transition:
+      opacity 0.55s,
+      translate 0.65s ease-out;
+    pointer-events: none;
+  }
+  .agrandir-cours:is(:hover, :focus-visible) .lumiere-cours {
+    opacity: 0.42;
+  }
+  .cours-image img,
+  .loupe,
+  .cours-image {
+    transition:
+      scale 1.1s cubic-bezier(0.16, 0.76, 0.25, 1),
+      outline-color 0.6s,
+      background-color 0.45s;
+  }
+  .agrandir-cours:is(:hover, :focus-visible) img {
+    scale: 1.045;
+  }
+  .cours-image:hover {
+    outline-color: #f6cb75;
+  }
+  .agrandir-cours:is(:hover, :focus-visible) .loupe {
+    scale: 1.09;
+  }
+  #grand-cours[open],
+  #haut-page:not([hidden]) {
+    animation: entree 0.4s ease both;
+  }
+  #haut-page path {
+    transition: transform 0.35s ease;
+  }
+  #haut-page:is(:hover, :focus-visible) path {
+    transform: translateY(-3px);
+  }
+  @supports (animation-timeline: view()) {
+    #club {
+      view-timeline-name: --club;
+    }
+    #club:before {
+      animation: traversee linear both;
+      animation-timeline: --club;
+      animation-range: entry 0% cover 72%;
+    }
+    @keyframes traversee {
+      from {
+        translate: -9% -24%;
+        opacity: 0;
+      }
+      to {
+        translate: 8% 0;
+        opacity: 0.22;
+      }
+    }
+    #club .cours-txt > *,
+    #club .cours-image {
+      animation: entree-club linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    #club .cours-image {
+      animation-range: entry 0% entry 55%;
+    }
+    #club .cours-txt a:focus-visible,
+    #club .cours-image:focus-within {
+      animation: none;
+    }
+    @keyframes entree-club {
+      from {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cours-txt a span {
+    transition: none;
+  }
+}
+.collectif:after {
+  bottom: 0;
+  background-color: transparent;
+}
+#club .cours-image {
+  display: grid;
+  grid-template-columns: 59fr 41fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 12px;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#club .agrandir-cours {
+  overflow: hidden;
+  border-radius: 9px;
+  outline: 1px solid #e8ca8866;
+  outline-offset: 3px;
+  aspect-ratio: 1.13;
+}
+#club .agrandir-cours:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+  border-radius: 50% 50% 9px 9px / 23% 23% 9px 9px;
+}
+#club .agrandir-cours img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+#club .agrandir-cours:is(:hover, :focus-visible) {
+  outline: 2px solid #efcc84;
+}
+#club .loupe {
+  width: 34px;
+  height: 34px;
+  bottom: 10px;
+  right: 10px;
+}
+#club .loupe svg {
+  width: 18px;
+}
+#club figcaption {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ecd5a6;
+  font: italic 21px var(--r-serif);
+  padding-top: 7px;
+}
+#club figcaption:before {
+  content: "";
+  height: 1px;
+  background: #d7b57470;
+  flex: 1;
+  order: 1;
+}
+#club figcaption span {
+  order: 2;
+  font: 12px var(--r-sans);
+  color: #e3e9de;
+}
+#grand-cours {
+  width: min(92vw, 68dvh);
+  max-height: 96dvh;
+}
+#grand-cours img {
+  height: min(115vw, 85dvh);
+  object-fit: contain;
+}
+#grand-cours .parcourir {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  color: #ecd5a6;
+  height: min(10dvh, 60px);
+}
+#grand-cours .parcourir button {
+  position: static;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+}
+@media (max-width: 550px) {
+  #club .cours-image {
+    gap: 9px;
+  }
+  #club figcaption {
+    font-size: 17px;
+    gap: 6px;
+  }
+  #club figcaption span {
+    font-size: 10px;
+  }
+  #club .loupe {
+    height: 25px;
+    width: 25px;
+    right: 5px;
+    bottom: 5px;
+  }
+}

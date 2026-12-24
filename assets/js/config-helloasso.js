@@ -38,47 +38,82 @@ const HELLOASSO = {
     if (onlineNote) onlineNote.style.display = '';
     if (fallbackNote) fallbackNote.style.display = 'none';
 
-    // Widget embarqué (optionnel) -> affiché seulement si ready. Un
-    // loader s'affiche pendant le chargement de l'iframe ; si elle ne
-    // charge pas dans le délai imparti (ou en erreur réseau), le bloc
-    // widget disparaît et il ne reste que le bouton HelloAsso.
-    const wrap = document.getElementById('haWidgetWrap');
-    const f = document.getElementById('haWidget');
-    const ph = document.getElementById('haPlaceholder');
-    if (f && wrap) {
-      if (ph) {
-        ph.textContent = 'Chargement du formulaire d’adhésion...';
-        ph.classList.add('ha-widget-loading');
-      }
+    const template = document.getElementById('haDesktop');
+    const phone = matchMedia(
+      '(max-width: 760px), (max-height: 540px) and (orientation: landscape) and (pointer: coarse)'
+    );
+    const wrap = template.content.firstElementChild;
+    const frame = wrap.querySelector('#haWidget');
+    const note = wrap.querySelector('#haPlaceholder');
+    const panel = wrap.querySelector('#haPanel');
 
-      let loaded = false;
-      const giveUp = () => {
-        if (!loaded) wrap.style.display = 'none';
-      };
-      const timeout = setTimeout(giveUp, 8000);
-      const requestedAt = Date.now();
-
-      f.addEventListener('load', () => {
-        // Une page d'erreur ou une frame refusée (mauvais slug, embarquement
-        // bloqué) se charge quasi instantanément, contrairement au vrai
-        // formulaire : on l'assimile à un échec plutôt que d'afficher une
-        // iframe cassée à la place du repli.
-        if (Date.now() - requestedAt < 350) {
-          clearTimeout(timeout);
-          giveUp();
+    if (wrap && frame) {
+      const toggle = wrap.querySelector('summary');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let anim,
+        timer,
+        expanded = false;
+      function adapt() {
+        if (onlineNote)
+          onlineNote.textContent = phone.matches
+            ? 'Le formulaire s’ouvre sur le site HelloAsso.'
+            : 'Adhésion et règlement en ligne sur HelloAsso.';
+        if (!phone.matches) {
+          template.after(wrap);
           return;
         }
-        loaded = true;
-        clearTimeout(timeout);
-        f.style.display = 'block';
-        if (ph) ph.style.display = 'none';
+        anim?.cancel();
+        clearTimeout(timer);
+        frame.onload = frame.onerror = null;
+        wrap.open = expanded = false;
+        toggle.setAttribute('aria-expanded', 'false');
+        wrap.remove();
+        frame.removeAttribute('src');
+        note.textContent = 'Chargement du formulaire…';
+      }
+      phone.addEventListener('change', adapt);
+      adapt();
+      function loadForm() {
+        if (!wrap.open || frame.hasAttribute('src')) return;
+        const fallback = () => {
+          note.textContent = 'Le formulaire tarde à s’afficher ?';
+        };
+        timer = setTimeout(fallback, 9000);
+        frame.onload = () => {
+          clearTimeout(timer);
+          note.textContent = 'En cas de difficulté, utilisez le lien direct.';
+        };
+        frame.onerror = () => {
+          clearTimeout(timer);
+          fallback();
+        };
+        frame.src = base + '/widget';
+      }
+      toggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        expanded = !expanded;
+        const start = wrap.open ? panel.getBoundingClientRect().height : 0;
+        anim?.cancel();
+        wrap.open = true;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        panel.inert = !expanded;
+        if (expanded) loadForm();
+        const end = expanded ? panel.scrollHeight : 0;
+        const finish = () => {
+          wrap.open = expanded;
+          anim = null;
+        };
+        if (reduced.matches || !panel.animate || start === end) {
+          finish();
+          return;
+        }
+        anim = panel.animate([{ height: start + 'px' }, { height: end + 'px' }], {
+          duration: expanded ? 490 : 360,
+          easing: 'cubic-bezier(.22,.72,.24,1)'
+        });
+        anim.onfinish = finish;
       });
-      f.addEventListener('error', () => {
-        clearTimeout(timeout);
-        giveUp();
-      });
-
-      f.src = base + '/widget';
+      loadForm();
     }
   } else {
     // Slugs non confirmés : on retire le chemin HelloAsso plutôt que de
@@ -96,4 +131,30 @@ const HELLOASSO = {
     const wrap = document.getElementById('haWidgetWrap');
     if (wrap) wrap.style.display = 'none';
   }
+})();
+
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let step = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        observer.unobserve(el);
+        el.style.setProperty('--delay', Math.min(step++, 4) * 105 + 'ms');
+        el.classList.add('entree-adhesion');
+      }
+    },
+    { rootMargin: '0px 0px 1% 0px' }
+  );
+  document.querySelectorAll('#tarifs .arrive').forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    observer.observe(el);
+    el.addEventListener('focusin', () => {
+      observer.unobserve(el);
+      el.classList.remove('entree-adhesion');
+    });
+  });
 })();

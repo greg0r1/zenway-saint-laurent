@@ -51,6 +51,12 @@
     return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   }
 
+  // Adresse affichée dans « Infos pratiques » au moment du rendu. Si la fiche
+  // arrive après, infos-pratiques.js met à jour les liens `data-info-mail`.
+  function adresseContact() {
+    return document.querySelector('#infos [data-info-link="email"]').href;
+  }
+
   // L'ancre porte l'identifiant de l'événement : c'est elle que vise le
   // bandeau d'annonce, qui n'a pas d'autre moyen de désigner la fiche.
   function ligneEvenement(ev) {
@@ -61,16 +67,17 @@
           <span class="r-vh">Agrandir l'image de l'événement « ${echapper(ev.title)} »</span>
         </button>`
       : '';
-    return `
-      <article class="r-evt" id="evenement-${echapper(ev.id)}">
-        <span class="r-evt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-calendrier"/></svg></span>
-        <div>
-          <h3>${date ? `<span class="r-evt-date">${echapper(date)}</span> · ` : ''}${echapper(ev.title)}</h3>
-          ${ev.description ? `<p>${echapper(ev.description)}</p>` : ''}
-          ${image}
-          ${ev.featured ? '<span class="r-evt-tag">À la une</span>' : ''}
-        </div>
-      </article>`;
+    const [day, month, year] = (date || '').split(' ');
+    return `<article class="r-evt">
+      ${date ? `<time datetime="${echapper(ev.starts_at.slice(0, 10))}"><strong>${day.padStart(2, '0')}</strong><span>${month} ${year}</span></time>` : '<div class="sans-date">À préciser</div>'}
+      <div class="agenda-corps">
+        ${ev.featured ? '<span class="vedette">À la une</span>' : ''}
+        <h3>${echapper(ev.title)}</h3>
+        ${ev.description ? `<p>${echapper(ev.description)}</p>` : ''}
+        <a data-info-mail href="${echapper(adresseContact())}?subject=${encodeURIComponent(ev.title)}">Demander un renseignement <span aria-hidden="true">↗</span></a>
+      </div>
+      ${image || '<div class="agenda-art" aria-hidden="true"></div>'}
+    </article>`;
   }
 
   /* ---------- Agrandissement de l'image ----------
@@ -107,10 +114,20 @@
     if (!modale.open) modale.showModal();
   }
 
-  fetch('/api/events/public')
-    .then((res) => (res.ok ? res.json() : null))
+  const local = { events: [] };
+  const source =
+    location.protocol === 'file:'
+      ? Promise.resolve(local)
+      : fetch('/api/events/public')
+          .then((r) => (r.ok ? r.json() : local))
+          .catch(() => local);
+  source
     .then((data) => {
-      const events = (data && data.events) || [];
+      // Pas de filtre sur la date de début : un événement commencé reste en ligne
+      // jusqu'à sa fin de parution, que l'API applique déjà.
+      const events = (data?.events || []).sort((a, b) =>
+        (a.starts_at || '9999').localeCompare(b.starts_at || '9999')
+      );
 
       if (events.length) {
         const liste = document.getElementById('eventsGrid');
@@ -118,6 +135,11 @@
         if (liste) {
           liste.innerHTML = events.map(ligneEvenement).join('');
           if (vide) vide.hidden = true;
+          document.getElementById('evenements').classList.add('avec-dates');
+          liste.querySelectorAll('.r-evt').forEach((el, i) => {
+            el.id = 'evenement-' + events[i].id;
+            el.style.setProperty('--rang', i % 3);
+          });
           liste.querySelectorAll('.r-evt-image').forEach((btn) => {
             btn.addEventListener('click', () =>
               ouvrirImage(btn.dataset.image, btn.dataset.titre, btn)

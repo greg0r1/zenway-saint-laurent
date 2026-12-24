@@ -1,0 +1,1088 @@
+/* ============================================================
+   TABLETTE — ajustements intermédiaires (chargé en dernier)
+   ============================================================ */
+/* Tablettes et fenêtres intermédiaires */
+@media (min-width: 761px) and (max-width: 1180px) and (min-height: 541px),
+  (min-width: 700px) and (max-width: 1366px) and (min-height: 600px) and (pointer: coarse) {
+  :root {
+    --course: clamp(104px, 14svh, 155px);
+  }
+  #nav .r-burger,
+  #nav .join,
+  .r-med-plus,
+  .voir-plan,
+  .adresse,
+  .trajet,
+  .cours-txt a,
+  .coordonnee a,
+  .suite-seances a,
+  .question a,
+  #ytChannelLink,
+  .chaine .playlist {
+    min-height: 46px;
+    align-content: center;
+  }
+  #nav .r-burger {
+    min-width: 48px;
+  }
+  #nav .r-links a {
+    min-height: 44px;
+  }
+  #nav .r-nav-in {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  #club .collectif,
+  #pratiques .r-wrap,
+  #tarifs .r-wrap,
+  #videos .r-wrap,
+  #evenements .r-wrap,
+  #planning .rythme,
+  #infos .r-wrap,
+  .r-footer .r-wrap {
+    width: 89%;
+    margin-inline: auto;
+  }
+  #club .collectif {
+    grid-template-columns: 40% 54%;
+    gap: 6%;
+  }
+  #club .cours-image {
+    gap: 14px;
+  }
+  #club .loupe {
+    width: 38px;
+    height: 38px;
+  }
+  #club figcaption {
+    font-size: 20px;
+  }
+  #grand-cours img {
+    max-height: calc(94svh - 60px);
+    touch-action: pan-y pinch-zoom;
+  }
+  #pratiques .r-lede,
+  .agenda-info p,
+  .films-entete p {
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  #pratiques .r-med-plus {
+    border: 1px solid #e6cd9080;
+    border-radius: 32px;
+    padding: 10px 21px;
+    font-size: 13px;
+  }
+  #pratiques .r-med-resume {
+    font-size: 16px;
+    margin-block: 14px 18px;
+  }
+  .fiche {
+    width: min(92vw, 1020px);
+  }
+  .fiche .feuillet {
+    height: min(84svh, 780px);
+    grid-template-columns: 36% 64%;
+  }
+  .fiche .lecture {
+    --pad: clamp(23px, 3vw, 40px);
+    min-width: 0;
+  }
+  .fiche .sommaire {
+    min-height: 64px;
+    gap: clamp(14px, 2vw, 24px);
+    padding-right: 34px;
+  }
+  .fiche .sommaire button {
+    font-size: 12px;
+    min-height: 46px;
+  }
+  .fiche .r-modal-close {
+    width: 46px;
+    height: 46px;
+    top: 9px;
+    right: 9px;
+  }
+  .fiche .legende h3 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+  .fiche .r-modal-copy {
+    padding-top: 24px;
+  }
+  .fiche .instant img {
+    height: auto;
+  }
+  .inscrire {
+    padding-left: 7%;
+  }
+  .cotisation {
+    padding-right: 7%;
+  }
+  #tarifs .info {
+    gap: 12px;
+  }
+  #tarifs .r-ha-doc-lien {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  #tarifs .action {
+    white-space: normal;
+    padding-inline: 20px;
+  }
+  #haWidget {
+    height: 74svh;
+  }
+  .vers-films,
+  .vers-infos,
+  .vers-planning,
+  .passage-agenda,
+  .rivage {
+    height: clamp(90px, 12svh, 142px);
+  }
+  .films-entete {
+    flex-direction: row;
+    align-items: end;
+    gap: 24px;
+  }
+  #videos .decouvrir-films {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 5%;
+  }
+  .presentation {
+    aspect-ratio: 1.16;
+  }
+  .presentation .demarrer {
+    top: 39%;
+  }
+  #videos .chaine .playlist {
+    display: inline-flex;
+    align-items: center;
+  }
+  #publications {
+    margin-bottom: 4px;
+  }
+  #publications a {
+    gap: 14px;
+  }
+  #videos .au-club {
+    margin: 38px 0 24px;
+  }
+  #cinema video {
+    max-height: calc(94svh - 126px);
+  }
+  #cinema.large {
+    width: min(92vw, 130svh);
+  }
+  .agenda-tete {
+    gap: 4%;
+    grid-template-columns: 46% 50%;
+  }
+  #planning .rythme {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 6%;
+    max-width: 1160px;
+  }
+  #planning .pendule {
+    width: 100%;
+    margin: auto;
+  }
+  .semaine header {
+    text-align: left;
+  }
+  .semaine header > span,
+  .suite-seances {
+    justify-content: flex-start;
+  }
+  .semaine .adresse {
+    text-align: left;
+  }
+  #planning .horaire button {
+    min-height: 50px;
+  }
+  #planningListe li {
+    padding-block: 16px;
+  }
+  .horaire i {
+    width: 40px;
+    height: 40px;
+  }
+  .horaire button {
+    grid-template-columns: var(--picto) minmax(0, 1fr) auto 40px;
+  }
+  .infos-contenu {
+    grid-template-columns: 49% 45%;
+    gap: 6%;
+  }
+  .vue .voir-plan {
+    bottom: 4%;
+    padding: 10px 16px;
+  }
+  .plan-illustre rect[x="131"],
+  .plan-illustre text[x="292"] {
+    transform: translateY(-13px);
+  }
+  .r-footer ul {
+    gap: 0 16px;
+  }
+  .r-footer li a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .r-footer .crepuscule {
+    height: clamp(225px, 25svh, 330px);
+  }
+  .r-footer .lotus-soir {
+    left: 65%;
+    width: clamp(86px, 10vw, 128px);
+  }
+  .pied-fin {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  body #haut-page:not([hidden]) {
+    right: 9px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 46px;
+  }
+  body #haut-page.en-mouvement {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 1080px) and (orientation: portrait) {
+  .opening {
+    height: max(880px, 100svh);
+    align-items: flex-start;
+  }
+  .opening .intro {
+    margin: 0 auto;
+    width: 90%;
+    text-align: center;
+    translate: none;
+    padding-top: max(113px, 11svh);
+  }
+  .opening .intro h1 {
+    font-size: min(12vw, 8.75svh);
+    margin: 14px 0 21px;
+  }
+  .opening .intro p {
+    font-size: clamp(18px, 2.25vw, 22px);
+    max-width: 26em;
+    margin: 0 auto 22px;
+    text-wrap: balance;
+  }
+  .opening .pose {
+    left: 54%;
+    width: min(59vw, 41svh);
+    bottom: 2.6%;
+  }
+  .opening .sun {
+    top: 67%;
+    left: 63%;
+    width: min(47vw, 34svh);
+    bottom: auto;
+    transform: translate(-50%, calc(-50% + var(--shift, 0px)));
+  }
+  .opening .mountains {
+    top: 46%;
+  }
+  .opening .lotus-aube {
+    left: 9%;
+    bottom: 6%;
+    width: 17vw;
+  }
+  #club {
+    padding-top: 64px;
+  }
+  #club .collectif {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 5%;
+    max-width: 800px;
+  }
+  #club .cours-txt {
+    display: contents;
+  }
+  #club .cours-txt > * {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  #club .club-label {
+    justify-content: center;
+    order: 0;
+  }
+  #club #titre-club {
+    text-align: center;
+    order: 1;
+    font-size: clamp(54px, 7vw, 72px);
+    line-height: 1.04;
+  }
+  #club #titre-club em {
+    display: inline;
+  }
+  #club #titre-club em:before {
+    content: " ";
+  }
+  #club .cours-image {
+    order: 2;
+    grid-column: 1/-1;
+    width: 90%;
+    margin: auto;
+  }
+  #club .cours-txt p {
+    order: 3;
+    grid-column: auto;
+    font-size: 17px;
+  }
+  #club .cours-txt .essai,
+  #club .cours-txt a {
+    order: 4;
+    grid-column: auto;
+    align-self: center;
+  }
+  #club .cours-txt a {
+    justify-self: end;
+  }
+  #pratiques .r-medaillons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 36px;
+    max-width: 860px;
+  }
+  #pratiques .r-med .r-med-ring {
+    margin-bottom: 22px;
+  }
+  #pratiques .r-med-resume {
+    text-wrap: pretty;
+  }
+  #tarifs .adhesion {
+    grid-template-columns: 41% 59%;
+  }
+  .infos-titre {
+    margin-bottom: 42px;
+  }
+  .fiche .feuillet {
+    height: min(78svh, 850px);
+  }
+  #titre-planning em {
+    display: block;
+  }
+  #planning .horaire button {
+    grid-template-columns: 44px 1fr 40px;
+    row-gap: 5px;
+  }
+  #planning .horaire strong {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #planning .horaire i {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  #planning .moment {
+    grid-row: 1/3;
+  }
+  #planning .suite-seances {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .r-footer .crepuscule {
+    height: 26svh;
+  }
+}
+@media (min-width: 761px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 541px) {
+  .opening {
+    height: max(630px, 100svh);
+  }
+  .opening .intro {
+    margin-left: 6.5%;
+    width: 47%;
+    translate: 0 -3svh;
+  }
+  .opening .intro h1 {
+    font-size: min(8.15vw, 12svh);
+    margin-block: 24px;
+  }
+  .opening .intro p {
+    margin-bottom: 24px;
+  }
+  .opening .pose {
+    width: min(41vw, 58svh);
+    left: 74%;
+  }
+  .opening .sun {
+    width: min(34vw, 47svh);
+    left: 75%;
+    top: 44%;
+  }
+  .opening .lotus-aube {
+    width: min(14vw, 17svh);
+    bottom: 4%;
+  }
+  .agenda-tete .calendrier-club {
+    max-height: 43svh;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .extraits {
+    gap: 20px;
+    scroll-padding-inline: 6px;
+  }
+  .extrait {
+    flex: 0 0 calc((100% - 40px) / 2.75);
+  }
+  .commandes-films {
+    gap: 24px;
+  }
+  #videos .chaine h3 {
+    font-size: 29px;
+  }
+  #videos .presentation h3 {
+    font-size: 28px;
+  }
+  #videos .films-entete {
+    gap: 12px;
+  }
+  #titre-films {
+    font-size: 42px;
+  }
+  .coordonnee h3 {
+    font-size: 27px;
+  }
+  .coordonnee a,
+  .coordonnee span {
+    font-size: 15px;
+  }
+  .fiche .sommaire button {
+    letter-spacing: 0.04em;
+  }
+}
+@media (pointer: coarse) and (min-width: 700px) {
+  .agrandir-cours:active,
+  .cadran:active,
+  .extrait:active,
+  .r-med-ring:active,
+  .voir-plan:active {
+    opacity: 0.88;
+  }
+  .extrait,
+  .agrandir-cours,
+  .cadran,
+  .horaire button,
+  .calendrier-club {
+    touch-action: manipulation;
+  }
+  #pratiques .r-med:hover img,
+  .presentation:hover img,
+  .extrait:hover img {
+    transform: none;
+  }
+  #nav .r-links a:hover {
+    translate: none;
+  }
+  .acces:hover .plan-illustre {
+    transform: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 600px) {
+  #videos .extraits {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 6px;
+    scrollbar-width: none;
+    padding: 7px 7px 18px;
+  }
+  #videos .extrait {
+    flex: 0 0 clamp(196px, 26vw, 264px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  #videos .extrait:last-child {
+    scroll-snap-align: end;
+  }
+  .commandes-films {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #eddaae;
+    font-variant-numeric: tabular-nums;
+  }
+  .commandes-films button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #e6c88591;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 23px;
+  }
+  .commandes-films button:disabled {
+    opacity: 0.42;
+  }
+}
+@media (min-width: 700px) and (max-width: 1080px) and (orientation: portrait) {
+  .fiche .feuillet {
+    height: clamp(580px, 64svh, 740px);
+  }
+  #d-taichi .instant,
+  #d-yoga .instant {
+    width: 48%;
+  }
+  #club #titre-club em:before {
+    content: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) and (max-height: 900px) and (orientation: portrait) {
+  .opening .pose {
+    width: 37svh;
+  }
+  .opening .intro {
+    padding-top: 96px;
+  }
+}
+@media (min-width: 700px) and (max-width: 760px) and (orientation: portrait) {
+  #club .cours-txt p {
+    padding: 0;
+  }
+  #club .cours-txt .essai {
+    justify-self: start;
+  }
+  #club #titre-club em {
+    display: inline;
+  }
+  #planning .rythme {
+    display: flex;
+    max-width: 540px;
+  }
+  #planning .pendule {
+    max-width: 300px;
+  }
+  #infos .acces,
+  #infos .contacts {
+    margin: auto;
+  }
+}
+@media (min-width: 700px) and (max-width: 1366px) and (pointer: coarse) {
+  #planning .horaire:active .moment {
+    transform: translateY(-3px);
+  }
+  .cadran:active .suivant {
+    transform: rotate(75deg);
+  }
+  #nav .r-links a:active {
+    color: #89662b;
+  }
+  #haWidgetWrap:has(summary[aria-expanded="true"]) {
+    scroll-margin: 88px;
+  }
+}
+@media (min-width: 700px) and (max-width: 1366px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  #club .cours-image,
+  #videos .chaine,
+  #planning .pendule,
+  #infos .acces {
+    --course: clamp(124px, 18svh, 200px);
+  }
+  #pratiques .r-med {
+    --depart: calc(var(--rank, 0) * 9px);
+  }
+  .extrait.apparu {
+    animation-delay: calc(var(--rang) * 32ms);
+  }
+  #haut-page:not([hidden]) {
+    transition: opacity 0.2s ease;
+  }
+  .cadran .aiguille,
+  .cadran .astre-horaire {
+    transition-duration: 0.8s;
+  }
+  .agrandir-cours,
+  .voir-plan,
+  .horaire button,
+  .commandes-films button {
+    transition:
+      opacity 0.2s,
+      background-color 0.25s;
+  }
+  .commandes-films button:active:not(:disabled) {
+    background-color: #e6c88538;
+  }
+}
+#accueil .promesse {
+  font: 600 clamp(14px, 1.15vw, 19px)/1.52 var(--r-sans);
+  color: #345546;
+}
+#accueil .intro h1 {
+  font-size: min(5.1vw, 8.5svh);
+  line-height: 1;
+  letter-spacing: -0.043em;
+  margin: 22px 0 14px;
+}
+#accueil .intro p {
+  font: italic 600 clamp(28px, 2.4vw, 40px)/1.1 var(--r-serif);
+  color: #785828;
+  margin-bottom: 24px;
+}
+@media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
+  #accueil .intro h1 {
+    font-size: min(9.4vw, 6.1svh);
+    margin: 16px 0 11px;
+  }
+  #accueil .intro p {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  #accueil .promesse {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  #accueil .intro h1 {
+    margin: 9px 0 6px;
+    font-size: min(9.35vw, 5.25svh);
+  }
+  #accueil .intro p {
+    font-size: 23px;
+    margin-bottom: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #accueil .intro h1 {
+    font-size: min(5vw, 9svh);
+    margin: 9px 0;
+  }
+  #accueil .intro p {
+    font-size: 24px;
+    margin: 0 0 11px;
+  }
+  #accueil .promesse {
+    font-size: 13px;
+  }
+}
+/* Typographie d’ouverture, sur la durée du lever. */
+#accueil .promesse span,
+#accueil h1 > * {
+  display: block;
+  color: inherit;
+}
+#accueil .promesse span:first-child {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+#accueil .promesse span + span {
+  font-size: 0.77em;
+  font-weight: 650;
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  margin-top: 0.38em;
+  color: #526652;
+}
+#accueil .intro h1 {
+  font-weight: 500;
+  line-height: 1.025;
+  letter-spacing: -0.039em;
+}
+#accueil h1 em {
+  font-weight: 500;
+  color: #345a44;
+}
+#accueil .intro p strong {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+#accueil .intro p strong:before {
+  content: "";
+  display: inline-block;
+  width: 1.12em;
+  height: 1px;
+  background: #b98c48;
+  vertical-align: middle;
+  margin-right: 0.42em;
+}
+@media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
+  #accueil .intro p strong:after {
+    content: "";
+    display: inline-block;
+    width: 1.12em;
+    height: 1px;
+    background: #b98c48;
+    vertical-align: middle;
+    margin-left: 0.42em;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #accueil .intro h1 {
+    font-size: min(4.85vw, 8.5svh);
+  }
+  #accueil .intro p strong:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro .promesse span:first-child {
+    --instant: 0;
+  }
+  .intro .promesse span + span {
+    --instant: 0.055;
+  }
+  .intro h1 span:first-child {
+    --instant: 0.13;
+  }
+  .intro h1 span + span {
+    --instant: 0.205;
+  }
+  .intro h1 em {
+    --instant: 0.285;
+  }
+  .intro p {
+    --instant: 0.395;
+  }
+  .intro .action {
+    --instant: 0.48;
+  }
+  .intro .discover {
+    --instant: 0.515;
+  }
+  #accueil .intro :is(.promesse span, h1 > *, p, .action, .discover) {
+    animation: texte-aube calc(var(--lever) * 0.205) cubic-bezier(0.19, 0.62, 0.24, 1)
+      calc(2s * var(--instant)) backwards;
+  }
+  @keyframes texte-aube {
+    from {
+      opacity: 0;
+      translate: 0 0.32em;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  #accueil .intro:focus-within :is(.promesse span, h1 > *, p, .action, .discover) {
+    animation: none;
+  }
+}
+
+.choix-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#accueil .choix-hero a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 23px;
+  min-height: 54px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font: 550 15px var(--r-sans);
+  white-space: nowrap;
+  transition:
+    background 0.35s,
+    border-color 0.35s,
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+#accueil .choix-hero .action {
+  background: #193f31;
+  color: #fffaf0;
+  box-shadow: 0 5px 15px #1c3e2715;
+}
+#accueil .choix-hero .discover {
+  color: #193f31;
+  background: #fffaf046;
+  border-color: #264c3975;
+}
+.choix-hero svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s;
+}
+.choix-hero .action svg {
+  color: #f3d396;
+}
+#accueil .choix-hero a:focus-visible {
+  outline: 3px solid #98671c;
+  outline-offset: 4px;
+}
+#accueil .choix-hero a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #accueil .choix-hero a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px #1634261a;
+  }
+  #accueil .choix-hero .action:hover {
+    background: #245741;
+  }
+  #accueil .choix-hero .action:hover svg {
+    transform: rotate(-7deg) scale(1.09);
+  }
+  #accueil .choix-hero .discover:hover {
+    background: #fffaf0ba;
+    border-color: #ab8342;
+  }
+  #accueil .choix-hero .discover:hover svg {
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
+  .choix-hero {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .choix-hero {
+    gap: 10px;
+  }
+  #accueil .choix-hero a {
+    min-height: 48px;
+    font-size: 14px;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+  .choix-hero svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 350px), (max-height: 540px) {
+  #accueil .choix-hero a {
+    padding-inline: 12px;
+    font-size: 13px;
+    gap: 6px;
+    min-height: 44px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .choix-hero {
+    justify-content: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choix-hero .action {
+    --instant: 0.49;
+  }
+  .choix-hero .discover {
+    --instant: 0.53;
+  }
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .opening {
+      view-timeline-name: --sortie-hero;
+    }
+    /* Chaque plan animé est un calque plein écran de plus à composer : le recul
+       attend la fin du lever (.jour), et les trois plans avant, presque
+       immobiles, n'en ont pas. */
+    .opening.jour .mountains :is(.horizon, .cimes, .vallee, .collines),
+    .opening.jour .sun,
+    .opening .passage {
+      animation: recul-zen linear both;
+      animation-timeline: --sortie-hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .opening .passage {
+      animation-name: fondu-rive;
+    }
+    @keyframes recul-zen {
+      from {
+        translate: 0 0;
+      }
+      to {
+        translate: 0 var(--recul, 0px);
+      }
+    }
+    @keyframes fondu-rive {
+      from {
+        transform: scaleY(0.12);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #accueil .choix-hero a,
+  .choix-hero svg {
+    transition: none;
+  }
+}
+
+/* Le pied du motif reste au même niveau sur le lac. */
+#accueil .lotus-aube {
+  left: 20.5%;
+  bottom: 8.1%;
+  width: clamp(184px, min(20vw, 33svh), 330px);
+  transform: translate(-50%, 36.1%);
+}
+@media (min-width: 761px) and (max-width: 1080px) and (orientation: portrait) {
+  #accueil .lotus-aube {
+    left: 16%;
+    bottom: 10%;
+    width: 25vw;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) and (max-width: 980px) {
+  #accueil .lotus-aube {
+    display: none;
+  }
+  #accueil .intro p strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.24em;
+    vertical-align: middle;
+  }
+  #accueil .intro p strong:before {
+    content: "";
+    width: 1.55em;
+    height: 1.48em;
+    margin: 0;
+    background: url("../img/paysage/feuilles.svg") center/contain no-repeat;
+    transform-origin: 50% 95%;
+  }
+  #accueil .intro p strong:after {
+    display: none;
+  }
+  #accueil .intro p {
+    margin-bottom: 12px;
+  }
+}
+#accueil .lotus-aube {
+  width: clamp(245px, min(29vw, 47svh), 475px);
+  bottom: 8.7%;
+  left: 22%;
+}
+@media (min-width: 761px) and (max-width: 1080px) and (orientation: portrait) {
+  #accueil .lotus-aube {
+    width: 34vw;
+    left: 16%;
+    bottom: 10%;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) and (max-width: 980px) {
+  #accueil .intro p strong:before {
+    width: 2.35em;
+    height: 2.2em;
+  }
+  #accueil .intro p strong {
+    gap: 0.15em;
+  }
+}
+@media (max-height: 640px) and (max-width: 980px) {
+  #accueil .intro p strong:before {
+    width: 2.05em;
+    height: 1.9em;
+  }
+  #accueil .intro p {
+    margin-bottom: 7px;
+  }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  .opening .flight {
+    translate: 0 24px;
+  }
+}
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine), (min-width: 1367px) {
+  #accueil .intro {
+    translate: 0 max(calc(50% - max(370px, 50svh) + 116px), -12svh);
+  }
+  #accueil .lotus-aube {
+    width: min(37vw, 57svh, 655px);
+    left: 22%;
+    bottom: 8.7%;
+  }
+}
+@media (min-width: 1081px) and (max-height: 810px) and (hover: hover) and (pointer: fine) {
+  #accueil .intro {
+    translate: 0 calc(50% - max(370px, 50svh) + 108px);
+  }
+  #accueil .intro h1 {
+    margin: 14px 0 9px;
+    font-size: min(5.1vw, 8svh);
+  }
+  #accueil .intro p {
+    margin-bottom: 16px;
+  }
+}
+
+/* Même envergure au lever et au coucher du soleil. */
+.r-footer .crepuscule .lotus-soir {
+  left: 69%;
+  top: 75%;
+  width: clamp(245px, min(29vw, 47svh), 475px);
+}
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine), (min-width: 1367px) {
+  .r-footer .crepuscule .lotus-soir {
+    width: min(37vw, 57svh, 655px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1080px) and (orientation: portrait) {
+  .r-footer .crepuscule .lotus-soir {
+    width: 34vw;
+  }
+}
+@media (max-width: 760px) {
+  .r-footer .crepuscule .lotus-soir {
+    left: 69%;
+    width: min(49vw, 235px);
+  }
+}
+
+/* Accueil en hauteur : Béatrice occupe la place laissée sous les boutons.
+   Sa taille découle du texte au lieu de la hauteur d’écran, que les barres
+   du navigateur faussent : elle ne peut plus recouvrir les boutons. */
+@media (max-width: 1080px) and (orientation: portrait), (max-width: 760px) and (min-height: 541px) {
+  #accueil {
+    --pose-largeur: min(77vw, 365px);
+    flex-direction: column;
+    min-height: min-content;
+  }
+  #accueil .intro {
+    flex: none;
+    margin: 0 auto 18px;
+  }
+  #accueil .pose {
+    order: 1;
+    position: relative;
+    flex: 1 1 190px;
+    min-height: 190px;
+    max-height: calc(var(--pose-largeur) * 1.173);
+    width: auto;
+    aspect-ratio: 1 / 1.173;
+    margin: auto 0 18px;
+    align-self: center;
+    left: 1%;
+    bottom: auto;
+    transform: none;
+  }
+  /* Hors du flux : la photo suit la place disponible, sans l’imposer. */
+  #accueil .pose img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
+@media (min-width: 700px) and (max-width: 1080px) and (orientation: portrait) {
+  #accueil {
+    --pose-largeur: min(59vw, 41svh);
+  }
+  #accueil .pose {
+    left: 4%;
+    margin-bottom: 28px;
+  }
+}

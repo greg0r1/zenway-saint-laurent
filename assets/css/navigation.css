@@ -1,0 +1,387 @@
+/* ============================================================
+   NAVIGATION — habillage de l'en-tête et repère doré
+   ============================================================ */
+#nav {
+  --barre: var(--r-nav-h);
+  height: var(--barre);
+  border-bottom-color: #b5965d47;
+  transition:
+    height 0.45s cubic-bezier(0.2, 0.72, 0.24, 1),
+    top 0.4s,
+    box-shadow 0.45s;
+}
+#nav:before {
+  background: #f8f4ecf7;
+  backdrop-filter: none;
+  transition: background 0.4s;
+}
+#nav.is-scrolled {
+  --barre: 66px;
+  box-shadow: 0 6px 24px #143c2914;
+}
+#nav.is-scrolled:before {
+  background: #f8f4ecfa;
+}
+#nav .r-nav-in {
+  width: min(92%, 1450px);
+  gap: 20px;
+}
+#nav .r-brand {
+  gap: 14px;
+}
+#nav .r-brand img {
+  transition:
+    width 0.45s cubic-bezier(0.2, 0.72, 0.24, 1),
+    filter 0.55s;
+}
+#nav.is-scrolled .r-brand img {
+  width: 77px;
+}
+#nav .r-brand-txt {
+  padding-left: 14px;
+  border-left: 1px solid #c9a86a99;
+  max-width: 13.6em;
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: 0.13em;
+}
+#nav nav {
+  position: relative;
+}
+#nav .r-links {
+  gap: clamp(16px, 1.8vw, 32px);
+}
+#nav .r-links a {
+  font: 500 clamp(14px, 1.06vw, 16px)/1.4 var(--r-sans);
+  letter-spacing: 0;
+  padding: 13px 0;
+  white-space: nowrap;
+  transition:
+    color 0.3s,
+    translate 0.35s;
+}
+#nav .r-links a:after {
+  display: none;
+}
+#nav .r-links a:is(:hover, :focus-visible, [aria-current]) {
+  color: #875f24;
+}
+#nav .r-links a:is(:hover, :focus-visible) {
+  translate: 0 -2px;
+}
+.repere-nav {
+  position: absolute;
+  height: 1px;
+  left: 0;
+  bottom: 5px;
+  background: linear-gradient(90deg, transparent, #bc9349 20% 80%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.38s,
+    opacity 0.22s,
+    transform 0.48s cubic-bezier(0.17, 0.8, 0.2, 1);
+}
+.repere-nav:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+  background: #bb9045;
+  box-shadow: 0 0 0 2px var(--r-cream);
+}
+#nav .join {
+  gap: 12px;
+  padding: 12px 21px;
+  white-space: nowrap;
+}
+#nav .join span {
+  transition: transform 0.35s;
+}
+#nav .join:is(:hover, :focus-visible) {
+  background: #285b42;
+  transform: translateY(-1px);
+}
+#nav .join:is(:hover, :focus-visible) span {
+  transform: translate(2px, -2px);
+}
+#nav :focus-visible {
+  outline: 2px solid #926722;
+  outline-offset: 4px;
+}
+#tarifs {
+  scroll-margin-top: 0;
+}
+@media (min-width: 1081px) and (max-width: 1210px) {
+  #nav .r-nav-in {
+    width: 96%;
+    gap: 12px;
+  }
+  #nav .r-links {
+    gap: 15px;
+  }
+  #nav .r-brand {
+    gap: 8px;
+  }
+  #nav .r-brand-txt {
+    font-size: 10px;
+    padding-left: 9px;
+  }
+}
+@media (max-width: 1080px) {
+  #nav {
+    --barre: 80px;
+  }
+  #nav.is-scrolled {
+    --barre: 66px;
+  }
+  #nav .r-nav-in {
+    width: 94%;
+    gap: 12px;
+  }
+  #nav .join {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 11px 16px;
+  }
+  #nav .r-brand img {
+    width: 82px;
+  }
+  #nav.is-scrolled .r-brand img {
+    width: 72px;
+  }
+  #nav .r-burger {
+    display: grid;
+  }
+  #nav .r-burger span {
+    background: var(--r-dark);
+  }
+  #nav .r-burger[aria-expanded="false"] span:last-child {
+    width: 15px;
+    translate: 3.5px 0;
+  }
+  #nav nav {
+    position: static;
+  }
+  .repere-nav {
+    display: none;
+  }
+  #nav .r-links {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 100;
+    height: calc(100dvh - var(--barre));
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(16px, 4vh, 48px) max(7vw, 24px) max(148px, 22vh);
+    background: var(--r-cream);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.32s,
+      visibility 0s 0.32s;
+  }
+  #nav:not(.is-scrolled) .r-links {
+    height: calc(100dvh - var(--barre) - var(--r-bandeau-h));
+  }
+  #nav .r-links:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(21vh, 210px);
+    background: url("../img/paysage/lac.svg") center bottom/100% 100% no-repeat;
+    opacity: 0.76;
+    pointer-events: none;
+  }
+  #nav .r-links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  #nav .r-links li {
+    width: min(100%, 620px);
+    margin-inline: auto;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      transform 0.43s cubic-bezier(0.16, 0.76, 0.25, 1),
+      opacity 0.36s;
+  }
+  #nav .r-links.is-open li {
+    transform: none;
+    opacity: 1;
+    transition-delay: calc(35ms * var(--ordre));
+  }
+  #nav .r-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 500 clamp(26px, 4.2dvh, 39px)/1.15 var(--r-serif);
+    letter-spacing: -0.02em;
+    color: #1b4332;
+    border-bottom: 1px solid #d6cdb9;
+    padding: clamp(7px, 1.9dvh, 20px) 2px;
+  }
+  #nav .r-links a:after {
+    display: block;
+    position: static;
+    content: "↘";
+    width: auto;
+    height: auto;
+    background: none;
+    font: 20px var(--r-sans);
+    transform: none;
+    color: #986f31;
+  }
+  #nav .r-links a[aria-current] {
+    color: #835c26;
+    font-style: italic;
+  }
+  #nav .r-links a[aria-current]:after {
+    content: "◆";
+    font-size: 13px;
+  }
+  #nav .r-links a:focus-visible {
+    outline-offset: 0;
+  }
+  #nav .r-links li:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  #nav.deplie:before {
+    background: #f8f4ec;
+  }
+}
+@media (max-width: 530px) {
+  #nav .r-nav-in {
+    gap: 6px;
+  }
+  #nav .r-brand {
+    gap: 7px;
+  }
+  #nav .r-brand img {
+    width: 78px;
+  }
+  #nav .r-brand-txt {
+    font-size: 10px;
+    padding-left: 8px;
+    max-width: 11em;
+    letter-spacing: 0.08em;
+  }
+  #nav .join {
+    font-size: 13px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 365px) {
+  #nav .r-brand img,
+  #nav.is-scrolled .r-brand img {
+    width: 62px;
+  }
+  #nav .r-brand-txt {
+    font-size: 9px;
+  }
+  #nav .join {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 650px) {
+  #nav .r-links:after {
+    display: none;
+  }
+  #nav .r-links {
+    padding-bottom: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav,
+  #nav *,
+  #nav *:after,
+  #nav:before {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nav .r-brand-txt {
+    transition:
+      color 0.45s,
+      border-color 0.45s;
+  }
+  #nav .r-brand:is(:hover, :focus-visible) img {
+    filter: brightness(1.055) saturate(1.09) drop-shadow(0 0 7px #c29c5438);
+  }
+  #nav .r-brand:is(:hover, :focus-visible) .r-brand-txt {
+    color: #215344;
+    border-color: #a47a36;
+  }
+}
+#nav .eclat-logo {
+  display: block;
+  position: relative;
+  flex: none;
+}
+#nav .eclat-logo img {
+  display: block;
+}
+#nav .eclat-logo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask: url("../img/logo/logo-zenway.webp") center/100% 100% no-repeat;
+  background: linear-gradient(
+      112deg,
+      transparent 37%,
+      #f6c46582 44%,
+      #fff5bf 50%,
+      #ffd38380 56%,
+      transparent 63%
+    )
+    100% 50%/320% 100% no-repeat;
+}
+#nav .r-brand-txt {
+  position: relative;
+}
+#nav .r-brand-txt:after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 12%;
+  width: 67%;
+  height: 2px;
+  background: linear-gradient(90deg, #ac792a, #e5c785);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+#nav .r-brand:is(:hover, :focus-visible) .r-brand-txt:after {
+  transform: scaleX(1);
+}
+#nav .r-brand:is(:hover, :focus-visible) .r-brand-txt {
+  color: #006e65;
+  border-color: #bc8b3a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nav .r-brand-txt:after {
+    transition: transform 0.46s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  #nav .r-brand:is(:hover, :focus-visible) .eclat-logo:after {
+    animation: reflet-logo 1.15s linear both;
+  }
+  @keyframes reflet-logo {
+    to {
+      background-position: 0% 50%;
+    }
+  }
+}

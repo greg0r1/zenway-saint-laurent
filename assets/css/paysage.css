@@ -1,0 +1,995 @@
+/* ============================================================
+   PAYSAGE — scène d'accueil : ciel, soleil, reliefs, lac, portrait
+   ============================================================ */
+:root {
+  --accent: #2d6a4f;
+}
+#nav:before {
+  background: #f8f4ecf7;
+}
+#nav .r-links a,
+#nav .r-brand {
+  color: var(--r-ink);
+}
+#nav .r-burger span {
+  background: var(--r-dark);
+}
+#nav .r-brand {
+  font: 600 36px var(--r-serif);
+  letter-spacing: -0.04em;
+  gap: 4px;
+}
+.r-brand svg {
+  color: var(--accent);
+}
+#nav .r-links a {
+  letter-spacing: 0.01em;
+  font-size: 15px;
+  text-transform: none;
+}
+.join,
+.action,
+.discover {
+  font: 500 15px var(--r-sans);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  transition: 0.35s;
+}
+.join,
+.action {
+  border-radius: 50px;
+  padding: 13px 23px;
+  color: white;
+  background: var(--r-dark);
+}
+.join:hover,
+.action:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+.opening {
+  height: max(740px, 100svh);
+  position: relative;
+  overflow: hidden;
+  background: var(--r-cream);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+.opening:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+}
+.sun,
+.mountains,
+.pose {
+  position: absolute;
+  pointer-events: none;
+}
+.sun {
+  width: min(35vw, 55vh);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: linear-gradient(#c9a86a, #f0e4c9);
+  left: 74%;
+  top: 46%;
+  transform: translate(-50%, calc(-50% + var(--shift, 0px)));
+}
+.mountains {
+  inset: 35% 0 -1%;
+}
+.pose {
+  width: min(43vw, 62vh);
+  bottom: 4%;
+  left: 73%;
+  transform: translateX(-50%);
+}
+.pose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pose:before {
+  content: "";
+  position: absolute;
+  inset: 95% -9% -3%;
+  background: radial-gradient(ellipse, #2229, transparent 70%);
+  transform: rotate(5deg);
+}
+.intro {
+  position: relative;
+  margin-left: 9%;
+  padding-top: 40px;
+  width: 47%;
+}
+.intro small {
+  font: 600 12px var(--r-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.intro small:before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: var(--accent);
+}
+.intro h1 {
+  font: 500 clamp(72px, 8.35vw, 150px)/0.87 var(--r-serif);
+  letter-spacing: -0.045em;
+  margin: 32px 0;
+}
+.intro h1 span,
+.discover span {
+  color: var(--accent);
+}
+.intro p {
+  font: 400 clamp(17px, 1.35vw, 22px)/1.6 var(--r-sans);
+  max-width: 23em;
+  margin: 0 0 34px;
+}
+.action {
+  padding: 16px 26px;
+  gap: 28px;
+}
+.action b,
+.discover span {
+  font: 22px Arial;
+}
+.discover {
+  margin-left: 30px;
+  gap: 10px;
+  color: inherit;
+}
+.discover:hover span {
+  transform: translateY(4px);
+}
+.r-section .r-title {
+  font: 500 clamp(38px, 5vw, 90px)/1 var(--r-serif);
+  letter-spacing: -0.035em;
+}
+.r-section [class*="feuillage"],
+.r-pratiques-volutes,
+.r-pratiques-vigne {
+  display: none;
+}
+@media (max-width: 1040px) {
+  #nav .r-links {
+    gap: 15px;
+  }
+}
+@media (max-width: 880px) {
+  .join {
+    margin-left: auto;
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+  #nav .r-nav-in {
+    gap: 12px;
+  }
+  #nav .r-links {
+    background: var(--r-cream);
+  }
+  #nav .r-brand {
+    font-size: 29px;
+  }
+  .r-brand svg {
+    width: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .opening {
+    height: max(850px, 103svh);
+    align-items: flex-start;
+  }
+  .intro {
+    margin: 0 auto;
+    width: 90%;
+    text-align: center;
+    padding-top: 108px;
+  }
+  .intro small {
+    justify-content: center;
+    font-size: 10px;
+  }
+  .intro small:before {
+    display: none;
+  }
+  .intro h1 {
+    font-size: min(17vw, 80px);
+    margin: 20px 0;
+  }
+  .intro p {
+    font-size: 16px;
+    margin: 0 auto 20px;
+    max-width: 340px;
+  }
+  .action,
+  .discover {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .action {
+    padding: 12px 17px;
+  }
+  .discover {
+    margin-left: 16px;
+  }
+  .pose {
+    width: min(81vw, 335px);
+    left: 50%;
+    bottom: 3%;
+  }
+  .sun {
+    width: min(65vw, 280px);
+    left: 54%;
+    top: auto;
+    bottom: 10%;
+    transform: translate(-50%, calc(var(--shift, 0px) * 0.4));
+  }
+  .mountains {
+    top: 54%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 25px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .r-section .r-title {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    --shift: 0px !important;
+  }
+}
+
+#nav .r-brand img {
+  width: 82px;
+  height: auto;
+}
+.intro h1,
+.intro small,
+.discover {
+  color: var(--r-dark);
+}
+.intro small:before {
+  height: 2px;
+  background: var(--r-gold);
+}
+.sun:before {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  border: 1px solid #c9a86a96;
+  border-radius: 50%;
+}
+.r-med-ring {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+.r-med-ring:after {
+  box-shadow: 0 0 0 1px var(--r-gold);
+  inset: 2px;
+}
+.r-med-ring img {
+  transition: transform 0.65s ease;
+}
+.r-med:hover img {
+  transform: rotate(-4deg) scale(0.97);
+}
+.r-modal .r-modal-figs {
+  display: block;
+}
+.r-modal .r-modal-figs img {
+  aspect-ratio: 5/2;
+  border-radius: 0;
+}
+.r-section .r-title:before {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 24px;
+  margin: 0 auto 20px;
+  background: url("../img/paysage/courants.svg") center/100% 100%;
+}
+.r-tarifs-head .r-title {
+  text-align: center;
+}
+.r-enso,
+.r-tarifs-spirales,
+.r-galets-grand,
+.r-galets-mini {
+  background: url("../img/paysage/rosette.svg") center/contain no-repeat;
+}
+.r-enso,
+.r-tarifs-spirales {
+  opacity: 0.23;
+}
+.r-planning-bambou {
+  background: url("../img/paysage/feuilles.svg") right top/contain no-repeat;
+  opacity: 0.12;
+}
+.r-footer-orn {
+  background: url("../img/paysage/courants.svg") center/contain no-repeat;
+}
+.r-planning-fig img {
+  border-radius: 50% 50% 4px 4px;
+  outline: 1px solid var(--r-gold);
+  outline-offset: 7px;
+}
+.r-btn {
+  border-radius: 50px;
+  box-shadow: none;
+}
+.r-evts-vide:before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 105px;
+  height: 58px;
+  background: url("../img/paysage/envol.svg") center/contain no-repeat;
+}
+@media (max-width: 760px) {
+  #nav .r-brand img {
+    width: 68px;
+  }
+  .mountains {
+    top: 52%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-enso {
+    animation: turn 110s linear infinite;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-med:hover img {
+    transform: none;
+  }
+}
+#nav .r-brand {
+  gap: 12px;
+  font-family: var(--r-sans);
+}
+#nav .r-brand img {
+  width: 94px;
+}
+#nav .r-brand-txt {
+  color: var(--r-ink-soft);
+  white-space: normal;
+  max-width: 12.5em;
+}
+@media (min-width: 881px) and (max-width: 1130px) {
+  #nav .r-links {
+    gap: 12px;
+  }
+  #nav .r-links a {
+    font-size: 13px;
+  }
+  #nav .r-nav-in {
+    gap: 10px;
+    width: 96%;
+  }
+  #nav .join {
+    padding: 10px 14px;
+  }
+  #nav .r-brand-txt {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #nav .r-brand img {
+    width: 78px;
+  }
+  #nav .r-brand {
+    gap: 7px;
+  }
+  #nav .r-brand-txt {
+    font-size: 10px;
+    max-width: 11em;
+  }
+  #nav .r-nav-in {
+    gap: 7px;
+    width: 94%;
+  }
+  #nav .join {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 370px) {
+  #nav .r-brand-txt {
+    font-size: 9px;
+    max-width: 9em;
+  }
+  #nav .join {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+.pose:before {
+  inset: auto auto -8% -40%;
+  width: 180%;
+  height: 28%;
+  background: url("../img/paysage/berge.svg") center/100% 100% no-repeat;
+  transform: none;
+}
+.pose:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 10% 1.3% at 19% 94%, #0b140ee6, transparent),
+    radial-gradient(ellipse 7% 1.3% at 95% 99.1%, #0b140eee, transparent);
+}
+.pose {
+  bottom: min(4%, 2.8vw, 4vh);
+}
+.pose img {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .pose {
+    bottom: min(3%, 5vw, 24px);
+  }
+}
+
+/* Soleil doré, derrière les reliefs */
+.sun {
+  background: none;
+  isolation: isolate;
+}
+
+.sun:before {
+  content: none;
+}
+.aura,
+.ambre,
+.ambre canvas {
+  position: absolute;
+  inset: 0;
+}
+.aura {
+  inset: -28%;
+  background: radial-gradient(closest-side, #ffdc7180 49%, #ffe79060 62%, transparent 94%);
+}
+.ambre canvas {
+  width: 100%;
+  height: 100%;
+}
+.kasumi {
+  position: absolute;
+  top: 2%;
+  left: -24%;
+  width: 156%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kasumi:nth-of-type(1) {
+    animation:
+      apparition 2.8s 0.45s ease both,
+      mist 24s ease-in-out infinite alternate;
+  }
+  .kasumi:nth-of-type(2) {
+    animation:
+      apparition 2.8s 0.45s ease both,
+      mist 32s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes mist {
+    from {
+      transform: translateX(-4%);
+    }
+    to {
+      transform: translateX(5%);
+    }
+  }
+  .aura {
+    animation: rayonnement 8s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: scroll()) {
+    .aura {
+      animation: soleil linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+  }
+}
+@keyframes soleil {
+  to {
+    scale: 1.38;
+    opacity: 0.38;
+  }
+}
+@keyframes rayonnement {
+  to {
+    opacity: 0.57;
+    scale: 1.09;
+  }
+}
+
+.mountains {
+  overflow: hidden;
+}
+.mountains img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform-origin: 54% 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mountains img {
+    transform: none !important;
+  }
+}
+.mountains {
+  bottom: 0;
+  --shore: 85%;
+}
+.mountains img {
+  height: 94.8%;
+}
+#lac {
+  position: absolute;
+  top: var(--shore);
+  width: 100%;
+  height: calc(100% - var(--shore));
+  left: 0;
+  background: #dadfce;
+}
+@media (max-width: 760px) {
+  .mountains {
+    --shore: 80%;
+  }
+  .mountains img {
+    height: 89.22%;
+  }
+}
+
+/* Lever du soleil indépendant du défilement et de la brume. */
+.opening {
+  --pause: 0.65s;
+  --lever: 5.4s;
+}
+.dawn {
+  position: absolute;
+  inset: 0;
+}
+.ambre {
+  border-radius: 50%;
+  box-shadow: 0 0 22px #ffda6580;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dawn {
+    animation-name: ascension;
+    animation-timing-function: cubic-bezier(0.36, 0.03, 0.24, 1);
+  }
+  .ambre:after {
+    content: "";
+    position: absolute;
+    inset: 0.9%;
+    border-radius: 50%;
+    will-change: background-color;
+    animation-name: lumiere;
+  }
+  .dawn .aura:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    border-radius: 50%;
+    animation-name: eclat;
+  }
+
+  .dawn,
+  .ambre:after,
+  .dawn .aura:before {
+    animation-duration: var(--lever);
+    animation-delay: var(--pause);
+    animation-fill-mode: both;
+  }
+  .ambre:after,
+  .dawn .aura:before {
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes ascension {
+  from {
+    translate: 0 var(--below, 110%);
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes lumiere {
+  0% {
+    background: #a7445bfa;
+  }
+  24% {
+    background: #da6065ef;
+  }
+  43% {
+    background: #fa8860d9;
+  }
+  64% {
+    background: #ffa5429c;
+  }
+  83% {
+    background: #ffdf7859;
+  }
+  100% {
+    background: #fff3b300;
+  }
+}
+@keyframes eclat {
+  0%,
+  15% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  78% {
+    opacity: 0.72;
+    scale: 1.04;
+  }
+  100% {
+    opacity: 0.38;
+    scale: 1;
+  }
+}
+@keyframes entree {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening {
+    --souple: cubic-bezier(0.22, 0.62, 0.26, 1);
+  }
+
+  .kasumi:nth-of-type(3) {
+    animation: apparition 2.8s 0.45s ease both;
+  }
+}
+
+/* Éclairage : paysage-lumiere.js calcule une fois les étapes du lever, puis
+   anime ciel, reliefs, brume et portrait calque par calque (opacité, filtre,
+   déplacement). Aucune variable ne change à chaque image : les propager à
+   toute la scène la faisait redessiner en entier. */
+.ciel {
+  position: absolute;
+  inset: 0;
+  background: #f8f5ee;
+}
+.opening:not(.ready) .ciel {
+  background: #c8d0de;
+}
+.sun {
+  visibility: hidden;
+}
+.opening.ready .sun {
+  visibility: visible;
+}
+.opening:not(.ready) .dawn,
+.opening:not(.ready) .ambre:after {
+  animation-play-state: paused;
+}
+/* Le portrait et ses points de contact restent opaques dès la première image. */
+.pose {
+  --direct: 0;
+  --portrait: url("../img/bea/beatrice.webp");
+  isolation: isolate;
+}
+@media (max-width: 760px) {
+  .pose {
+    --portrait: url("../img/bea/beatrice-800.webp");
+  }
+}
+.pose picture {
+  display: contents;
+}
+.pose img {
+  filter: brightness(1.05) contrast(0.97);
+}
+/* Le filtre est porté par ::before et l'animation par le parent : le filtre
+   n'est ainsi calculé qu'une fois. */
+.cast,
+.rim,
+.cast:before,
+.rim:before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cast:before,
+.rim:before {
+  content: "";
+  background: var(--portrait) center/100% 100% no-repeat;
+}
+.cast {
+  transform-origin: 0 0;
+  opacity: calc(0.08 + 0.44 * var(--direct));
+  transform: scaleY(0);
+  will-change: transform, opacity;
+}
+.cast:before {
+  filter: brightness(0) blur(2px);
+}
+.rim {
+  opacity: calc(0.89 * var(--direct));
+  will-change: opacity;
+}
+.rim:before {
+  filter: url(#contrejour);
+}
+/* Le décor entre d'un seul bloc, une fois toutes ses images décodées. */
+.mountains,
+.pose {
+  transition: opacity 0.7s ease;
+}
+.opening:not(.ready) :is(.mountains, .pose, .lotus-aube) {
+  opacity: 0;
+}
+@media (scripting: none) {
+  .opening:not(.ready) :is(.mountains, .pose, .lotus-aube) {
+    opacity: 1;
+  }
+}
+.flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flight svg {
+  position: absolute;
+  will-change: transform;
+  width: clamp(22px, 3vw, 54px);
+  overflow: visible;
+  fill: #213f34;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+}
+.pose {
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .flight svg {
+    width: 26px;
+  }
+}
+
+/* Brume intercalée entre les crêtes et au ras de la rive. */
+.brume {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  background: url("../img/paysage/brume.svg") center/100% 100% no-repeat;
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--density) * (1 - var(--loss))), 1);
+}
+.hauteurs {
+  top: calc(var(--shore) - 36%);
+  height: 27%;
+  --density: 0.54;
+  --loss: 1.55;
+  transform: rotate(-5deg);
+}
+.vallon {
+  top: calc(var(--shore) - 24%);
+  height: 21%;
+  --density: 0.62;
+  --loss: 1.22;
+  transform: scaleX(-1) rotate(3deg);
+}
+.rive {
+  top: calc(var(--shore) - 12%);
+  height: 17%;
+  --density: 0.76;
+  --loss: 1;
+  transform: scaleX(1.13);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brume {
+    translate: 5% -8%;
+  }
+  .vallon {
+    translate: -6% -11%;
+  }
+  .rive {
+    translate: 8% -15%;
+  }
+}
+
+/* Premier plan, ancré au repère de la berge. */
+.prairie {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.prairie i {
+  position: absolute;
+  aspect-ratio: 160/144;
+  background: center bottom/contain no-repeat;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+.prairie i:first-child {
+  width: 24%;
+  left: -14%;
+  bottom: -3.6%;
+}
+.prairie i:nth-child(2) {
+  width: 14%;
+  left: 37%;
+  bottom: -6.6%;
+}
+.prairie i:last-child {
+  width: 29%;
+  left: 94%;
+  bottom: -5.5%;
+}
+@media (max-width: 760px) {
+  .prairie i:first-child {
+    left: -10%;
+  }
+  .prairie i:last-child {
+    left: 92%;
+    width: 24%;
+  }
+}
+
+.prairie svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prairie svg {
+    transform-origin: 50% 98.6%;
+    will-change: transform;
+    animation-name: souffle;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  @keyframes souffle {
+    0%,
+    100% {
+      transform: skewX(-1deg);
+    }
+    36% {
+      transform: skewX(3deg);
+    }
+    55% {
+      transform: skewX(1.7deg);
+    }
+    73% {
+      transform: skewX(3.6deg);
+    }
+  }
+  .opening:not(.ready) *,
+  .opening:not(.ready) *::before,
+  .opening:not(.ready) *::after,
+  .opening.rest *,
+  .opening.rest *::before,
+  .opening.rest *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Le dernier plan rejoint la couleur pleine de la section suivante. */
+.opening {
+  --passage: 0;
+}
+.passage {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 31%;
+  pointer-events: none;
+  z-index: 2;
+  background: url("../img/paysage/transition.svg") center/100% 100% no-repeat;
+  transform-origin: center bottom;
+  transform: scaleY(calc(0.12 + 0.88 * var(--passage)));
+}
+#pratiques {
+  background: radial-gradient(ellipse 75% 55% at 50% 40%, #22543e, transparent 74%), #1b4332;
+}
+#pratiques .r-title {
+  animation: none;
+}
+@media (min-width: 761px) {
+  .intro {
+    padding-top: 0;
+    translate: 0 clamp(-86px, -7vh, -36px);
+  }
+  .intro h1 {
+    font-size: clamp(69px, min(8.35vw, 15vh), 150px);
+  }
+}
+@media (min-width: 761px) and (max-height: 780px) {
+  .intro {
+    translate: 0 -36px;
+  }
+  .intro h1 {
+    margin-block: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .intro {
+    padding-top: calc(var(--r-nav-h) + 10px);
+  }
+  .intro h1 {
+    margin: 10px 0 15px;
+  }
+  .intro p {
+    margin-bottom: 16px;
+  }
+  .passage {
+    height: 23%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passage {
+    transform: scaleY(0.21);
+  }
+}
+#pratiques {
+  margin-top: -3px;
+  padding-top: clamp(48px, 5.5vw, 84px);
+}
+#pratiques .r-head {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #pratiques .r-head {
+      animation: entree linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
+}
+/* Isoler le grain et le lac des calques de relief mobiles. */
+.opening:not(.rest)::after,
+.opening:not(.rest) #lac {
+  transform: translateZ(0);
+}

@@ -1,87 +1,504 @@
-/* ============================================================
-   PIED DE PAGE
-   ============================================================ */
-
-.r-footer {
-  position: relative;
-  background: var(--r-dark-deep);
-  color: var(--r-bone);
-  padding: clamp(56px, 6vw, 84px) 0 0;
-  overflow: hidden;
+#infos {
+  padding-bottom: clamp(35px, 4vw, 70px);
 }
-.r-footer-orn {
-  position: absolute;
-  right: -80px;
-  top: -30px;
-  width: 520px;
-  height: 320px;
-  background: url("../img/ornements/orn-spirales.svg") no-repeat center/contain;
-  opacity: 0.3;
+.r-footer {
+  background: #102f26;
+  color: #d9e2d7;
+  position: relative;
+}
+.crepuscule {
+  position: relative;
+  height: clamp(165px, 17vw, 295px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 70%, #66705577, transparent 58%),
+    linear-gradient(#17392b, #244938);
+  isolation: isolate;
   pointer-events: none;
 }
-.r-footer-grid {
-  position: relative;
-  z-index: 2;
+.crepuscule:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#17392b, transparent 36%);
+}
+.lune {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  translate: -50% -50%;
+  width: clamp(70px, 8.5vw, 135px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#ffe6a5, #cfa455);
+  box-shadow:
+    0 0 35px #fed47c32,
+    0 0 95px #ffd0782b;
+}
+.lac-soir,
+.premier-plan {
+  position: absolute;
+  inset: 0 -2% -1px;
+  background: url("../img/paysage/soir.svg") center/100% 100% no-repeat;
+}
+.premier-plan {
+  background-image: url("../img/paysage/pins.svg");
+}
+.r-footer .r-wrap {
+  max-width: 1180px;
+}
+.pied-colonnes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 56px);
-  padding-bottom: 48px;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: clamp(28px, 5vw, 86px);
+  padding: clamp(35px, 4vw, 70px) 0;
 }
 .r-footer h2 {
+  color: #edd197;
+  font: 500 32px/1.05 var(--r-serif);
+  letter-spacing: -0.02em;
   margin: 0 0 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--r-bone);
-}
-.r-footer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  font-size: 0.93rem;
-  color: var(--r-bone-soft);
 }
 .r-footer a {
+  color: inherit;
   text-decoration: none;
-  color: var(--r-bone-soft);
-  transition: color 0.3s ease;
 }
-.r-footer a:hover {
-  color: var(--r-gold);
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.marque img {
+  width: 110px;
+  height: auto;
+}
+.marque span {
+  font-size: 11px;
+  line-height: 1.55;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.r-footer ul {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 12px 24px;
+  font: 400 15px/1.55 var(--r-sans);
+}
+.r-footer nav ul {
+  grid-template-columns: 1fr 1fr;
+}
+.r-footer li a {
+  background: linear-gradient(#d5b678, #d5b678) left bottom/0% 1px no-repeat;
+  padding-bottom: 3px;
+  overflow-wrap: anywhere;
+}
+.r-footer li a:is(:hover, :focus-visible) {
+  color: #ffe0a2;
+  background-size: 100% 1px;
+}
+.pied-contact {
+  min-width: 0;
 }
 .r-socials {
   display: flex;
   gap: 12px;
+  margin: 26px 0 0;
 }
-.r-socials a {
-  width: 42px;
-  height: 42px;
+.r-socials a,
+.remonter span {
   display: grid;
   place-items: center;
+  position: relative;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--r-line-dark-strong);
-  color: var(--r-bone);
-  transition:
-    box-shadow 0.35s ease,
-    color 0.35s ease;
-}
-.r-socials a:hover {
-  box-shadow: inset 0 0 0 1px var(--r-gold);
-  color: var(--r-gold);
+  width: 46px;
+  height: 46px;
+  color: #f8f4ec;
+  border: 1px solid #d5cfac60;
 }
 .r-socials svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
-.r-footer-bas {
-  position: relative;
-  z-index: 2;
-  border-top: 1px solid var(--r-line-dark);
-  padding: 22px 0 28px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--r-bone-soft);
+.r-socials a:is(:hover, :focus-visible),
+.remonter:is(:hover, :focus-visible) span {
+  color: #102f26;
+  background: #ebcf92;
+  border-color: #ebcf92;
+}
+.r-socials a:before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid #eac5788c;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+}
+.r-socials a:is(:hover, :focus-visible):before {
+  opacity: 1;
+  transform: scale(1);
+}
+.r-socials a:after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 9px);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #ebcf92;
+  opacity: 0;
+}
+.r-socials a:is(:hover, :focus-visible):after {
+  opacity: 1;
+}
+.pied-fin {
+  border-top: 1px solid #e4d7b839;
+  padding: 24px 0 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.pied-fin small {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #bccdc2;
+}
+.remonter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.remonter span {
+  font-size: 22px;
+}
+.r-footer a:focus-visible {
+  outline: 2px solid #ffdfa3;
+  outline-offset: 6px;
+}
+@media (max-width: 1030px) {
+  .pied-colonnes {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+  .signature {
+    grid-column: span 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .r-socials {
+    margin: 0;
+  }
+}
+@media (max-width: 650px) {
+  .pied-colonnes {
+    grid-template-columns: 100%;
+    gap: 34px;
+  }
+  .signature {
+    grid-column: auto;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 12px;
+  }
+  .pied-fin {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .r-footer h2 {
+    font-size: 29px;
+    margin-bottom: 16px;
+  }
+  .crepuscule {
+    height: 146px;
+  }
+  .lac-soir,
+  .premier-plan {
+    inset-inline: -14%;
+  }
+  .r-footer ul {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-footer a,
+  .r-socials a:before,
+  .r-socials a:after,
+  .r-socials svg,
+  .remonter span {
+    transition:
+      color 0.35s,
+      background-size 0.45s,
+      background-color 0.38s,
+      border-color 0.38s,
+      opacity 0.36s,
+      transform 0.52s cubic-bezier(0.16, 0.76, 0.25, 1);
+  }
+  .r-socials a:is(:hover, :focus-visible) svg {
+    transform: scale(1.13) rotate(-7deg);
+  }
+  .r-socials a:is(:hover, :focus-visible),
+  .remonter:is(:hover, :focus-visible) span {
+    transform: translateY(-4px);
+  }
+  .pied-colonnes > .present,
+  .pied-fin.present,
+  .r-socials.present a {
+    animation: pied-entree 0.78s cubic-bezier(0.16, 0.76, 0.25, 1) var(--decalage, 0s) backwards;
+  }
+  .pied-colonnes nav,
+  .r-socials a:nth-child(2) {
+    --decalage: 0.09s;
+  }
+  .pied-contact,
+  .r-socials a:nth-child(3) {
+    --decalage: 0.18s;
+  }
+  .r-socials a:nth-child(4) {
+    --decalage: 0.27s;
+  }
+  .pied-colonnes > .present:focus-within,
+  .r-socials.present a:focus-visible,
+  .pied-fin:focus-within {
+    animation: none;
+  }
+  @keyframes pied-entree {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .crepuscule {
+      view-timeline-name: --fin;
+    }
+    .lune,
+    .premier-plan {
+      animation: coucher linear both;
+      animation-timeline: --fin;
+      animation-range: entry 0% entry 100%;
+    }
+    .premier-plan {
+      animation-name: foret-soir;
+    }
+    @keyframes coucher {
+      from {
+        transform: translateY(-26%);
+        opacity: 0.48;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+    @keyframes foret-soir {
+      from {
+        transform: scaleX(1.1);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+}
+
+.r-footer .crepuscule {
+  height: clamp(245px, 24vw, 420px);
+  pointer-events: auto;
+  background:
+    radial-gradient(
+      ellipse 52% 64% at 50% 63%,
+      #ffb469 0%,
+      #d78d62 36%,
+      #b5816455 73%,
+      transparent
+    ),
+    linear-gradient(#17392b 0%, #526052 25%, #efac73 61%, #17392b 69%);
+}
+.crepuscule:before {
+  background: linear-gradient(#17392b, transparent 35%);
+}
+.soleil-soir {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  translate: -50% -50%;
+  width: clamp(108px, 10.6vw, 188px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fff0ac, #ffc357 40%, #fd8552 80%);
+  box-shadow:
+    0 0 15px #ffd78a90,
+    0 0 74px 16px #ffae5366;
+}
+.retour-oiseaux {
+  position: absolute;
+  left: 33%;
+  top: 26%;
+  width: clamp(85px, 8vw, 146px);
+}
+.crepuscule .lac-soir {
+  background-image: url("../img/paysage/couchant.svg");
+}
+.or-du-lac {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 64%;
+  width: clamp(172px, 19%, 355px);
+  height: 27%;
+  mask-image: linear-gradient(#000 12%, transparent);
+}
+@media (max-width: 760px) {
+  .r-footer .crepuscule {
+    height: 215px;
+  }
+  .soleil-soir {
+    width: 84px;
+  }
+  .retour-oiseaux {
+    left: 16%;
+    width: 67px;
+  }
+  .crepuscule .lac-soir,
+  .crepuscule .premier-plan {
+    inset-inline: -28%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .or-du-lac path {
+    animation: miroiter 3.9s var(--delai) ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes miroiter {
+    from {
+      transform: translateX(-4px) scaleX(0.68);
+    }
+    to {
+      transform: translateX(6px) scaleX(1.14);
+    }
+  }
+  .soleil-soir,
+  .or-du-lac,
+  .retour-oiseaux {
+    transition:
+      filter 1.4s,
+      scale 1.5s,
+      translate 2.4s ease;
+  }
+  .crepuscule:hover .or-du-lac {
+    scale: 1.16 1;
+    filter: brightness(1.18);
+  }
+  .crepuscule:hover .soleil-soir {
+    filter: brightness(1.08) drop-shadow(0 0 24px #ffcc78);
+  }
+  .crepuscule:hover .retour-oiseaux {
+    translate: 13% -7%;
+  }
+  @supports (animation-timeline: view()) {
+    .soleil-soir,
+    .retour-oiseaux,
+    .or-du-lac {
+      animation: soir-descente linear both;
+      animation-timeline: --fin;
+      animation-range: entry 0% entry 100%;
+    }
+    .retour-oiseaux {
+      animation-name: soir-vol;
+    }
+    .or-du-lac {
+      animation-name: soir-reflet;
+    }
+    @keyframes soir-descente {
+      from {
+        transform: translateY(-42%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes soir-vol {
+      from {
+        transform: translate(-45%, 36%);
+        opacity: 0.2;
+      }
+      to {
+        transform: none;
+        opacity: 0.9;
+      }
+    }
+    @keyframes soir-reflet {
+      from {
+        opacity: 0.25;
+      }
+      to {
+        opacity: 0.94;
+      }
+    }
+  }
+}
+
+.lotus-soir {
+  position: absolute;
+  left: 62%;
+  top: 74%;
+  width: clamp(84px, 9vw, 162px);
+  translate: -50% -63%;
+  pointer-events: none;
+}
+#feuilles-couchant path {
+  transform-origin: 80px 68px;
+}
+#feuilles-couchant path:first-child {
+  --pli-soir: -4deg;
+}
+#feuilles-couchant path:nth-child(2) {
+  --pli-soir: 1deg;
+}
+#feuilles-couchant path:last-child {
+  --pli-soir: 5deg;
+}
+@media (max-width: 760px) {
+  .lotus-soir {
+    left: 69%;
+    top: 73%;
+    width: 78px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lotus-soir {
+    animation: derive-soir 6s ease-in-out infinite alternate;
+    transition: filter 1.4s;
+  }
+  .crepuscule:hover .lotus-soir {
+    filter: brightness(1.13);
+  }
+
+  @keyframes derive-soir {
+    to {
+      transform: translateX(-3px);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    #feuilles-couchant path {
+      animation: repli-soir linear both;
+      animation-timeline: --fin;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes repli-soir {
+      from {
+        transform: rotate(calc(-1 * var(--pli-soir)));
+      }
+      to {
+        transform: rotate(var(--pli-soir));
+      }
+    }
+  }
 }

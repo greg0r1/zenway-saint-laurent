@@ -27,8 +27,24 @@
     return typeof valeur === 'string' && /^https:\/\/\S+$/i.test(valeur.trim());
   }
 
-  fetch('/api/infos')
-    .then((res) => (res.ok ? res.json() : null))
+  const local = {
+    infos: {
+      address: '357 chemin des Iscles\n06700 Saint-Laurent-du-Var',
+      map_url: 'https://maps.app.goo.gl/JW8HViTDnSEHVoqq6',
+      parking: 'Stationnement gratuit sur place',
+      phone: '06 66 05 66 49',
+      email: 'contact@zenwaysaintlaurentduvar.fr',
+      venue_name: 'Krav Maga Combat Self (KMCS)',
+      venue_url: 'https://www.kravmagasaintlaurentduvar.fr/'
+    }
+  };
+  const source =
+    location.protocol === 'file:'
+      ? Promise.resolve(local)
+      : fetch('/api/infos')
+          .then((r) => (r.ok ? r.json() : local))
+          .catch(() => local);
+  source
     .then((data) => {
       const infos = data && data.infos;
       if (!infos) return;
@@ -65,10 +81,45 @@
         a.href = `mailto:${infos.email}`;
         a.textContent = infos.email;
       });
+      // Liens des événements : l'adresse change, le sujet reste.
+      document.querySelectorAll('[data-info-mail]').forEach((a) => {
+        const sujet = a.href.indexOf('?');
+        a.href = `mailto:${infos.email}${sujet < 0 ? '' : a.href.slice(sujet)}`;
+      });
+      if (urlSure(infos.map_url))
+        document.querySelectorAll('[data-info-map]').forEach((a) => {
+          a.href = infos.map_url.trim();
+        });
+      document.querySelector('[data-info="address-line"]').textContent = infos.address
+        .trim()
+        .replace(/\s*\n\s*/g, ', ');
       const parking = document.querySelector('[data-info="parking"]');
       if (parking) parking.textContent = infos.parking;
     })
     .catch(() => {
       /* API indisponible : le repli statique reste affiché */
     });
+})();
+
+(() => {
+  const box = document.querySelector('#vue-lieu');
+  const control = box.querySelector('button');
+  const map = box.querySelector('#plan-kmcs');
+  control.addEventListener('click', () => {
+    const show = map.hidden;
+    if (show && !map.firstChild) {
+      const address = document
+        .querySelector('#infos [data-info-link=address]')
+        .innerText.replace(/\s+/g, ' ');
+      const frame = document.createElement('iframe');
+      frame.title = 'Plan d’accès au KMCS, ' + address;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src =
+        'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&z=16&output=embed';
+      map.append(frame);
+    }
+    map.hidden = !show;
+    control.setAttribute('aria-expanded', String(show));
+    control.firstChild.nodeValue = show ? 'Fermer la carte ' : 'Voir le plan interactif ';
+  });
 })();
