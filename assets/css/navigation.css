@@ -340,7 +340,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mask: url("../img/logo/logo-zenway.png") center/100% 100% no-repeat;
+  mask: url("../img/logo/logo-zenway.webp") center/100% 100% no-repeat;
   background: linear-gradient(
       112deg,
       transparent 37%,

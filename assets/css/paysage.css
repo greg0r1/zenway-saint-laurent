@@ -93,6 +93,7 @@
 .pose img {
   display: block;
   width: 100%;
+  height: auto;
 }
 .pose:before {
   content: "";
@@ -713,7 +714,16 @@
 /* Le portrait et ses points de contact restent opaques dès la première image. */
 .pose {
   --direct: 0;
+  --portrait: url("../img/bea/beatrice.webp");
   isolation: isolate;
+}
+@media (max-width: 760px) {
+  .pose {
+    --portrait: url("../img/bea/beatrice-800.webp");
+  }
+}
+.pose picture {
+  display: contents;
 }
 .pose img {
   filter: brightness(1.05) contrast(0.97);
@@ -731,7 +741,7 @@
 .cast:before,
 .rim:before {
   content: "";
-  background: url("../img/bea/beatrice.webp") center/100% 100% no-repeat;
+  background: var(--portrait) center/100% 100% no-repeat;
 }
 .cast {
   transform-origin: 0 0;

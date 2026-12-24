@@ -157,6 +157,10 @@ Voir `README.md` pour la procédure complète (SQL Supabase, config Google Cloud
 
 `vercel.json` n'autorise que les scripts servis par le site : pas de `<script>` en ligne, pas de worker `blob:`. Un worker est un vrai fichier de `assets/js/` (voir `paysage-soleil.js` et `paysage-lac-moteur.js`). Toute nouvelle origine externe s'ajoute à la directive concernée.
 
+### Données structurées
+
+Le JSON-LD du `<head>` décrit le site, la page, le club, Béatrice et le cours. Horaires, adresse, coordonnées et tarif y sont écrits en dur (l'admin ne les met pas à jour) : les corriger en même temps. Les quatre pratiques y figurent en sujets (`about`) d'un cours unique, jamais en parties ou en cours séparés.
+
 ### Cache des fichiers
 
 Pages et `assets/` sont servis en `max-age=0, must-revalidate` : le navigateur revérifie chaque fichier (réponse 304 si rien n'a changé). Ne pas y remettre `stale-while-revalidate` : après une mise en ligne, il laisse un visiteur mélanger la nouvelle page et d'anciens scripts, ce qui casse la scène d'accueil. Le `?v=2` des liens CSS et JS d'`index.html` écarte les copies gardées sous l'ancienne règle ; il n'est pas à incrémenter à chaque modification.

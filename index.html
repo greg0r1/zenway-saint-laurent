@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zenway Saint-Laurent-du-Var · Club et cours de Zenway</title>
+    <title>Zenway Saint-Laurent-du-Var · Tai-chi, yoga, Pilates &amp; Qi gong</title>
     <meta
       name="description"
-      content="Apprenez le Zenway en groupe avec Béatrice Viallon. Notre association vous accueille au KMCS à Saint-Laurent-du-Var, le mardi et le samedi. Premier essai offert."
+      content="Zenway réunit tai-chi, yoga, Pilates et Qi gong en une seule pratique. Cours à Saint-Laurent-du-Var avec Béatrice Viallon. Premier essai offert."
     />
     <meta name="theme-color" content="#1b4332" />
 
-    <!-- Favicon -->
-    <!-- crossorigin: la requête du manifeste doit porter les cookies, sinon la
+    <!-- Manifeste. crossorigin : la requête doit porter les cookies, sinon la
        protection des previews Vercel la redirige vers son SSO (erreur CORS). -->
+    <link rel="manifest" href="site.webmanifest" crossorigin="use-credentials" />
 
     <!-- Canonical -->
     <link rel="canonical" href="https://www.zenwaysaintlaurentduvar.fr/" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Zenway Saint-Laurent-du-Var" />
     <meta
       property="og:description"
-      content="Apprenez le Zenway en groupe avec Béatrice Viallon. Notre association vous accueille au KMCS à Saint-Laurent-du-Var, le mardi et le samedi. Premier essai offert."
+      content="Zenway réunit tai-chi, yoga, Pilates et Qi gong en une seule pratique. Cours à Saint-Laurent-du-Var avec Béatrice Viallon. Premier essai offert."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.zenwaysaintlaurentduvar.fr/" />
@@ -40,7 +40,7 @@
     <meta name="twitter:title" content="Zenway Saint-Laurent-du-Var" />
     <meta
       name="twitter:description"
-      content="Apprenez le Zenway en groupe avec Béatrice Viallon. Notre association vous accueille au KMCS à Saint-Laurent-du-Var, le mardi et le samedi. Premier essai offert."
+      content="Zenway réunit tai-chi, yoga, Pilates et Qi gong en une seule pratique. Cours à Saint-Laurent-du-Var avec Béatrice Viallon. Premier essai offert."
     />
     <meta
       name="twitter:image"
@@ -65,11 +65,22 @@
       crossorigin
     />
 
+    <!-- Mêmes seuils que la <picture> du hero et que --portrait (paysage.css) :
+       une seule des deux tailles est téléchargée. -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/bea/beatrice-800.webp"
+      type="image/webp"
+      media="(max-width: 760px)"
+      fetchpriority="high"
+    />
     <link
       rel="preload"
       as="image"
       href="assets/img/bea/beatrice.webp"
       type="image/webp"
+      media="(min-width: 760.02px)"
       fetchpriority="high"
     />
     <link
@@ -104,11 +115,45 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 
-    <!-- Schema Markup JSON-LD -->
+    <!-- Données structurées schema.org. Horaires, adresse, coordonnées et tarif sont
+       écrits en dur : les reprendre ici quand ils changent dans l’admin. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.zenwaysaintlaurentduvar.fr/#site",
+            "url": "https://www.zenwaysaintlaurentduvar.fr/",
+            "name": "Zenway Saint-Laurent-du-Var",
+            "inLanguage": "fr",
+            "publisher": {
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.zenwaysaintlaurentduvar.fr/#page",
+            "url": "https://www.zenwaysaintlaurentduvar.fr/",
+            "name": "Zenway Saint-Laurent-du-Var · Tai-chi, yoga, Pilates & Qi gong",
+            "description": "Zenway réunit tai-chi, yoga, Pilates et Qi gong en une seule pratique. Cours à Saint-Laurent-du-Var avec Béatrice Viallon. Premier essai offert.",
+            "inLanguage": "fr",
+            "isPartOf": {
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#site"
+            },
+            "about": {
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu"
+            },
+            "mainEntity": {
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://www.zenwaysaintlaurentduvar.fr/assets/img/meta/og-image.jpg",
+              "width": 1200,
+              "height": 630
+            }
+          },
           {
             "@type": "HealthClub",
             "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu",
@@ -126,8 +171,8 @@
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": 43.7025,
-              "longitude": 7.1841
+              "latitude": 43.70304,
+              "longitude": 7.18461
             },
             "openingHoursSpecification": [
               {
@@ -144,13 +189,21 @@
                 "validFrom": "2027-01-09"
               }
             ],
-            "image": "https://www.zenwaysaintlaurentduvar.fr/assets/img/bea/bea-posture-005.png",
-            "priceRange": "€",
+            "image": "https://www.zenwaysaintlaurentduvar.fr/assets/img/meta/og-image.jpg",
+            "logo": "https://www.zenwaysaintlaurentduvar.fr/assets/img/logo/logo-zenway.png",
+            "priceRange": "190 € par an",
             "sameAs": [
               "https://www.instagram.com/zenway06",
               "https://www.facebook.com/share/1NozThaYE1/?mibextid=wwXIfr",
               "https://www.youtube.com/@beatricemeunier-r2m"
-            ]
+            ],
+            "parentOrganization": {
+              "@type": "Organization",
+              "@id": "https://zenway-rh.fr/#organisation",
+              "name": "Zenway",
+              "url": "https://zenway-rh.fr",
+              "logo": "https://www.zenwaysaintlaurentduvar.fr/assets/img/logo/logo-zenway.png"
+            }
           },
           {
             "@type": "Person",
@@ -162,11 +215,7 @@
             "email": "contact@zenwaysaintlaurentduvar.fr",
             "sameAs": ["https://www.youtube.com/@beatricemeunier-r2m"],
             "worksFor": {
-              "@type": "Organization",
-              "@id": "https://zenway-rh.fr/#organisation",
-              "name": "Zenway",
-              "url": "https://zenway-rh.fr",
-              "logo": "https://www.zenwaysaintlaurentduvar.fr/assets/img/logo/logo-zenway.png"
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu"
             }
           },
           {
@@ -174,7 +223,9 @@
             "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance",
             "name": "Zenway — Tai-chi chuan, Yoga, Pilates & Qi gong",
             "description": "Zenway est une discipline qui réunit Tai-chi chuan, Yoga, Pilates et Qi gong en un seul enchaînement continu, sur une musique relaxante. Séances accessibles à tous.",
-            "provider": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu" },
+            "provider": {
+              "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu"
+            },
             "hasCourseInstance": {
               "@type": "CourseInstance",
               "courseMode": "Onsite",
@@ -195,47 +246,60 @@
                   "endTime": "11:00"
                 }
               ],
-              "location": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu" },
-              "instructor": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#animatrice" }
+              "location": {
+                "@id": "https://www.zenwaysaintlaurentduvar.fr/#lieu"
+              },
+              "instructor": {
+                "@id": "https://www.zenwaysaintlaurentduvar.fr/#animatrice"
+              }
             },
-            "hasPart": [
-              { "@id": "https://www.zenwaysaintlaurentduvar.fr/#taichi" },
-              { "@id": "https://www.zenwaysaintlaurentduvar.fr/#yoga" },
-              { "@id": "https://www.zenwaysaintlaurentduvar.fr/#pilates" },
-              { "@id": "https://www.zenwaysaintlaurentduvar.fr/#qigong" }
+            "inLanguage": "fr",
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "Tai-chi chuan",
+                "sameAs": "https://fr.wikipedia.org/wiki/Tai-chi-chuan"
+              },
+              {
+                "@type": "Thing",
+                "name": "Yoga",
+                "sameAs": "https://fr.wikipedia.org/wiki/Yoga"
+              },
+              {
+                "@type": "Thing",
+                "name": "Pilates",
+                "sameAs": "https://fr.wikipedia.org/wiki/Méthode_Pilates"
+              },
+              {
+                "@type": "Thing",
+                "name": "Qi gong",
+                "sameAs": "https://fr.wikipedia.org/wiki/Qigong"
+              }
+            ],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Adhésion à l’année",
+                "category": "Paid",
+                "price": 190,
+                "priceCurrency": "EUR",
+                "url": "https://www.helloasso.com/associations/zenway-st-laurent-du-var/adhesions/zenway-st-laurent-du-var"
+              },
+              {
+                "@type": "Offer",
+                "name": "Premier cours d’essai",
+                "category": "Free",
+                "price": 0,
+                "priceCurrency": "EUR",
+                "url": "https://www.zenwaysaintlaurentduvar.fr/#tarifs"
+              }
             ]
-          },
-          {
-            "@type": "CreativeWork",
-            "@id": "https://www.zenwaysaintlaurentduvar.fr/#taichi",
-            "name": "Tai-chi chuan",
-            "description": "Né en Chine, le tai-chi chuan puise ses racines dans les arts martiaux internes et cultive la souplesse, l'enracinement et la circulation de l'énergie interne à travers des mouvements lents, fluides et continus. Aujourd'hui enseigné dans le monde entier, souvent recommandé pour accompagner le vieillissement en douceur.",
-            "isPartOf": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance" }
-          },
-          {
-            "@type": "CreativeWork",
-            "@id": "https://www.zenwaysaintlaurentduvar.fr/#yoga",
-            "name": "Yoga",
-            "description": "Originaire d'Inde, le yoga associe posture, respiration et méditation dans une même quête d'unité entre le corps et l'esprit. Aujourd'hui l'une des pratiques corps-esprit les plus répandues au monde, avec de nombreuses écoles (hatha, vinyasa, yin...).",
-            "isPartOf": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance" }
-          },
-          {
-            "@type": "CreativeWork",
-            "@id": "https://www.zenwaysaintlaurentduvar.fr/#pilates",
-            "name": "Pilates",
-            "description": "Développée par Joseph Pilates au début du XXe siècle, cette méthode de « contrologie » renforce en profondeur les muscles posturaux par des mouvements précis et contrôlés. Largement démocratisée depuis les années 1990, souvent recommandée en complément d'un suivi kinésithérapique.",
-            "isPartOf": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance" }
-          },
-          {
-            "@type": "CreativeWork",
-            "@id": "https://www.zenwaysaintlaurentduvar.fr/#qigong",
-            "name": "Qi gong",
-            "description": "Pratique chinoise ancestrale liée à la médecine traditionnelle chinoise et au taoïsme, le qi gong associe mouvements lents, respiration et visualisation pour cultiver l'énergie vitale. Diffusé en Occident à travers les milieux de la santé et du bien-être pour son effet apaisant.",
-            "isPartOf": { "@id": "https://www.zenwaysaintlaurentduvar.fr/#seance" }
           }
         ]
       }
     </script>
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicons/favicon-192.png" />
@@ -403,7 +467,7 @@
         <a class="r-brand" href="#accueil"
           ><span class="eclat-logo"
             ><img
-              src="assets/img/logo/logo-zenway.png"
+              src="assets/img/logo/logo-zenway.webp"
               alt="Zenway"
               width="178"
               height="128" /></span
@@ -500,7 +564,16 @@
         <div class="flight" aria-hidden="true"></div>
         <div class="pose">
           <div class="cast" aria-hidden="true"></div>
-          <img src="assets/img/bea/beatrice.webp" alt="Béatrice Viallon en posture de tai-chi" />
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/bea/beatrice-800.webp" />
+            <img
+              src="assets/img/bea/beatrice.webp"
+              width="1159"
+              height="1358"
+              fetchpriority="high"
+              alt="Béatrice Viallon en posture de tai-chi"
+            />
+          </picture>
           <div class="rim" aria-hidden="true"></div>
           <div class="prairie" aria-hidden="true">
             <i
@@ -2158,17 +2231,15 @@
           </div>
           <dialog id="projection" aria-label="Vidéos YouTube">
             <div>
-              <a target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a
+              <a href="https://www.youtube.com/@beatricemeunier-r2m" target="_blank" rel="noopener"
+                >Ouvrir sur YouTube ↗</a
               ><button type="button" aria-label="Fermer la vidéo" autofocus>×</button>
             </div>
           </dialog>
           <h3 class="au-club">Pendant le cours</h3>
           <div class="extraits">
-            <a
-              href="assets/video/mouvement-debout.mp4"
-              class="extrait"
-              style="--rang: 0"
-              aria-label="Lire la vidéo · En mouvement debout, 45 secondes"
+            <a href="assets/video/mouvement-debout.mp4" class="extrait" style="--rang: 0"
+              ><span class="r-vh">Lire la vidéo</span
               ><img
                 src="assets/img/video/mouvement-debout.webp"
                 loading="lazy"
@@ -2177,11 +2248,8 @@
               /><span class="duree">0:45</span><span class="demarrer" aria-hidden="true"></span
               ><span class="nom-film">En mouvement debout</span></a
             >
-            <a
-              href="assets/video/equilibre-assis.mp4"
-              class="extrait"
-              style="--rang: 1"
-              aria-label="Lire la vidéo · Équilibre assis, 18 secondes"
+            <a href="assets/video/equilibre-assis.mp4" class="extrait" style="--rang: 1"
+              ><span class="r-vh">Lire la vidéo</span
               ><img
                 src="assets/img/video/equilibre-assis.webp"
                 loading="lazy"
@@ -2190,11 +2258,8 @@
               /><span class="duree">0:18</span><span class="demarrer" aria-hidden="true"></span
               ><span class="nom-film">Équilibre assis</span></a
             >
-            <a
-              href="assets/video/mobiliser-le-dos.mp4"
-              class="extrait"
-              style="--rang: 2"
-              aria-label="Lire la vidéo · Mobiliser le dos, 21 secondes"
+            <a href="assets/video/mobiliser-le-dos.mp4" class="extrait" style="--rang: 2"
+              ><span class="r-vh">Lire la vidéo</span
               ><img
                 src="assets/img/video/mobiliser-le-dos.webp"
                 loading="lazy"
@@ -2203,11 +2268,8 @@
               /><span class="duree">0:21</span><span class="demarrer" aria-hidden="true"></span
               ><span class="nom-film">Mobiliser le dos</span></a
             >
-            <a
-              href="assets/video/appui-sur-les-mains.mp4"
-              class="extrait"
-              style="--rang: 3"
-              aria-label="Lire la vidéo · En appui sur les mains, 27 secondes"
+            <a href="assets/video/appui-sur-les-mains.mp4" class="extrait" style="--rang: 3"
+              ><span class="r-vh">Lire la vidéo</span
               ><img
                 src="assets/img/video/appui-sur-les-mains.webp"
                 loading="lazy"
@@ -2216,11 +2278,8 @@
               /><span class="duree">0:27</span><span class="demarrer" aria-hidden="true"></span
               ><span class="nom-film">En appui sur les mains</span></a
             >
-            <a
-              href="assets/video/au-ras-du-tapis.mp4"
-              class="extrait"
-              style="--rang: 4"
-              aria-label="Lire la vidéo · Au ras du tapis, 22 secondes"
+            <a href="assets/video/au-ras-du-tapis.mp4" class="extrait" style="--rang: 4"
+              ><span class="r-vh">Lire la vidéo</span
               ><img
                 src="assets/img/video/au-ras-du-tapis.webp"
                 loading="lazy"
@@ -3379,7 +3438,7 @@
           <div class="signature">
             <a class="marque" href="#accueil" aria-label="Zenway Saint-Laurent-du-Var, accueil"
               ><img
-                src="assets/img/logo/logo-zenway.png"
+                src="assets/img/logo/logo-zenway.webp"
                 width="178"
                 height="128"
                 alt="Zenway"
