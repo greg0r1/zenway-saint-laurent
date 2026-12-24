@@ -1042,3 +1042,47 @@
     width: min(49vw, 235px);
   }
 }
+
+/* Accueil en hauteur : Béatrice occupe la place laissée sous les boutons.
+   Sa taille découle du texte au lieu de la hauteur d’écran, que les barres
+   du navigateur faussent : elle ne peut plus recouvrir les boutons. */
+@media (max-width: 1080px) and (orientation: portrait), (max-width: 760px) and (min-height: 541px) {
+  #accueil {
+    --pose-largeur: min(77vw, 365px);
+    flex-direction: column;
+    min-height: min-content;
+  }
+  #accueil .intro {
+    flex: none;
+    margin: 0 auto 18px;
+  }
+  #accueil .pose {
+    order: 1;
+    position: relative;
+    flex: 1 1 190px;
+    min-height: 190px;
+    max-height: calc(var(--pose-largeur) * 1.173);
+    width: auto;
+    aspect-ratio: 1 / 1.173;
+    margin: auto 0 18px;
+    align-self: center;
+    left: 1%;
+    bottom: auto;
+    transform: none;
+  }
+  /* Hors du flux : la photo suit la place disponible, sans l’imposer. */
+  #accueil .pose img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
+@media (min-width: 700px) and (max-width: 1080px) and (orientation: portrait) {
+  #accueil {
+    --pose-largeur: min(59vw, 41svh);
+  }
+  #accueil .pose {
+    left: 4%;
+    margin-bottom: 28px;
+  }
+}
