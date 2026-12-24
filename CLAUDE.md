@@ -297,6 +297,7 @@ zenway-saint-laurent/
 │   │   ├── paysage-soleil.js    ← texture du soleil (page + worker)
 │   │   ├── paysage-lumiere.js · paysage-oiseaux.js · paysage-scene.js
 │   │   ├── paysage-lac-moteur.js ← rendu du lac (page + worker)
+│   │   ├── paysage-lotus.js     ← feuilles sur le lac, reflet et cercles (canvas)
 │   │   ├── paysage-lac.js       ← pilotage du lac
 │   │   ├── club.js · pratiques.js · agenda-motion.js · pied.js · mobile.js
 │   │   ├── config-admin.js      ← identifiant client Google (page /admin uniquement)
@@ -361,7 +362,7 @@ Les sections dans l'ordre, chacune avec son commentaire `<!-- === NOM === -->` :
 12. INFOS PRATIQUES (`#infos`) — bande **sombre**
 13. Modale d'agrandissement d'image d'événement (`#eventImageModal`)
 14. FOOTER — paysage au crépuscule
-15. `<script src="...">` vers `assets/js/`. L'ordre des `paysage-*.js` est impératif : base, soleil, lumiere, oiseaux, lac-moteur, lac, scene (ils se partagent des constantes globales, déclarées dans `eslint.config.mjs`)
+15. `<script src="...">` vers `assets/js/`. L'ordre des `paysage-*.js` est impératif : base, soleil, lumiere, oiseaux, lac-moteur, lotus, lac, scene (ils se partagent des constantes globales, déclarées dans `eslint.config.mjs`)
 
 La page avance par **bandes pleine largeur crème et vert forêt**, reliées par des
 reliefs illustrés (classe `r-dark` sur les bandes sombres). « Le club » et « Nos
@@ -385,6 +386,10 @@ Chaque fichier commence par un en-tête commenté :
 ```
 
 Ne jamais remettre du CSS inline dans `index.html` via une balise `<style>`.
+
+### Fluidité de la scène d'accueil
+
+Le lever du soleil est calculé une fois (`paysage-lumiere.js`), puis joué par des animations d'opacité, de filtre et de déplacement, calque par calque. Ne jamais y remettre une variable CSS modifiée à chaque image sur `.opening` : elle fait redessiner toute la scène (15 images par seconde mesurées, contre 40 et plus). De même, un SVG animé en continu a son propre élément, ou passe en canvas.
 
 ### Fichiers JS (`assets/js/`)
 

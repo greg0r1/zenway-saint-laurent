@@ -7,7 +7,11 @@
     inView = true,
     loaded = false,
     frame = 0,
-    clock;
+    dawn = true,
+    settled = false,
+    measured = '';
+  // Horloge sans élément : elle n'oblige le navigateur à recalculer aucun style.
+  const clock = new Animation(new KeyframeEffect(null, null, { duration: Infinity }));
   let lastWater = -1,
     height = 1,
     start = 0,
@@ -41,22 +45,32 @@
   function tick() {
     frame = 0;
     if (!active) return;
-    const t = calm.matches ? 6.1 : (clock?.currentTime || 0) / 1000;
-    if (refresh || lastTime < 6.2 !== t < 6.2) opening.classList.toggle('jour', t >= 6.2);
+    const elapsed = calm.matches ? aube.FIN : clock.currentTime || 0;
+    const t = calm.matches ? 6.1 : (elapsed / 1000) % 120;
     const moving = progress !== target;
     if (moving || refresh) {
       progress = target;
       move();
-      if (refresh) {
-        oiseaux.resize();
-        alignSun();
-      }
-      if (refresh) eau.reflect(progress);
     }
-    if (!refresh && (t < 6.2 || lastTime < 6.2)) exposure(moving);
+    if (refresh) {
+      oiseaux.resize();
+      eau.reflect();
+    }
+    if (dawn && elapsed >= aube.FIN) {
+      dawn = false;
+      aube.stop();
+      aube.follow(aube.FIN);
+    }
+    // Le recul des plans s'active en haut de page seulement, où il vaut zéro :
+    // l'activer en cours de défilement ferait sauter le décor.
+    if (!dawn && !settled && !target) {
+      settled = true;
+      opening.classList.add('jour');
+    }
     if (refresh || t < 31 || lastTime < 31) oiseaux.fly(t);
     // Les reflets restent synchronisés sur le temps du soleil, y compris à la reprise.
     if (refresh || t < lastWater || t - lastWater >= 0.031) {
+      if (dawn) aube.follow(elapsed);
       eau.draw(t, progress);
       lastWater = t;
     }
@@ -68,24 +82,36 @@
     active = loaded && inView && !document.hidden;
     opening.classList.toggle('rest', !active);
     if (frame) cancelAnimationFrame(frame);
-
-    if (!active) return;
+    if (!active) {
+      clock.pause();
+      aube.pause();
+      return;
+    }
     height = opening.offsetHeight;
     start = opening.getBoundingClientRect().top + scrollY;
-    ridges.forEach((layer, i) =>
-      layer.style.setProperty(
-        '--recul',
-        height * speeds[i] * 0.48 * (mobile.matches ? 0.72 : 1) + 'px'
-      )
-    );
-    sun.style.setProperty('--recul', height * (mobile.matches ? 0.052 : 0.077) + 'px');
+    const size = opening.offsetWidth + 'x' + height;
+    if (size !== measured) {
+      measured = size;
+      ridges.forEach((layer, i) =>
+        layer.style.setProperty(
+          '--recul',
+          height * speeds[i] * 0.48 * (mobile.matches ? 0.72 : 1) + 'px'
+        )
+      );
+      sun.style.setProperty('--recul', height * (mobile.matches ? 0.052 : 0.077) + 'px');
+      aube.measure();
+      if (dawn && !calm.matches) aube.start(clock.currentTime || 0);
+    }
+    if (calm.matches) {
+      dawn = false;
+      aube.stop();
+      aube.follow(aube.FIN);
+    }
+    clock.play();
+    aube.resume();
     scrollTarget();
     progress = target;
     refresh = true;
-    clock = opening
-      .querySelector('.flight')
-      .getAnimations()
-      .find((a) => a.animationName === 'temps');
     frame = requestAnimationFrame(tick);
   }
   addEventListener('scroll', scrollTarget, { passive: true });
@@ -96,12 +122,14 @@
   new ResizeObserver(resume).observe(opening);
   document.addEventListener('visibilitychange', resume);
   calm.addEventListener('change', resume);
-  Promise.all(
-    [...ridges, portrait.querySelector('img')].map((img) => img.decode().catch(() => {}))
-  ).then(() => {
-    alignSun();
-    loaded = true;
-    opening.classList.add('ready');
-    resume();
-  });
+  // Une image qui tarde trop ne doit pas laisser la scène vide.
+  const patience = new Promise((done) => setTimeout(done, 5000));
+  const images = [...ridges, portrait.querySelector('img')];
+  Promise.race([Promise.all(images.map((img) => img.decode().catch(() => {}))), patience]).then(
+    () => {
+      loaded = true;
+      resume();
+      opening.classList.add('ready');
+    }
+  );
 })();

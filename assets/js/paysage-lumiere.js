@@ -71,84 +71,172 @@ const profiles = [
   ]
 ];
 const disk = opening.querySelector('.dawn');
-let sunlit = 0;
 const portrait = opening.querySelector('.pose');
-const cast = portrait.querySelector('.cast');
-const edgeLight = document.getElementById('direction');
-function contrejour(strength, solarX, solarY) {
-  const b = portrait.getBoundingClientRect();
-  const altitude = Math.max(0, Math.min(1, (b.bottom - solarY) / b.height));
-  const direction = Math.max(-1, Math.min(1, (solarX - b.left) / b.width - 0.27));
-  portrait.style.setProperty('--direct', strength.toFixed(3));
-  edgeLight.setAttribute('dx', (-5.6 * direction).toFixed(2));
-  edgeLight.setAttribute('dy', (0.32 + altitude * 2).toFixed(2));
-  // Projection affine autour de la droite passant par les deux pieds.
-  const length = 0.19 / (1 + altitude * 4.8);
-  const lean = direction * length * 6;
-  const slope = 0.07,
-    origin = 0.929;
-  cast.style.transform =
-    'matrix(' +
-    [
+let sunlit = 0,
+  daylight = 0;
+// Le lever est calculé une fois, puis confié à des animations d'opacité, de
+// filtre et de déplacement, que le navigateur joue sans redessiner la scène.
+const aube = (() => {
+  const PAUSE = 650,
+    LEVER = 5400,
+    FIN = PAUSE + LEVER,
+    ETAPES = 30;
+  const cast = portrait.querySelector('.cast');
+  const edgeLight = document.getElementById('direction');
+  const { min, max, sin, sqrt, PI } = Math;
+  const unit = (x) => max(0, min(1, x));
+  let steps = [],
+    running = [];
+
+  // Même courbe que l'animation CSS « ascension » : cubic-bezier(.36,.03,.24,1).
+  function ease(x) {
+    let low = 0,
+      high = 1;
+    for (let i = 0; i < 22; i++) {
+      const u = (low + high) / 2;
+      if (3 * u * (1 - u) ** 2 * 0.36 + 3 * u * u * (1 - u) * 0.24 + u ** 3 < x) low = u;
+      else high = u;
+    }
+    return 3 * low * (1 - low) ** 2 * 0.03 + 3 * low * low * (1 - low) + low ** 3;
+  }
+
+  // Projection affine de l'ombre autour de la droite passant par les deux pieds.
+  function shadow(b, solarX, solarY) {
+    const altitude = unit((b.bottom - solarY) / b.height);
+    const direction = max(-1, min(1, (solarX - b.left) / b.width - 0.27));
+    const length = 0.19 / (1 + altitude * 4.8);
+    const lean = direction * length * 6;
+    const slope = 0.07,
+      origin = 0.929;
+    const matrix = [
       1 - lean * slope,
       ((1 + length) * slope * b.height) / b.width,
       (lean * b.width) / b.height,
       -length,
       -lean * origin * b.width,
       (1 + length) * origin * b.height
-    ].join(',') +
-    ')';
-}
-// Le relief est fixe tant que la parallaxe et la taille de la scène restent stables.
-let silhouette;
-function exposure(rebuild = true) {
-  if (rebuild || !silhouette) {
+    ];
+    return { altitude, direction, transform: 'matrix(' + matrix.join(',') + ')' };
+  }
+
+  function measure() {
     const bounds = Array.from(ridges)
       .slice(0, 6)
       .map((el) => el.getBoundingClientRect());
     const base = sun.getBoundingClientRect();
+    const figure = portrait.getBoundingClientRect();
     const radius = base.width / 2;
     const center = base.left + radius;
-
-    const clamp = (x) => Math.max(0, Math.min(1, x));
     const samples = [];
     let finalArea = 0,
       below = 0;
     for (let j = 0; j < 64; j++) {
       const u = (j + 0.5) / 32 - 1;
       const x = center + radius * u;
-      const half = radius * Math.sqrt(1 - u * u);
+      const half = radius * sqrt(1 - u * u);
       let crest = Infinity;
       bounds.forEach((b, i) => {
-        const n = clamp((x - b.left) / b.width) * 160;
-        const k = Math.min(159, Math.floor(n)),
+        const n = unit((x - b.left) / b.width) * 160;
+        const k = min(159, Math.floor(n)),
           p = profiles[i];
-        crest = Math.min(crest, b.top + (b.height * (p[k] + (n - k) * (p[k + 1] - p[k]))) / 600);
+        crest = min(crest, b.top + (b.height * (p[k] + (n - k) * (p[k + 1] - p[k]))) / 600);
       });
       const edge = crest - base.top - radius + half;
-      below = Math.max(below, edge);
+      below = max(below, edge);
       samples.push([2 * half, edge]);
-      finalArea += Math.min(2 * half, Math.max(0, edge));
+      finalArea += min(2 * half, max(0, edge));
     }
-    silhouette = { samples, below, finalArea, center, radius, top: base.top };
+    below += 6;
+    sun.style.setProperty('--below', below + 'px');
+    steps = Array.from({ length: ETAPES + 1 }, (_, k) => {
+      const drop = below * (1 - ease(k / ETAPES));
+      const area = samples.reduce((sum, [h, edge]) => sum + min(h, max(0, edge - drop)), 0);
+      const direct = unit(area / max(1, finalArea));
+      const day = 0.35 * unit(1 - drop / below) + 0.65 * direct;
+      return {
+        offset: (PAUSE + (k / ETAPES) * LEVER) / FIN,
+        direct,
+        day,
+        warm: sin(PI * day),
+        ...shadow(figure, center, base.top + drop + radius)
+      };
+    });
+    // État final : c'est lui qui reste quand les animations se retirent.
+    const end = steps[ETAPES];
+    portrait.style.setProperty('--direct', end.direct.toFixed(3));
+    cast.style.transform = end.transform;
+    edgeLight.setAttribute('dx', (-5.6 * end.direction).toFixed(2));
+    edgeLight.setAttribute('dy', (0.32 + end.altitude * 2).toFixed(2));
   }
-  const { samples, below, finalArea, center, radius, top } = silhouette;
-  const position = disk.getBoundingClientRect();
-  const clamp = (x) => Math.max(0, Math.min(1, x));
-  let visibleArea = 0;
-  for (const [height, edge] of samples) {
-    visibleArea += Math.min(height, Math.max(0, edge + top - position.top));
+
+  function stop() {
+    running.forEach((animation) => animation.cancel());
+    running = [];
   }
-  const lifted = clamp(1 - (position.top - top) / (below + 6));
-  const direct = clamp(visibleArea / Math.max(1, finalArea));
-  sunlit = direct;
-  contrejour(direct, center, position.top + radius);
-  const daylight = 0.35 * lifted + 0.65 * direct;
-  opening.style.setProperty('--day', daylight.toFixed(3));
-  opening.style.setProperty('--warm', Math.sin(Math.PI * daylight).toFixed(3));
-  return below + 6;
-}
-function alignSun() {
-  sun.style.setProperty('--below', exposure() + 'px');
-  exposure();
-}
+
+  function start(time) {
+    stop();
+    if (time >= FIN) return;
+    const play = (el, frame, pseudoElement) => {
+      if (!el) return;
+      const frames = steps.map((s) => ({ offset: s.offset, ...frame(s) }));
+      const first = { ...frames[0], offset: 0 };
+      if (el.matches('.lotus-aube')) first.opacity = 0;
+      const animation = el.animate([first, ...frames], {
+        duration: FIN,
+        fill: 'both',
+        pseudoElement
+      });
+      animation.currentTime = time;
+      running.push(animation);
+    };
+    const find = (selector) => opening.querySelector(selector);
+    const light = (low, gain) => (s) => ({ filter: `brightness(${low + gain * s.day})` });
+    play(find('.ciel'), ({ day, warm }) => ({
+      backgroundColor: `rgb(${200 + 48 * day + 22 * warm} ${208 + 37 * day} ${222 + 16 * day - 20 * warm})`
+    }));
+    play(find('.mountains'), ({ day }) => ({
+      filter: `brightness(${0.69 + 0.31 * day}) saturate(${0.65 + 0.35 * day})`
+    }));
+    play(find('#lac'), ({ warm }) => ({ filter: `hue-rotate(${-29 * warm}deg)` }));
+    for (const [name, density, loss, x, y] of [
+      ['.hauteurs', 0.54, 1.55, 5, -8],
+      ['.vallon', 0.62, 1.22, -6, -11],
+      ['.rive', 0.76, 1, 8, -15]
+    ])
+      play(find(name), ({ day }) => ({
+        opacity: unit(density * (1 - day * loss)),
+        translate: `${x * day}% ${y * day}%`
+      }));
+    play(portrait, light(0.65, 0.35), '::before');
+    play(portrait.querySelector('img'), ({ day }) => ({
+      filter: `brightness(${0.82 + 0.23 * day}) contrast(0.97)`
+    }));
+    play(find('.prairie'), light(0.58, 0.42));
+    play(cast, ({ direct, transform }) => ({ opacity: 0.08 + 0.44 * direct, transform }));
+    play(find('.rim'), ({ direct }) => ({ opacity: 0.89 * direct }));
+    play(find('.lotus-aube'), ({ day }) => ({
+      opacity: 0.44 + 0.48 * day,
+      filter: `brightness(${0.63 + 0.37 * day})`
+    }));
+  }
+
+  // Valeurs suivies par le lac et les feuilles, qui sont dessinés par le script.
+  function follow(time) {
+    const x = unit((time - PAUSE) / LEVER) * ETAPES;
+    const k = min(ETAPES - 1, Math.floor(x));
+    const mix = (name) => steps[k][name] + (x - k) * (steps[k + 1][name] - steps[k][name]);
+    sunlit = mix('direct');
+    daylight = mix('day');
+  }
+
+  return {
+    FIN,
+    measure,
+    start,
+    stop,
+    follow,
+    pause: () => running.forEach((animation) => animation.pause()),
+    resume: () => running.forEach((animation) => animation.play())
+  };
+})();

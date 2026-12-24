@@ -432,7 +432,7 @@
   inset: auto auto -8% -40%;
   width: 180%;
   height: 28%;
-  background: url("../img/paysage/berge.svg") center/100% 100%;
+  background: url("../img/paysage/berge.svg") center/100% 100% no-repeat;
   transform: none;
 }
 .pose:after {
@@ -440,9 +440,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 10% 1.3% at 19% 94%, #17271ce6, transparent),
-    radial-gradient(ellipse 7% 1.3% at 95% 99.1%, #17271cee, transparent);
-  mix-blend-mode: multiply;
+    radial-gradient(ellipse 10% 1.3% at 19% 94%, #0b140ee6, transparent),
+    radial-gradient(ellipse 7% 1.3% at 95% 99.1%, #0b140eee, transparent);
 }
 .pose {
   bottom: min(4%, 2.8vw, 4vh);
@@ -487,11 +486,15 @@
   height: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .kasumi g:first-child {
-    animation: mist 24s ease-in-out infinite alternate;
+  .kasumi:nth-of-type(1) {
+    animation:
+      apparition 2.8s 0.45s ease both,
+      mist 24s ease-in-out infinite alternate;
   }
-  .kasumi g:nth-child(2) {
-    animation: mist 32s ease-in-out infinite alternate-reverse;
+  .kasumi:nth-of-type(2) {
+    animation:
+      apparition 2.8s 0.45s ease both,
+      mist 32s ease-in-out infinite alternate-reverse;
   }
   @keyframes mist {
     from {
@@ -576,7 +579,8 @@
   inset: 0;
 }
 .ambre {
-  filter: drop-shadow(0 0 11px #ffda6580);
+  border-radius: 50%;
+  box-shadow: 0 0 22px #ffda6580;
 }
 @media (prefers-reduced-motion: no-preference) {
   .dawn {
@@ -586,9 +590,9 @@
   .ambre:after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 0.9%;
     border-radius: 50%;
-    mask-image: radial-gradient(closest-side, black 97%, transparent 99%);
+    will-change: background-color;
     animation-name: lumiere;
   }
   .dawn .aura:before {
@@ -679,25 +683,22 @@
     --souple: cubic-bezier(0.22, 0.62, 0.26, 1);
   }
 
-  .kasumi {
+  .kasumi:nth-of-type(3) {
     animation: apparition 2.8s 0.45s ease both;
   }
 }
 
-/* Éclairage ambiant et direct, selon la surface solaire dégagée. */
-.opening {
-  --day: 1;
-  --warm: 0;
-  background-color: rgb(
-    calc(200 + 48 * var(--day) + 22 * var(--warm)) calc(208 + 37 * var(--day))
-      calc(222 + 16 * var(--day) - 20 * var(--warm))
-  );
+/* Éclairage : paysage-lumiere.js calcule une fois les étapes du lever, puis
+   anime ciel, reliefs, brume et portrait calque par calque (opacité, filtre,
+   déplacement). Aucune variable ne change à chaque image : les propager à
+   toute la scène la faisait redessiner en entier. */
+.ciel {
+  position: absolute;
+  inset: 0;
+  background: #f8f5ee;
 }
-.mountains img {
-  filter: brightness(calc(0.69 + 0.31 * var(--day))) saturate(calc(0.65 + 0.35 * var(--day)));
-}
-#lac {
-  filter: brightness(calc(0.69 + 0.31 * var(--day))) hue-rotate(calc(-29deg * var(--warm)));
+.opening:not(.ready) .ciel {
+  background: #c8d0de;
 }
 .sun {
   visibility: hidden;
@@ -714,32 +715,52 @@
   --direct: 0;
   isolation: isolate;
 }
-.pose:before {
-  filter: brightness(calc(0.65 + 0.35 * var(--day)));
-}
 .pose img {
-  filter: brightness(calc(0.82 + 0.23 * var(--day))) contrast(0.97);
+  filter: brightness(1.05) contrast(0.97);
 }
+/* Le filtre est porté par ::before et l'animation par le parent : le filtre
+   n'est ainsi calculé qu'une fois. */
 .cast,
-.rim {
+.rim,
+.cast:before,
+.rim:before {
   position: absolute;
   inset: 0;
-  background: url("../img/bea/beatrice.webp") center/100% 100% no-repeat;
   pointer-events: none;
+}
+.cast:before,
+.rim:before {
+  content: "";
+  background: url("../img/bea/beatrice.webp") center/100% 100% no-repeat;
 }
 .cast {
   transform-origin: 0 0;
-  filter: brightness(0) blur(2px);
   opacity: calc(0.08 + 0.44 * var(--direct));
-  mix-blend-mode: multiply;
   transform: scaleY(0);
+  will-change: transform, opacity;
+}
+.cast:before {
+  filter: brightness(0) blur(2px);
 }
 .rim {
-  filter: url(#contrejour);
   opacity: calc(0.89 * var(--direct));
+  will-change: opacity;
 }
-.opening:not(.ready) {
-  --day: 0;
+.rim:before {
+  filter: url(#contrejour);
+}
+/* Le décor entre d'un seul bloc, une fois toutes ses images décodées. */
+.mountains,
+.pose {
+  transition: opacity 0.7s ease;
+}
+.opening:not(.ready) :is(.mountains, .pose, .lotus-aube) {
+  opacity: 0;
+}
+@media (scripting: none) {
+  .opening:not(.ready) :is(.mountains, .pose, .lotus-aube) {
+    opacity: 1;
+  }
 }
 .flight {
   position: absolute;
@@ -748,6 +769,7 @@
 }
 .flight svg {
   position: absolute;
+  will-change: transform;
   width: clamp(22px, 3vw, 54px);
   overflow: visible;
   fill: #213f34;
@@ -771,7 +793,7 @@
   width: 124%;
   background: url("../img/paysage/brume.svg") center/100% 100% no-repeat;
   pointer-events: none;
-  opacity: clamp(0, calc(var(--density) * (1 - var(--day) * var(--loss))), 1);
+  opacity: clamp(0, calc(var(--density) * (1 - var(--loss))), 1);
 }
 .hauteurs {
   top: calc(var(--shore) - 36%);
@@ -796,13 +818,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .brume {
-    translate: calc(var(--day) * 5%) calc(var(--day) * -8%);
+    translate: 5% -8%;
   }
   .vallon {
-    translate: calc(var(--day) * -6%) calc(var(--day) * -11%);
+    translate: -6% -11%;
   }
   .rive {
-    translate: calc(var(--day) * 8%) calc(var(--day) * -15%);
+    translate: 8% -15%;
   }
 }
 
@@ -811,7 +833,6 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  filter: brightness(calc(0.58 + 0.42 * var(--day)));
 }
 .prairie i {
   position: absolute;
@@ -845,12 +866,15 @@
 }
 
 .prairie svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  display: block;
+  height: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .prairie g {
-    transform-origin: 80px 142px;
+  .prairie svg {
+    transform-origin: 50% 98.6%;
+    will-change: transform;
     animation-name: souffle;
     animation-iteration-count: infinite;
     animation-timing-function: ease-in-out;
@@ -877,17 +901,6 @@
   .opening.rest *::before,
   .opening.rest *::after {
     animation-play-state: paused !important;
-  }
-  .flight {
-    animation: temps 120s linear infinite;
-  }
-  @keyframes temps {
-    from {
-      --tick: 0;
-    }
-    to {
-      --tick: 1;
-    }
   }
 }
 
@@ -969,9 +982,4 @@
 .opening:not(.rest)::after,
 .opening:not(.rest) #lac {
   transform: translateZ(0);
-}
-.opening.jour .mountains img,
-.opening.jour #lac,
-.opening.jour .prairie {
-  filter: none;
 }

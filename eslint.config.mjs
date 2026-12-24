@@ -62,8 +62,9 @@ export default [
         disk: 'readonly',
         portrait: 'readonly',
         sunlit: 'writable',
-        exposure: 'readonly',
-        alignSun: 'readonly',
+        daylight: 'writable',
+        aube: 'readonly',
+        lotus: 'readonly',
         oiseaux: 'readonly',
         moteurLac: 'readonly',
         eau: 'readonly'
@@ -80,7 +81,7 @@ export default [
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern:
-            '^(CONFIG_|Admin|opening$|sun$|calm$|ridges$|speeds$|disk$|sunlit$|alignSun$|oiseaux$|moteurLac$|eau$)'
+            '^(CONFIG_|Admin|opening$|sun$|calm$|ridges$|speeds$|disk$|sunlit$|daylight$|lotus$|aube$|oiseaux$|moteurLac$|eau$)'
         }
       ],
       eqeqeq: ['error', 'smart'],

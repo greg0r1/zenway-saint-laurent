@@ -219,21 +219,9 @@
   left: 14%;
   bottom: 3.7%;
   width: clamp(128px, 13vw, 215px);
-  opacity: calc(0.44 + 0.48 * var(--day));
-  filter: brightness(calc(0.63 + 0.37 * var(--day)));
-}
-#trois-feuilles path {
-  transform-origin: 80px 68px;
-  transform: rotate(calc(var(--pli) * (1 - var(--day))));
-}
-#trois-feuilles path:first-child {
-  --pli: -17deg;
-}
-#trois-feuilles path:nth-child(2) {
-  --pli: 6deg;
-}
-#trois-feuilles path:last-child {
-  --pli: 22deg;
+  aspect-ratio: 160 / 108;
+  opacity: 0.92;
+  will-change: translate;
 }
 @media (max-width: 760px) {
   .opening .lotus-aube {
@@ -278,7 +266,6 @@
   .cercles-lac > g:nth-child(3) {
     animation-delay: -5.2s;
   }
-  .opening:not(.ready) .cercles-lac > g,
   .rest .cercles-lac > g,
   .hors-champ .cercles-lac > g {
     animation-play-state: paused;

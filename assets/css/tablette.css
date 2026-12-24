@@ -750,7 +750,7 @@
   }
   #accueil .intro :is(.promesse span, h1 > *, p, .action, .discover) {
     animation: texte-aube calc(var(--lever) * 0.205) cubic-bezier(0.19, 0.62, 0.24, 1)
-      calc(var(--lever) * var(--instant)) backwards;
+      calc(2s * var(--instant)) backwards;
   }
   @keyframes texte-aube {
     from {
@@ -885,8 +885,11 @@
     .opening {
       view-timeline-name: --sortie-hero;
     }
-    .opening .mountains img,
-    .opening .sun,
+    /* Chaque plan animé est un calque plein écran de plus à composer : le recul
+       attend la fin du lever (.jour), et les trois plans avant, presque
+       immobiles, n'en ont pas. */
+    .opening.jour .mountains :is(.horizon, .cimes, .vallee, .collines),
+    .opening.jour .sun,
     .opening .passage {
       animation: recul-zen linear both;
       animation-timeline: --sortie-hero;
@@ -951,8 +954,6 @@
     margin: 0;
     background: url("../img/paysage/feuilles.svg") center/contain no-repeat;
     transform-origin: 50% 95%;
-    transform: rotate(calc((1 - var(--day)) * -9deg)) scale(calc(0.87 + 0.13 * var(--day)));
-    opacity: calc(0.72 + 0.28 * var(--day));
   }
   #accueil .intro p strong:after {
     display: none;
@@ -965,9 +966,6 @@
   width: clamp(245px, min(29vw, 47svh), 475px);
   bottom: 8.7%;
   left: 22%;
-}
-#accueil .lotus-aube > g {
-  opacity: 0.82;
 }
 @media (min-width: 761px) and (max-width: 1080px) and (orientation: portrait) {
   #accueil .lotus-aube {
