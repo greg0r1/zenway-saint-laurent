@@ -323,11 +323,10 @@ zenway-saint-laurent/
 │       ├── logo/            ← logo-zenway (nav, footer)
 │       ├── bea/             ← photos de Béatrice
 │       ├── activites/       ← les quatre pratiques (médaillons de la page d'accueil)
-│       ├── disciplines/     ← fiches disciplines : *-origines et *-aujourdhui
+│       ├── disciplines/     ← fiches disciplines, une photo par pratique
 │       ├── paysage/         ← illustrations SVG de la refonte (reliefs, lac, feuilles…)
 │       ├── club/            ← photos de cours (`-800` : vignette, sans suffixe : agrandi)
 │       ├── video/           ← affiches des extraits de `assets/video/`
-│       ├── ornements/, adhesion/ ← ancienne version, plus chargés par la page
 │       ├── admin/           ← illustration du tableau de bord de /admin (hors site public)
 │       ├── favicons/        ← déclinaisons d'icône (16 → 512 px)
 │       └── meta/            ← og-image du partage social

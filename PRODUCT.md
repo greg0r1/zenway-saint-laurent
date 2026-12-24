@@ -50,7 +50,7 @@ Zenway est **une seule discipline** qui fusionne Tai-chi chuan, Yoga, Pilates et
 
 ## Evidence on Hand
 
-- Photographies réelles disponibles dans `assets/img/` : Béatrice en posture (`bea-posture-005.png`), les quatre pratiques (`activite-taichi.jpg`, `activite-yoga.jpg`, `activite-pilates.jpg`, `activite-qigong.jpg`), les deux variantes du logo.
+- Photographies réelles disponibles dans `assets/img/` : Béatrice en posture (`bea/beatrice.webp`), les quatre pratiques (`activites/activite-*.webp`), les deux variantes du logo.
 - Vidéos YouTube réelles (chaîne lue par `/api/youtube`), extraits et photos de cours réels (`assets/video/`, `assets/img/club/`). **Accord des personnes visibles à obtenir avant toute mise en production.**
 - Système de design déjà relevé dans `.impeccable/design.json` (couleurs nommées, rampes tonales, ombres, motion, points de rupture).
 - Aucun témoignage, aucun chiffre de fréquentation, aucun tarif validé n'est disponible : ne jamais en inventer.
