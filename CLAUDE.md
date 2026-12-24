@@ -157,6 +157,10 @@ Voir `README.md` pour la procédure complète (SQL Supabase, config Google Cloud
 
 `vercel.json` n'autorise que les scripts servis par le site : pas de `<script>` en ligne, pas de worker `blob:`. Un worker est un vrai fichier de `assets/js/` (voir `paysage-soleil.js` et `paysage-lac-moteur.js`). Toute nouvelle origine externe s'ajoute à la directive concernée.
 
+### Cache des fichiers
+
+Pages et `assets/` sont servis en `max-age=0, must-revalidate` : le navigateur revérifie chaque fichier (réponse 304 si rien n'a changé). Ne pas y remettre `stale-while-revalidate` : après une mise en ligne, il laisse un visiteur mélanger la nouvelle page et d'anciens scripts, ce qui casse la scène d'accueil. Le `?v=2` des liens CSS et JS d'`index.html` écarte les copies gardées sous l'ancienne règle ; il n'est pas à incrémenter à chaque modification.
+
 ### Médias
 
 Les extraits vidéo sont servis en statique depuis `assets/video/`, pas depuis Vercel Blob : dépasser l'allocation gratuite de Blob (10 Go de transfert par mois) coupe l'accès au store pendant 30 jours, ce qui emporterait aussi les images d'événements et le bulletin d'adhésion. Ils ne se chargent qu'au clic. Compresser tout nouvel extrait avant de l'ajouter (cible : moins de 5 Mo).
